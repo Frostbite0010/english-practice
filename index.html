@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>English Practice</title>
+<title>6º Ano - English Practice with Pip</title>
 <meta name="theme-color" content="#1d8a52">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -57,18 +57,18 @@ body{margin:0}
 :root{
   --bg:#eef6f0; --card:#ffffff; --fg:#1d2b24; --muted:#4f6157;
   --green:#1d8a52; --green-soft:#dcf1e4; --yellow:#f5b70a; --yellow-soft:#fff4d1;
-  --try:#b85f00; --try-soft:#ffead2; --line:#cadfd2; --ball:#2f6fd6; --wood:#a0612e; --on-green:#ffffff; --blue-soft:#dde9ff; --pink-soft:#ffe1ec; --bad:#c2410c; --bad-soft:#ffe4d6;
+  --try:#b85f00; --try-soft:#ffead2; --line:#cadfd2; --ball:#2f6fd6; --wood:#a0612e; --on-green:#ffffff; --blue-soft:#dde9ff; --pink-soft:#ffe1ec; --bad:#c2410c; --bad-soft:#ffe4d6; --pur-text:#6b4fb8;
   --display:"Baloo 2", "Trebuchet MS", system-ui, sans-serif;
   --body:"Lexend", "Verdana", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#13201a; --card:#1c2c24; --fg:#eef6f1; --muted:#b3c6ba;
   --green:#52cc8a; --green-soft:#21483a; --yellow:#ffcc3d; --yellow-soft:#3b3317;
-  --try:#ffb35c; --try-soft:#46331c; --line:#33503f; --ball:#79abff; --wood:#d08a52; --on-green:#0d1f15; --blue-soft:#22324f; --pink-soft:#46263a; --bad:#ff9a6b; --bad-soft:#4a2a1c; color-scheme:dark}}
+  --try:#ffb35c; --try-soft:#46331c; --line:#33503f; --ball:#79abff; --wood:#d08a52; --on-green:#0d1f15; --blue-soft:#22324f; --pink-soft:#46263a; --bad:#ff9a6b; --bad-soft:#4a2a1c; --pur-text:#b9a5ec; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#13201a; --card:#1c2c24; --fg:#eef6f1; --muted:#b3c6ba;
   --green:#52cc8a; --green-soft:#21483a; --yellow:#ffcc3d; --yellow-soft:#3b3317;
-  --try:#ffb35c; --try-soft:#46331c; --line:#33503f; --ball:#79abff; --wood:#d08a52; --on-green:#0d1f15; --blue-soft:#22324f; --pink-soft:#46263a; --bad:#ff9a6b; --bad-soft:#4a2a1c; color-scheme:dark}
+  --try:#ffb35c; --try-soft:#46331c; --line:#33503f; --ball:#79abff; --wood:#d08a52; --on-green:#0d1f15; --blue-soft:#22324f; --pink-soft:#46263a; --bad:#ff9a6b; --bad-soft:#4a2a1c; --pur-text:#b9a5ec; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:20px;line-height:1.7;word-spacing:.06em;letter-spacing:.01em;
@@ -172,6 +172,10 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .tile:hover:not(:disabled){border-color:var(--green)}
 .tile:disabled{opacity:.25;cursor:default}
 
+.grade{align-self:flex-start;background:var(--yellow);color:#3a2b00;font-family:var(--display);font-weight:800;font-size:1rem;letter-spacing:.02em;border-radius:999px;padding:2px 14px}
+.apptitle{font-size:clamp(1.8rem,6vw,2.3rem);color:var(--green)}
+.apptitle .nw{white-space:nowrap;color:var(--green)}
+.apptitle .nw.pipname{color:var(--pur-text)}
 /* kid-friendly additions */
 .hero{display:flex;gap:14px;align-items:center}
 .pip{flex:0 0 auto;display:block}
@@ -382,7 +386,7 @@ const UNITS=[
  ]},
 {id:'feel',ic:'4',en:'Feelings',pt:'Sentimentos',
  intro:{say:'Bored. Busy. Calm. Creative. Relaxed. Stressed. Surprised.',
-  html:`${words([['bored','aborrecida'],['busy','ocupada'],['calm','calma'],['creative','criativa'],['relaxed','relaxada'],['stressed','stressada / nervosa'],['surprised','surpreendida']])}`},
+  html:`${words([['bored','aborrecido/a'],['busy','ocupado/a'],['calm','calmo/a'],['creative','criativo/a'],['relaxed','relaxado/a'],['stressed','stressado/a, nervoso/a'],['surprised','surpreendido/a']])}`},
  qs:[
   {q:'Tom studies, works and plays football every day.<br>He is <span class="gap"></span>',say:'Tom studies, works and plays football every day. He is blank.',pt:'O Tom faz muitas coisas.',o:['busy','bored','calm'],a:0,ex:'<b>busy</b> = ocupado.'},
   {q:'Ana has nothing to do all day.<br>She is <span class="gap"></span>',say:'Ana has nothing to do all day. She is blank.',pt:'A Ana não tem nada para fazer.',o:['busy','bored','creative'],a:1,ex:'<b>bored</b> = aborrecida.'},
@@ -391,7 +395,7 @@ const UNITS=[
   {q:'Sara loves drawing and making things.<br>She is <span class="gap"></span>',say:'Sara loves drawing and making things. She is blank.',pt:'A Sara adora desenhar e criar.',o:['bored','creative','calm'],a:1,ex:'<b>creative</b> = criativa.'},
   {q:'Rita gets a present she doesn\'t expect.<br>She is <span class="gap"></span>',say:'Rita gets a present she doesn\'t expect. She is blank.',pt:'A Rita recebe um presente inesperado.',o:['surprised','stressed','bored'],a:0,ex:'<b>surprised</b> = surpreendida.'},
   {q:'Ricardo\'s cake is bad, but he doesn\'t worry.<br>He is <span class="gap"></span>',say:'Ricardo\'s cake is bad, but he doesn\'t worry. He is blank.',pt:'O Ricardo não se preocupa.',o:['stressed','calm','busy'],a:1,ex:'<b>calm</b> = calmo.'},
-  {type:'type',q:'Write in English:<br><b>aborrecida</b>',say:'Write in English.',pt:'Escreve "aborrecida" em inglês.',a:['bored'],ex:'<b>bored</b>'}
+  {type:'type',q:'Write in English:<br><b>aborrecido</b>',say:'Write in English.',pt:'Escreve "aborrecido" em inglês.',a:['bored'],ex:'<b>bored</b>'}
  ]},
 {id:'read1',ic:'5',en:'Reading: My free time',pt:'Leitura: tempos livres',
  story:['Petra lives in Croatia.','She loves football and she plays with her friends.','She goes running three times a week.','She listens to music when she runs.','Vicente lives in Chile.','He doesn\'t have much free time.','He has lots of homework every day.','He plays the guitar in a band.','In the summer, he goes camping.','Nadya lives in Dubai.','She loves shopping with her sisters.','She also likes cooking dinner for her family.'],
@@ -505,7 +509,7 @@ const UNITS=[
   {q:'You <span class="gap"></span> eat in class.<br>(É proibido.)',say:'You blank eat in class.',pt:'É proibido comer na aula.',o:['mustn\'t','don\'t have to'],a:0,ex:'Proibido → <b>mustn\'t</b>.'},
   {q:'We <span class="gap"></span> go to school on Saturday.<br>(Não é preciso.)',say:'We blank go to school on Saturday.',pt:'Ao sábado não é preciso ir.',o:['mustn\'t','don\'t have to'],a:1,ex:'Não é preciso → <b>don\'t have to</b>.'},
   {q:'You <span class="gap"></span> do your homework.<br>(É obrigatório.)',say:'You blank do your homework.',pt:'É obrigatório fazer os TPC.',o:['must','mustn\'t'],a:0,ex:'Obrigatório → <b>must</b>.'},
-  {q:'You <span class="gap"></span> be late, or the bus will leave without you!',say:'You blank be late, or the bus will leave without you!',pt:'Não podes chegar atrasada.',o:['don\'t have to','mustn\'t'],a:1,ex:'Proibido → <b>mustn\'t</b>.'},
+  {q:'You <span class="gap"></span> be late, or the bus will leave without you!',say:'You blank be late, or the bus will leave without you!',pt:'Não podes chegar tarde.',o:['don\'t have to','mustn\'t'],a:1,ex:'Proibido → <b>mustn\'t</b>.'},
   {q:'You <span class="gap"></span> bring money, but you can buy a gift if you want.',say:'You blank bring money, but you can buy a gift if you want.',pt:'Podes trazer dinheiro, se quiseres.',o:['don\'t have to','mustn\'t'],a:0,ex:'Não é preciso → <b>don\'t have to</b>.'},
   {q:'She <span class="gap"></span> wear a uniform at her school.',say:'She blank wear a uniform at her school.',pt:'"She" leva -s.',o:['have to','has to'],a:1,ex:'she → <b>has to</b>.'},
   {q:'You <span class="gap"></span> draw on the table!',say:'You blank draw on the table!',pt:'Não se desenha na mesa.',o:['mustn\'t','must'],a:0,ex:'Proibido → <b>mustn\'t</b>.'},
@@ -727,7 +731,7 @@ const UNITS=[
   <div class="rule"><p class="t">Formal: professores e lojas</p><p>Dear Miss Harper · Good morning</p></div>
   <div class="rule"><p class="t">No exame</p><ul><li>Escreve <b>25 palavras ou mais</b>.</li><li>Responde às <b>3 perguntas</b> do enunciado.</li></ul></div>`},
  qs:[
-  {q:'You write to your <b>best friend</b>.<br>Start with:',say:'You write to your best friend. Start with',pt:'Escreves à tua melhor amiga.',o:['Hi Bella!','Dear Miss Harper'],a:0,ex:'Amiga → informal → <b>Hi</b>.'},
+  {q:'You write to your <b>best friend</b>.<br>Start with:',say:'You write to your best friend. Start with',pt:'Escreves ao teu melhor amigo ou à tua melhor amiga.',o:['Hi Bella!','Dear Miss Harper'],a:0,ex:'Amigos → informal → <b>Hi</b>.'},
   {q:'You write to your <b>teacher</b>.<br>Start with:',say:'You write to your teacher. Start with',pt:'Escreves à tua professora.',o:['Hi!','Dear Miss Harper'],a:1,ex:'Professora → formal.'},
   {q:'You write to an <b>online shop</b>.<br>Start with:',say:'You write to an online shop. Start with',pt:'Escreves a uma loja online.',o:['Good afternoon','Hi!'],a:0,ex:'Loja → formal.'},
   {q:'You write to your <b>cousin</b>.<br>Start with:',say:'You write to your cousin. Start with',pt:'Escreves ao teu primo.',o:['Good morning, Sir','Hello!'],a:1,ex:'Família → informal.'},
@@ -897,9 +901,9 @@ function home(){
   app.innerHTML=`
   <header class="hero">
     <div class="head" style="flex:1;min-width:0">
-      <p class="sub">Shining Lights 1</p>
-      <h1>English <span>practice</span></h1>
-      <p>Olá! Eu sou a <b>Pip</b>. Escolhe uma unidade e vamos treinar juntas. Sem pressa!</p>
+      <span class="grade">6º Ano</span>
+      <h1 class="apptitle"><span class="nw">English Practice</span> <span class="nw pipname">with Pip</span></h1>
+      <p>Olá! Eu sou a <b>Pip</b>. Escolhe uma unidade e vamos treinar. Sem pressa!</p>
     </div>
     ${pip('hi',92)}
   </header>
