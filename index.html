@@ -177,6 +177,11 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .apptitle .nw{white-space:nowrap;color:var(--green)}
 .apptitle .nw.pipname{color:var(--pur-text)}
 /* kid-friendly additions */
+.fb .tag{align-self:flex-start;font-size:.95rem;padding:3px 12px}
+.sec.pipcard{background:var(--pink-soft);border-color:var(--pur-text);position:relative}
+.sec.pipcard .ic{background:var(--card)}
+.sec.pipcard .en{color:var(--pur-text)}
+.badge{flex:0 0 auto;min-width:40px;height:40px;border-radius:999px;background:var(--pur-text);color:var(--card);font-family:var(--display);font-weight:800;font-size:1.2rem;display:grid;place-items:center;padding:0 10px;font-variant-numeric:tabular-nums}
 .hero{display:flex;gap:14px;align-items:center}
 .pip{flex:0 0 auto;display:block}
 .unitpic svg{display:block}
@@ -894,7 +899,15 @@ let history=store.get('quizhistory',[]);
 function logSession(entry){history.push(entry);if(history.length>400)history=history.slice(-400);store.set('quizhistory',history)}
 
 /* ---------- state ---------- */
-let S={unit:null,sec:null,list:[],i:0,tries:0,done:false,firsts:0,missed:[],marks:[],isRetry:false,log:[],given:[]};
+let S={unit:null,sec:null,list:[],i:0,tries:0,done:false,firsts:0,missed:[],marks:[],isRetry:false,log:[],given:[],mode:'unit',mastered:0};
+/* ---------- Desafios da Pip: questions that still cost her; leave after 2 first-try rights in a row ---------- */
+let CH=store.get('challenges',null);const QINDEX={};
+const chCount=()=>Object.keys(CH||{}).filter(k=>QINDEX[k]).length;
+function chUpdate(q,first){if(!q._k)return null;const c=CH[q._k];let st=null;
+  if(!first){CH[q._k]={streak:0,added:c?c.added:Date.now(),misses:(c?c.misses||0:0)+1};st='added'}
+  else if(c){c.streak=(c.streak||0)+1;if(c.streak>=2){delete CH[q._k];S.mastered++;st='mastered'}else st='half'}
+  store.set('challenges',CH);return st}
+
 const top0=()=>window.scrollTo(0,0);
 
 function home(){
@@ -913,6 +926,12 @@ function home(){
      <span class="tx"><span class="pt">${u.title}</span><span class="en">${u.name}</span>
      ${stars(Math.round(unitStars(u)/(u.sections.length+1)))}</span></button>`).join('')}
   </div>
+  <button class="sec pipcard" id="pipch">
+    <span class="ic big">${pip(chCount()?'hi':'happy',50)}</span>
+    <span class="tx"><span class="en">Desafios da Pip</span>
+    <span class="pt">${chCount()?'As perguntas que ainda te custam':'Ainda não há desafios. Quando uma pergunta custar, aparece aqui.'}</span></span>
+    ${chCount()?`<span class="badge">${chCount()}</span>`:''}
+  </button>
   <div class="footrow">
     <label class="toggle"><input type="checkbox" id="snd" ${soundOn?'checked':''}> Som quando acertas</label>
     <button class="parentbtn" id="par">${pic('lock',20)} Área dos pais</button>
@@ -920,11 +939,12 @@ function home(){
   app.querySelectorAll('.sec').forEach(b=>b.onclick=()=>unitMenu(b.dataset.u));
   $('#snd').onchange=e=>{soundOn=e.target.checked;store.set('quizsound',soundOn)};
   $('#par').onclick=parentGate;
+  $('#pipch').onclick=()=>{if(chCount())startChallenges()};
   top0();
 }
 
 function unitMenu(uid){
-  const u=S.unit=UNITS.find(x=>x.id===uid);
+  const u=S.unit=UNITS.find(x=>x.id===uid);S.mode='unit';
   const q=u.sections.filter(s=>s.kind!=='write'&&!s.sb),sb=u.sections.filter(s=>s.kind!=='write'&&s.sb),w=u.sections.filter(s=>s.kind==='write');
   let n=0;
   const item=s=>`<button class="sec ${s.kind==='write'?'write':''}" data-s="${s.id}"><span class="ic" style="background:${TINTS[(n++)%4]}">${secIcon(s)}</span><span class="tx"><span class="en">${s.en}</span><span class="pt">${s.pt}</span>${stars(starsSaved[u.id+':'+s.id]||0)}</span></button>`;
@@ -973,8 +993,15 @@ function intro(){
   top0();
 }
 
+function startChallenges(){
+  S.mode='pip';S.isRetry=false;S.unit={id:'pip',title:'Desafios da Pip'};S.sec={id:'pip',en:'Desafios da Pip'};
+  const keys=Object.keys(CH).filter(k=>QINDEX[k]).sort((a,b)=>(CH[a].streak-CH[b].streak)||(CH[a].added-CH[b].added)).slice(0,10);
+  S.list=shuffle(keys.map(k=>({...QINDEX[k].q,from:QINDEX[k].s})));
+  quizStart();
+}
+
 function quizStart(){
-  S.i=0;S.firsts=0;S.missed=[];S.log=[];S.marks=S.list.map(()=>'');
+  S.i=0;S.firsts=0;S.mastered=0;S.missed=[];S.log=[];S.marks=S.list.map(()=>'');
   S.list=S.list.map(q=>{let tiles=null;if(q.type==='order'){do{tiles=shuffle(q.a)}while(tiles.join()===q.a.join()&&q.a.length>1)}
     return {...q,tiles,order:q.o?shuffle(q.o.map((_,k)=>k)):null}});
   question();
@@ -990,7 +1017,7 @@ function question(){
   app.innerHTML=`
   <div class="top"><button class="back" id="bk">← Sair</button><div class="dots" aria-label="Progresso">${S.list.map((_,k)=>`<span class="dot ${S.marks[k]} ${k===S.i?'now':''}"></span>`).join('')}</div></div>
   <div class="card pop">
-    <p class="sub">${S.sec.id==='mix'?q.from.en+' · ':''}Pergunta ${S.i+1} de ${S.list.length}</p>
+    <p class="sub">${S.sec.id==='mix'||S.mode==='pip'?q.from.en+' · ':''}${S.mode==='pip'?'Desafio':'Pergunta'} ${S.i+1} de ${S.list.length}${S.mode==='pip'&&CH[q._k]&&CH[q._k].streak?' · <span class="tag good">já acertaste 1 vez</span>':''}</p>
     ${st?`<div class="help"><button class="helpbtn" id="st">${pic('book',20)} Ver o texto</button><div class="story" id="stx" hidden>${storyHtml(st)}</div></div>`:''}
     ${q.img?`<div class="bigpic">${pic(q.img)}</div>`:''}
     ${q.pic?`<div class="pic">${scene(q.pic)}</div>`:''}
@@ -1005,7 +1032,7 @@ function question(){
      :`<div class="opts">${q.order.map((k,n)=>`<button class="opt" data-k="${k}"><span class="k">${n+1}</span><span>${q.o[k]}</span></button>`).join('')}</div>`}
     <div id="fb"></div>
   </div>`;
-  $('#bk').onclick=()=>unitMenu(S.unit.id);
+  $('#bk').onclick=()=>S.mode==='pip'?home():unitMenu(S.unit.id);
   $('#sp').onclick=()=>speak((q.say||sayText(q.q))+(q.order?' ... '+q.order.map(k=>q.o[k]).join('. ... '):''));
   $('#hp').onclick=()=>{$('#hpt').hidden=!$('#hpt').hidden};
   $('#hps').onclick=()=>speak(q.pt,'pt-PT');
@@ -1032,10 +1059,12 @@ function finish(q,ok){
   const first=ok&&S.tries===0;
   if(first){S.firsts++;S.marks[S.i]='ok'}else{S.marks[S.i]='meh';S.missed.push(q)}
   S.log.push({q:qLabel(q),sec:q.from?q.from.en:'',right:rightAnswer(q),given:S.given.slice(),first,ok});
+  const chs=chUpdate(q,first);
+  const chMsg=S.mode!=='pip'?'':chs==='mastered'?'<span class="tag good">Desafio dominado!</span>':chs==='half'?'<span>Acerta mais uma vez e este desafio fica dominado!</span>':'<span>Este desafio vai voltar. Tu consegues!</span>';
   const last=S.i>=S.list.length-1;
   $('#fb').innerHTML=ok
-   ?`<div class="fb good pop">${pip('happy',56)}<div><strong>${pick(PRAISE)}</strong><span>${q.ex}</span></div></div><button class="big" id="nx" style="margin-top:14px">${last?'Ver resultado':'Próxima →'}</button>`
-   :`<div class="fb again pop">${pip('think',56)}<div><strong>A resposta certa é: ${esc(rightAnswer(q))}</strong><span>${q.ex}</span><span>Vamos treinar esta outra vez no fim.</span></div></div><button class="big" id="nx" style="margin-top:14px">${last?'Ver resultado':'Próxima →'}</button>`;
+   ?`<div class="fb good pop">${pip('happy',56)}<div><strong>${pick(PRAISE)}</strong><span>${q.ex}</span>${chMsg}</div></div><button class="big" id="nx" style="margin-top:14px">${last?'Ver resultado':'Próxima →'}</button>`
+   :`<div class="fb again pop">${pip('think',56)}<div><strong>A resposta certa é: ${esc(rightAnswer(q))}</strong><span>${q.ex}</span>${S.mode==='pip'?chMsg:'<span>Vamos treinar esta outra vez no fim.</span>'}</div></div><button class="big" id="nx" style="margin-top:14px">${last?'Ver resultado':'Próxima →'}</button>`;
   $('#nx').onclick=next;$('#nx').focus({preventScroll:true});
   $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -1082,6 +1111,7 @@ function ordered(bld){
 function next(){S.i++;if(S.i<S.list.length)question();else result()}
 
 function result(){
+  if(S.mode==='pip')return pipResult();
   const n=S.list.length,pct=S.firsts/n,st=pct>=.9?3:pct>=.6?2:1;
   if(!S.isRetry)saveStars(S.unit.id+':'+S.sec.id,st);
   logSession({t:Date.now(),kind:'quiz',unit:S.unit.title,sec:S.sec.en,retry:!!S.isRetry,n,firsts:S.firsts,stars:st,items:S.log});
@@ -1104,6 +1134,27 @@ function result(){
   if(missed.length)$('#rt').onclick=()=>{S.isRetry=true;start(S.sec.id,missed.map(({order,tiles,...q})=>q))};
   $('#ag').onclick=()=>{S.isRetry=false;start(S.sec.id)};
   $('#hm').onclick=()=>unitMenu(S.unit.id);
+  top0();
+}
+
+function pipResult(){
+  const n=S.list.length,left=chCount();
+  logSession({t:Date.now(),kind:'quiz',unit:'Desafios da Pip',sec:'Desafios da Pip',retry:false,n,firsts:S.firsts,stars:0,items:S.log,mastered:S.mastered});
+  app.innerHTML=`
+  <div class="card result pop">
+    ${pip(S.mastered?'happy':'hi',110)}
+    <p class="sub">Desafios da Pip</p>
+    <h2>${S.mastered?`Dominaste ${S.mastered} ${S.mastered===1?'desafio':'desafios'}!`:'Bom treino!'}</h2>
+    <p>Acertaste <b>${S.firsts} de ${n}</b> à primeira.</p>
+    <p>${left?`Faltam <b>${left}</b> ${left===1?'desafio':'desafios'}. Cada um sai quando acertares duas vezes seguidas.`:'Não há mais desafios. Dominaste todos!'}</p>
+    <div class="row" style="width:100%">
+      ${left?`<button class="big" id="more">Mais desafios</button>`:''}
+      <button class="big alt" id="hm">Voltar ao início</button>
+    </div>
+  </div>`;
+  if(S.mastered)confetti();
+  if(left)$('#more').onclick=startChallenges;
+  $('#hm').onclick=home;
   top0();
 }
 
@@ -1212,7 +1263,7 @@ function parentArea(){
     <div class="stat"><b>${tot?Math.round(fir/tot*100)+'%':'—'}</b><span>certas à primeira</span></div>
     <div class="stat"><b>${write.length}</b><span>textos escritos</span></div>
   </div>
-  <p class="sub">Última atividade: ${last}</p>
+  <p class="sub">Última atividade: ${last} · Desafios da Pip por dominar: <b>${chCount()}</b></p>
   <div class="row"><button class="big" id="shr">Partilhar relatório</button><button class="big alt" id="cpy">Copiar relatório</button></div>
   <div id="shmsg"></div>
 
@@ -1248,6 +1299,12 @@ function parentArea(){
   $('#clr').onclick=()=>{const b=$('#clr');if(b.dataset.sure){history=[];store.set('quizhistory',history);parentArea()}else{b.dataset.sure='1';b.textContent='Toca outra vez para apagar tudo';$('#setmsg').innerHTML='<p class="warn">Isto apaga todo o histórico e os textos guardados. As estrelas ficam.</p>'}};
   top0();
 }
+
+UNITS.forEach(u=>u.sections.forEach(s=>(s.qs||[]).forEach(q=>{q._k=u.id+'|'+s.id+'|'+qLabel(q);QINDEX[q._k]={q,s,u}})));
+if(!CH){CH={};const byLabel={};Object.entries(QINDEX).forEach(([k,v])=>{byLabel[v.s.en+'§'+qLabel(v.q)]=k});
+  history.filter(h=>h.kind==='quiz').forEach(h=>h.items.forEach(i=>{const k=byLabel[i.sec+'§'+i.q];if(!k)return;
+    if(!i.first)CH[k]={streak:0,added:h.t,misses:((CH[k]&&CH[k].misses)||0)+1};else if(CH[k]){CH[k].streak++;if(CH[k].streak>=2)delete CH[k]}}));
+  store.set('challenges',CH)}
 
 document.addEventListener('keydown',e=>{
   if(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
