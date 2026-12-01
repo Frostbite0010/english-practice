@@ -1,0 +1,137 @@
+# 6º Ano – English Practice with Pip 🦉
+
+[🇵🇹 Português](#-português) · [🇬🇧 English](#-english)
+
+Live app: **https://frostbite0010.github.io/english-practice/**
+
+---
+
+## 🇵🇹 Português
+
+### O que é
+Uma pequena app web para ajudar alunos do **6.º ano** a rever e treinar inglês para os testes. Segue as unidades do manual **Shining Lights Level 1** (Cambridge), usado na escola: Student's Book e Workbook.
+
+Nasceu como um projeto de pai para filha. Foi pensada para crianças que precisam de mais tempo e de mais apoio: perguntas curtas, poucas opções, ajuda em português em todas as perguntas e muito incentivo. A Pip, uma coruja, acompanha o aluno do princípio ao fim.
+
+### O que tem
+- **Unidades 1 a 10** do Shining Lights Level 1. Cada unidade tem:
+  - **Workbook**: vocabulário, gramática e leitura;
+  - **Student's Book**: textos e exercícios do manual;
+  - **Escrever**: textos curtos com dicas, banco de palavras, lista de verificação e um modelo;
+  - **Final test**: 12 perguntas misturadas da unidade.
+- **Tipos de pergunta**: escolha múltipla, escrever a palavra e pôr as palavras por ordem.
+- **Ouvir**: o botão de altifalante lê as perguntas e os textos em inglês britânico.
+- **Estrelas** (1 a 3) por cada parte e por cada unidade.
+- **Desafios da Pip**: as perguntas que custaram voltam aqui até o aluno acertar duas vezes seguidas.
+- **Unidades fechadas**: as unidades que a turma ainda não começou aparecem com um cadeado. Os pais abrem cada uma quando chegar a altura.
+- **Área dos pais** (protegida por um código de 4 números):
+  - progresso e percentagem de respostas certas à primeira;
+  - as perguntas que custam mais;
+  - histórico e textos escritos;
+  - abrir e fechar unidades;
+  - partilhar o relatório por WhatsApp ou email.
+- **Funciona sem internet** depois de aberta uma vez (PWA). Pode ser instalada no tablet como uma app.
+
+### Privacidade
+Não há contas, publicidade nem recolha de dados. O progresso, as estrelas, o histórico e o código dos pais ficam **guardados apenas no próprio dispositivo** (localStorage). Nada é enviado para nenhum servidor.
+
+### Instalar no tablet (Android / Family Link)
+1. Se o Chrome da criança só permite sites aprovados, aprova o endereço na app Family Link → Controlos → Google Chrome → Sites aprovados.
+2. Abre o endereço da app no Chrome do tablet.
+3. Menu (⋮) → **Instalar app** (ou "Adicionar ao ecrã principal").
+4. Abre a app uma vez com internet. A partir daí funciona sem internet.
+
+### Atualizar
+1. Substitui o `index.html` no repositório.
+2. Muda o `VERSION` em `sw.js` (por exemplo, `ep-v17` → `ep-v18`).
+3. O tablet recebe a versão nova da próxima vez que abrir a app com internet. O progresso não se perde.
+
+### Ficheiros
+| Ficheiro | Para que serve |
+|---|---|
+| `index.html` | A app inteira: conteúdo, desenhos, estilos e código |
+| `sw.js` | Cache para funcionar sem internet |
+| `manifest.webmanifest` | Nome, ícones e cores da app instalada |
+| `icon-*.png`, `apple-touch-icon.png` | Ícones |
+| `LEIA-ME.txt` | Instruções rápidas de instalação |
+
+### Acrescentar conteúdo
+Todo o conteúdo está na lista `UNITS` dentro do `index.html`:
+- cada unidade tem `sections`, e cada parte tem `qs` (perguntas);
+- `locked:true` faz a unidade começar fechada.
+
+O exemplo mais simples é uma pergunta de escolha múltipla:
+
+```js
+{q:'Yesterday I <span class="gap"></span> football.', pt:'Ontem joguei futebol.',
+ o:['play','played','plays'], a:1, ex:'play → <b>played</b>.'}
+```
+
+### Nota
+Este é um projeto pessoal e educativo, sem fins lucrativos. Não tem qualquer ligação à Cambridge University Press. Os exercícios foram escritos à mão para seguir os temas, o vocabulário e a gramática do manual. Os textos de leitura são versões curtas e simplificadas. *Shining Lights* é uma marca da Cambridge University Press.
+
+---
+
+## 🇬🇧 English
+
+### What it is
+A small web app to help **6th-grade** students (Portuguese school system, age 11–12) revise and practise English for their tests. It follows the units of the **Shining Lights Level 1** course (Cambridge) used at school: Student's Book and Workbook.
+
+It started as a parent's project for his daughter. It is designed for children who need a bit more time and support: short questions, few options, a Portuguese hint on every question and lots of encouragement. Pip, an owl, keeps the student company along the way.
+
+### Features
+- **Units 1 to 10** of Shining Lights Level 1. Each unit has:
+  - **Workbook**: vocabulary, grammar and reading;
+  - **Student's Book**: texts and exercises from the course book;
+  - **Writing**: short texts with sentence starters, a word bank, a checklist and a model answer;
+  - **Final test**: 12 mixed questions from the unit.
+- **Question types**: multiple choice, type the answer and put the words in order.
+- **Read aloud**: the speaker button reads questions and texts in British English.
+- **Stars** (1 to 3) for each section and each unit.
+- **Pip's Challenges** (*Desafios da Pip*): questions the student got wrong come back here until they are answered correctly twice in a row.
+- **Locked units**: units the class hasn't started yet show a padlock. Parents unlock each one when it's time.
+- **Parents' area** (protected by a 4-digit PIN):
+  - progress and first-try score;
+  - the hardest questions;
+  - history and written texts;
+  - unlock and lock units;
+  - share a report via WhatsApp or email.
+- **Works offline** once opened (PWA). It can be installed on a tablet like an app.
+
+### Privacy
+There are no accounts, no ads and no tracking. Progress, stars, history and the parents' PIN are **stored only on the device itself** (localStorage). Nothing is sent to any server.
+
+### Install on a tablet (Android / Family Link)
+1. If the child's Chrome only allows approved sites, approve the address in Family Link → Controls → Google Chrome → Approved sites.
+2. Open the app address in Chrome on the tablet.
+3. Menu (⋮) → **Install app** (or "Add to Home screen").
+4. Open it once with internet. After that it works offline.
+
+### Updating
+1. Replace `index.html` in the repository.
+2. Change `VERSION` in `sw.js` (for example, `ep-v17` → `ep-v18`).
+3. The tablet gets the new version the next time the app is opened online. Progress is kept.
+
+### Files
+| File | Purpose |
+|---|---|
+| `index.html` | The whole app: content, drawings, styles and code |
+| `sw.js` | Offline cache |
+| `manifest.webmanifest` | Name, icons and colours of the installed app |
+| `icon-*.png`, `apple-touch-icon.png` | Icons |
+| `LEIA-ME.txt` | Quick install notes (Portuguese) |
+
+### Adding content
+All content lives in the `UNITS` list inside `index.html`:
+- each unit has `sections`, and each section has `qs` (questions);
+- `locked:true` makes a unit start locked.
+
+The simplest example is a multiple-choice question:
+
+```js
+{q:'Yesterday I <span class="gap"></span> football.', pt:'Ontem joguei futebol.',
+ o:['play','played','plays'], a:1, ex:'play → <b>played</b>.'}
+```
+
+### Note
+This is a personal, non-commercial educational project. It has no connection with Cambridge University Press. The exercises were written by hand to follow the topics, vocabulary and grammar of the course. Reading texts are short, simplified versions. *Shining Lights* is a trademark of Cambridge University Press.

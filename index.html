@@ -266,6 +266,8 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .sec.locked .lk{flex:0 0 auto;display:grid;place-items:center;opacity:.9}
 .unitsw{cursor:pointer;align-items:center;gap:12px}
 .unitsw input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--green)}
+.about{text-align:center;margin:4px 0 0;font-size:.9rem}
+.about a{color:var(--muted);text-underline-offset:3px;display:inline-block;padding:10px 6px}
 </style>
 
 </head>
@@ -1873,7 +1875,8 @@ function home(){
   <div class="footrow">
     <label class="toggle"><input type="checkbox" id="snd" ${soundOn?'checked':''}> Som quando acertas</label>
     <button class="parentbtn" id="par">${pic('lock',20)} Área dos pais</button>
-  </div>`;
+  </div>
+  <p class="about"><a href="https://github.com/Frostbite0010/english-practice#readme" target="_blank" rel="noopener">Sobre esta app</a></p>`;
   app.querySelectorAll('.sec.unit[data-u]').forEach(b=>b.onclick=()=>unitMenu(b.dataset.u));
   app.querySelectorAll('.sec.locked').forEach(b=>b.onclick=()=>{
     const u=UNITS.find(x=>x.id===b.dataset.lock);
