@@ -261,6 +261,11 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .result .stars svg{animation:starpop .45s ease-out both}
 .result .stars svg:nth-child(1){animation-delay:.25s}.result .stars svg:nth-child(2){animation-delay:.4s}.result .stars svg:nth-child(3){animation-delay:.55s}
 .badge{animation:pulse .6s ease-out .5s 2}
+.sec.locked{opacity:.6;border-style:dashed;cursor:pointer}
+.sec.locked .ic{filter:grayscale(1)}
+.sec.locked .lk{flex:0 0 auto;display:grid;place-items:center;opacity:.9}
+.unitsw{cursor:pointer;align-items:center;gap:12px}
+.unitsw input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--green)}
 </style>
 
 </head>
@@ -870,7 +875,891 @@ const UNITS=[
   {l:'4. Pede resposta (Let me know / reply)',re:/\b(let me know|reply|tell me|answer)\b/i},
   {l:'5. Termina com o teu nome',fn:t=>/\n\s*[A-Z][a-z]+\s*$/.test(t)||/[.!,]\s+[A-Z][a-z]+\s*$/.test(t)}],
  model:'Hi Eric,\nWould you like to come to a picnic on Saturday in the park? It starts at 12 o\'clock. Can you bring some juice and a ball? Please let me know if you can come.\nThanks,\nMaria'}
+]},
+{id:'u4',n:'4',title:'Unit 4',name:'Life\'s a journey',locked:true,sections:[
+{id:'travel',ic:'1',en:'Travel and transport',pt:'Viagens e transportes',
+ intro:{say:'Boarding pass. Bus stop. Flight. Motorway. Passenger. Petrol station. Pilot. Platform. Station. Traffic. Underground.',
+  html:`${words([['boarding pass','cartão de embarque'],['bus stop','paragem de autocarro'],['flight','voo'],['motorway','autoestrada'],['passenger','passageiro'],['petrol station','bomba de gasolina'],['pilot','piloto'],['platform','plataforma / cais'],['station','estação'],['traffic','trânsito'],['underground','metro']])}
+  <div class="rule"><p class="t">Truque</p><p><b>passenger</b> = quem viaja.<br><b>pilot</b> = quem conduz o avião.</p></div>`},
+ qs:[
+  {q:'Where do you wait for a train?',pt:'Onde esperas pelo comboio?',o:['platform','motorway','flight'],a:0,ex:'<b>platform</b> = cais.'},
+  {q:'What do you show to get on a plane?',pt:'O que mostras para entrar no avião?',o:['bus stop','boarding pass','traffic'],a:1,ex:'<b>boarding pass</b>.'},
+  {q:'A person who flies a plane is a…',pt:'Quem pilota um avião?',o:['passenger','pilot','tourist'],a:1,ex:'<b>pilot</b>.'},
+  {q:'Lots of cars and buses on the road = …',pt:'Muitos carros na estrada.',o:['traffic','station','platform'],a:0,ex:'<b>traffic</b> = trânsito.'},
+  {q:'A train that goes below the roads is the…',pt:'Comboio debaixo da terra.',o:['motorway','underground','flight'],a:1,ex:'<b>underground</b> = metro.'},
+  {q:'A place to fill up your car is a…',pt:'Onde se põe gasolina?',o:['petrol station','bus stop','platform'],a:0,ex:'<b>petrol station</b>.'},
+  {q:'A fast road for cars is a…',pt:'Estrada rápida.',o:['motorway','platform','station'],a:0,ex:'<b>motorway</b> = autoestrada.'},
+  {q:'There is a lot of <span class="gap"></span> on the motorway today.',pt:'Há muito trânsito.',o:['traffic','pilot','flight'],a:0,ex:'a lot of <b>traffic</b>.'},
+  {q:'Don\'t forget your <span class="gap"></span> when you go to the airport.',pt:'Não te esqueças do cartão de embarque.',o:['boarding pass','petrol station','platform'],a:0,ex:'<b>boarding pass</b>.'},
+  {type:'type',q:'A journey on a plane is a <span class="gap"></span> .',pt:'Viagem de avião. Começa por "f".',a:['flight'],ex:'<b>flight</b> = voo.'},
+  {type:'type',q:'Someone travelling on a bus or train is a <span class="gap"></span> .',pt:'Começa por "p". Não é o piloto!',a:['passenger'],ex:'<b>passenger</b>.'}
+ ]},
+{id:'past',ic:'2',en:'Past simple',pt:'Passado simples',
+ intro:{say:'I visited. I played. I went. I saw. I had. I didn\'t go. Did you go? Yes, I did. No, I didn\'t.',
+  html:`<div class="rule"><p class="t">Verbos regulares: junta -ed</p><ul><li>play → <b>played</b> · visit → <b>visited</b></li><li>arrive → <b>arrived</b> (só -d)</li><li>carry → <b>carried</b> (y → ied)</li><li>stop → <b>stopped</b> (dobra a letra)</li></ul></div>
+  <div class="rule"><p class="t">Verbos irregulares (decorar!)</p><ul><li>go → <b>went</b> · see → <b>saw</b> · have → <b>had</b></li><li>eat → <b>ate</b> · take → <b>took</b> · buy → <b>bought</b></li><li>be → <b>was / were</b></li></ul></div>
+  <div class="rule"><p class="t">Negativa e pergunta</p><ul><li>I <b>didn't</b> go. (didn't + verbo normal)</li><li><b>Did</b> you go? Yes, I did. / No, I didn't.</li></ul></div>`},
+ qs:[
+  {q:'Yesterday I <span class="gap"></span> football.',pt:'Ontem joguei futebol.',o:['play','played','plays'],a:1,ex:'play → <b>played</b>.'},
+  {q:'Last summer we <span class="gap"></span> to Spain.',pt:'"go" é irregular.',o:['goed','went','go'],a:1,ex:'go → <b>went</b>.'},
+  {q:'I <span class="gap"></span> a lion at the zoo.',pt:'"see" é irregular.',o:['saw','seed','see'],a:0,ex:'see → <b>saw</b>.'},
+  {q:'We <span class="gap"></span> go swimming. It was cold.',pt:'Negativa no passado.',o:['don\'t','didn\'t','not'],a:1,ex:'<b>didn\'t</b> go.'},
+  {q:'She didn\'t <span class="gap"></span> the hotel.',pt:'Depois de "didn\'t" o verbo fica normal.',o:['liked','like','likes'],a:1,ex:'didn\'t <b>like</b>.'},
+  {q:'<span class="gap"></span> you go on holiday in the summer?',pt:'Pergunta no passado.',o:['Do','Did','Was'],a:1,ex:'<b>Did</b> you go…?'},
+  {q:'Did you like the trip?<br>Yes, I <span class="gap"></span> .',pt:'Resposta curta.',o:['did','do','was'],a:0,ex:'Yes, I <b>did</b>.'},
+  {q:'The train <span class="gap"></span> very long. (be)',pt:'"The train" = it.',o:['was','were'],a:0,ex:'it → <b>was</b>.'},
+  {type:'type',q:'stop → <span class="gap"></span>',pt:'Dobra o "p" e junta -ed.',a:['stopped'],ex:'<b>stopped</b>.'},
+  {type:'type',q:'carry → <span class="gap"></span>',pt:'"y" muda para "ied".',a:['carried'],ex:'<b>carried</b>.'},
+  {type:'type',q:'I <span class="gap"></span> a sandwich for lunch. (eat)',pt:'"eat" é irregular. Começa por "a".',a:['ate'],ex:'eat → <b>ate</b>.'},
+  {type:'type',q:'We <span class="gap"></span> the bus to school. (take)',pt:'"take" é irregular. Começa por "t".',a:['took'],ex:'take → <b>took</b>.'}
+ ]},
+{id:'connect',ic:'3',en:'and · but · or · because · so',pt:'Palavras para ligar frases',
+ intro:{say:'And. Or. But. Because. So.',
+  html:`${words([['and','e (juntar)'],['or','ou (escolher)'],['but','mas (diferente)'],['because','porque (razão)'],['so','por isso (resultado)']])}
+  <div class="rule"><p class="t">Exemplos</p><ul><li>I like pizza, <b>but</b> I don't like pasta.</li><li>I was cold <b>because</b> I didn't bring a jumper.</li><li>It was raining, <b>so</b> I took the bus.</li></ul></div>`},
+ qs:[
+  {q:'The hotel is very large <span class="gap"></span> it has a swimming pool.',pt:'Juntar duas coisas.',o:['and','but','or'],a:0,ex:'<b>and</b> = e.'},
+  {q:'I want to go to Australia, <span class="gap"></span> it is very far away.',pt:'Ideia diferente.',o:['so','but','or'],a:1,ex:'<b>but</b> = mas.'},
+  {q:'Do you want to visit the museum <span class="gap"></span> the art gallery?',pt:'Escolher entre dois.',o:['or','because','so'],a:0,ex:'<b>or</b> = ou.'},
+  {q:'I was cold at night <span class="gap"></span> I didn\'t bring a jumper.',pt:'Dá a razão.',o:['so','because','and'],a:1,ex:'<b>because</b> = porque.'},
+  {q:'I took my guidebook, <span class="gap"></span> I knew about the best sights.',pt:'Resultado.',o:['so','or','but'],a:0,ex:'<b>so</b> = por isso.'},
+  {q:'It was raining <span class="gap"></span> I took the bus home.',pt:'Choveu → apanhei o autocarro.',o:['because','so','or'],a:1,ex:'<b>so</b>.'},
+  {q:'I like walking to school <span class="gap"></span> it\'s good exercise.',pt:'Razão.',o:['because','but','or'],a:0,ex:'<b>because</b>.'},
+  {q:'Do you prefer aeroplanes <span class="gap"></span> boats?',pt:'Escolha.',o:['and','or','so'],a:1,ex:'<b>or</b>.'},
+  {type:'type',q:'I like tea, <span class="gap"></span> I don\'t like coffee.',pt:'Ideia diferente. 3 letras.',a:['but'],ex:'<b>but</b>.'},
+  {type:'type',q:'Angelo went to the USA <span class="gap"></span> he wanted to visit his brother.',pt:'Razão. Começa por "b".',a:['because'],ex:'<b>because</b>.'}
+ ]},
+{id:'hol',ic:'4',en:'Holidays · across · through',pt:'Férias e movimento',
+ intro:{say:'Adventure. Art gallery. Camp. Sights. Sleeping bag. Tent. Tourist. Trip. Across. Along. Through. Around. From, to.',
+  html:`${words([['adventure','aventura'],['art gallery','galeria de arte'],['camp','acampar'],['sights','monumentos / sítios famosos'],['sleeping bag','saco-cama'],['tent','tenda'],['tourist','turista'],['trip','viagem (ida e volta)'],['virtual reality','realidade virtual']])}
+  <div class="rule"><p class="t">Movimento</p><ul><li><b>across</b> the river = atravessar</li><li><b>along</b> the road = ao longo de</li><li><b>through</b> the forest = por dentro de</li><li><b>around</b> my country = à volta de</li><li><b>from</b> Lisbon <b>to</b> Porto = de… para…</li></ul></div>`},
+ qs:[
+  {img:'tent',q:'What is it?',pt:'Dormes dentro disto quando acampas.',o:['tent','sleeping bag','trip'],a:0,ex:'<b>tent</b> = tenda.'},
+  {q:'A thick bag to sleep in when camping is a…',pt:'Saco para dormir.',o:['sleeping bag','backpack','tent'],a:0,ex:'<b>sleeping bag</b>.'},
+  {q:'Someone who visits a place on holiday is a…',pt:'Quem visita em férias.',o:['pilot','tourist','passenger'],a:1,ex:'<b>tourist</b>.'},
+  {q:'Famous places in a city are the…',pt:'Sítios famosos.',o:['sights','trips','tents'],a:0,ex:'<b>sights</b>.'},
+  {q:'A building where you can see paintings is an…',pt:'Onde se veem quadros.',o:['art gallery','petrol station','station'],a:0,ex:'<b>art gallery</b>.'},
+  {q:'An exciting experience is an…',pt:'Algo emocionante.',o:['adventure','art gallery','underground'],a:0,ex:'<b>adventure</b>.'},
+  {q:'I used a boat to get <span class="gap"></span> the river.',pt:'Atravessar o rio.',o:['across','along','from'],a:0,ex:'<b>across</b> the river.'},
+  {q:'I drive <span class="gap"></span> the forest every day.',pt:'Por dentro da floresta.',o:['through','across','to'],a:0,ex:'<b>through</b> the forest.'},
+  {q:'I rode my bike <span class="gap"></span> the road.',pt:'Ao longo da estrada.',o:['along','through','from'],a:0,ex:'<b>along</b> the road.'},
+  {q:'We flew from Rio de Janeiro <span class="gap"></span> Lima.',pt:'De… para…',o:['to','across','along'],a:0,ex:'from… <b>to</b>…'},
+  {type:'type',q:'A journey when you go somewhere and come back is a <span class="gap"></span> .',pt:'Começa por "t". 4 letras.',a:['trip'],ex:'<b>trip</b>.'}
+ ]},
+{id:'read4',ic:'5',en:'Reading: Our terrible journey!',pt:'Leitura: uma viagem terrível',
+ story:['Chioma\'s family drove to see her uncle and cousins.','The journey usually takes three hours. That day it took eight hours!','At the start, everyone was happy. They talked and listened to music.','After an hour, there was a very loud noise. The car stopped and didn\'t start again.','Mum looked for her phone. It was in the bag with the food and drinks.','But the bag was still in the kitchen at home!','They walked to find a petrol station. They got lost in a field. It was hot and they had no water.','Then they found a house. A woman let them use her phone.','She drove them to a petrol station to wait for the uncle.','Nobody could repair the car, so they went home by bus.'],
+ intro:{html:`<p>Ouve e lê a história da Chioma. Depois responde.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'How did Chioma feel at the start?',pt:'Como se sentia no início?',o:['happy','angry','tired'],a:0,ex:'<b>happy</b>. Falavam e ouviam música.'},
+  {q:'How did they know there was a problem with the car?',pt:'Como perceberam o problema?',o:['It made a noise.','It had no petrol.','Mum saw smoke.'],a:0,ex:'Fez um barulho alto: <b>It made a noise.</b>'},
+  {q:'Where was the bag with the food and drinks?',pt:'Onde estava o saco?',o:['in the car','in the kitchen at home','at the petrol station'],a:1,ex:'Ficou <b>na cozinha</b>!'},
+  {q:'How did they get to the petrol station?',pt:'Como chegaram à bomba de gasolina?',o:['They walked.','A woman drove them.','By bus.'],a:1,ex:'<b>A woman drove them there.</b>'},
+  {q:'How did the family get home?',pt:'Como voltaram para casa?',o:['by car','by bus','by train'],a:1,ex:'<b>by bus</b>.'},
+  {q:'The journey usually takes eight hours.',pt:'Verdadeiro ou falso?',o:['True','False'],a:1,ex:'<b>False</b>. Normalmente são três horas.'},
+  {type:'type',q:'They got <span class="gap"></span> in a field.',pt:'Perderam-se. Começa por "l".',a:['lost'],ex:'got <b>lost</b>.'}
+ ]},
+{id:'sb-thao',sb:1,ic:'6',en:'Reading: My New Year journey',pt:'Leitura: a viagem do Thao',
+ story:['My name is Thao. Every year we travel from Ho Chi Minh City to Hanoi for Tet, the Vietnamese New Year.','We visit my grandparents. Normally we fly, but last year we took the train, because it was cheaper.','The plane takes two hours. The train takes 30 hours!','Our room on the train was very small. There wasn\'t much space with all our bags.','We slept on the train for two nights. We played games, read books and listened to music.','The best thing was looking out of the window. I saw forests, beaches and rivers.','My favourite part was the Hai Van Pass. The mountains and the sea were amazing!','At the end, the train went along "Train Street" in the centre of Hanoi. It was strange and cool!','My grandparents met us at the station.'],
+ intro:{html:`<p>Ouve e lê o texto do Student's Book. Depois responde.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'Why did they take the train?',pt:'Porque foram de comboio?',o:['because it was faster','because it was cheaper','because they don\'t like planes'],a:1,ex:'<b>because it was cheaper</b> (mais barato).'},
+  {q:'What was the room on the train like?',pt:'Como era o quarto?',o:['crowded','big','empty'],a:0,ex:'<b>crowded</b>: pouco espaço.'},
+  {q:'What did Thao enjoy most?',pt:'Do que gostou mais?',o:['the food','looking out of the window','sleeping'],a:1,ex:'<b>looking out of the window</b>.'},
+  {q:'What was Thao\'s favourite part?',pt:'Parte preferida?',o:['the mountains (Hai Van Pass)','the station','the restaurant'],a:0,ex:'O <b>Hai Van Pass</b>: montanhas e mar.'},
+  {q:'How long is the plane journey?',pt:'Quanto tempo demora o avião?',o:['two hours','30 hours','two nights'],a:0,ex:'<b>two hours</b>.'},
+  {q:'Who met them at the station?',pt:'Quem os esperava?',o:['their aunt','their grandparents','their teacher'],a:1,ex:'<b>grandparents</b> = avós.'},
+  {type:'type',q:'They <span class="gap"></span> on the train for two nights. (sleep)',pt:'"sleep" é irregular. Começa por "s".',a:['slept'],ex:'sleep → <b>slept</b>.'}
+ ]},
+{id:'sb-home',sb:1,ic:'7',en:'Reading: A holiday at home',pt:'Leitura: férias em casa',
+ story:['How to have a holiday at home!','1. See the world from your living room. Take a virtual reality trip to Antarctica or the pyramids of Egypt.','2. Eat the world. Cook a meal from a different country and listen to music from that country.','3. Go camping in your garden. Put up a tent and have a picnic. Bad weather? Sleep in sleeping bags in the living room!','4. Be a tourist in your own town. Try a new café, visit an art gallery or take a bus to a new part of town.'],
+ intro:{html:`<p>Ouve e lê as ideias. Depois diz se as frases são verdadeiras (True) ou falsas (False).</p>`},
+ qs:[
+  {q:'You can visit Antarctica with virtual reality.',pt:'Verdadeiro ou falso?',o:['True','False'],a:0,ex:'<b>True</b>.'},
+  {q:'Idea 2 is about cooking food from another country.',pt:'Verdadeiro ou falso?',o:['True','False'],a:0,ex:'<b>True</b>. "Eat the world".'},
+  {q:'If the weather is bad, you must sleep in the garden.',pt:'Verdadeiro ou falso?',o:['True','False'],a:1,ex:'<b>False</b>. Dormes na sala.'},
+  {q:'You can be a tourist in your own town.',pt:'Verdadeiro ou falso?',o:['True','False'],a:0,ex:'<b>True</b>.'},
+  {q:'What do you need to camp in the garden?',pt:'O que precisas?',o:['a tent','a boarding pass','a car'],a:0,ex:'<b>a tent</b>.'}
+ ]},
+{id:'sb-order4',sb:1,ic:'8',en:'Questions about a holiday',pt:'Perguntas sobre as férias',
+ intro:{say:'Where did you go? How did you travel? What did you eat? Did you like it?',
+  html:`<p>Toca nas palavras pela ordem certa. Se te enganares, toca na palavra para a tirar.</p>
+  <div class="rule"><p class="t">Perguntas no passado</p><p>Palavra de pergunta + <b>did</b> + you + verbo normal…?</p></div>`},
+ qs:[
+  {type:'order',q:'Put the words in order.',pt:'Onde foste?',a:['Where','did','you','go','?'],ex:'<b>Where did you go?</b>'},
+  {type:'order',q:'Put the words in order.',pt:'Como viajaste?',a:['How','did','you','travel','?'],ex:'<b>How did you travel?</b>'},
+  {type:'order',q:'Put the words in order.',pt:'O que comeste?',a:['What','food','did','you','eat','?'],ex:'<b>What food did you eat?</b>'},
+  {type:'order',q:'Put the words in order.',pt:'Gostaste das férias?',a:['Did','you','like','the','holiday','?'],ex:'<b>Did you like the holiday?</b>'},
+  {type:'order',q:'Put the words in order.',pt:'Não fomos nadar.',a:['We','didn\'t','go','swimming','.'],ex:'<b>We didn\'t go swimming.</b>'}
+ ]},
+{id:'w-holiday',kind:'write',ic:'A',en:'Write: My last holiday',pt:'Escrever sobre as últimas férias',
+ task:'Write about your last holiday or a trip. Where did you go? How did you travel? What did you do?',
+ taskPt:'Escreve sobre as tuas últimas férias ou uma viagem. Onde foste? Como viajaste? O que fizeste?',
+ min:30,
+ starters:['Last summer I went to ','We travelled by ','First, we ','Then we ','I liked it because ','It was '],
+ bank:['went','travelled','visited','saw','ate','stayed','played','was','were','first','then','after that','finally','and','but','because','so'],
+ checks:[
+  {l:'Usa verbos no passado (went, visited, saw…)',re:/\b(went|visited|saw|ate|stayed|played|travelled|was|were|had|took)\b/i},
+  {l:'Usa "first", "then" ou "finally"',re:/\b(first|then|after that|finally|later)\b/i},
+  {l:'Usa "because" ou "so"',re:/\b(because|so)\b/i},
+  {l:'Escreve pelo menos 4 frases',fn:t=>(t.match(/[.!?]/g)||[]).length>=4},
+  {l:'Começa com letra maiúscula',re:/^\s*[A-Z]/}],
+ model:'Last summer I went to the Algarve with my family. We travelled by car. First, we stayed in a small hotel near the beach. Then we visited a castle and ate ice cream. I liked it because the weather was sunny. It was a great holiday!'},
+{id:'w-story4',kind:'write',ic:'B',en:'Write: A short story',pt:'Escrever uma história curta (como no exame)',
+ task:'Write a story about a trip that went wrong. Write 35 words or more.',
+ taskPt:'Escreve uma história sobre uma viagem em que algo correu mal. Pelo menos 35 palavras.',
+ min:35,
+ starters:['One day, ','First, ','Then ','After that, ','Finally, '],
+ bank:['one day','first','then','later','after that','finally','went','took','was','got lost','forgot','because','so','but'],
+ checks:[
+  {l:'Começa com "One day" ou "Last…"',re:/\b(one day|last (week|year|summer|weekend|month))\b/i},
+  {l:'Usa palavras de ordem (first, then, finally…)',re:/\b(first|then|after that|later|finally)\b/i},
+  {l:'Usa verbos no passado',re:/\b(went|was|were|got|took|forgot|had|saw|looked|walked)\b/i},
+  {l:'Tem pelo menos 35 palavras',fn:t=>wordCount(t)>=35},
+  {l:'Começa com letra maiúscula',re:/^\s*[A-Z]/}],
+ model:'One day, a tourist went on a trip to a forest to take photos of monkeys. First, he looked for the monkeys in the trees. Then he took some photos. Later, he was hungry so he ate his lunch. Finally, he looked at his camera and he was very surprised!'}
+]},
+{id:'u5',n:'5',title:'Unit 5',name:'To buy or not to buy?',locked:true,sections:[
+{id:'describe',ic:'1',en:'Describing things',pt:'Descrever coisas',
+ intro:{say:'Broken. Clear. Dirty. Empty. Perfect. Soft. Gold. Silver. Cotton. Leather. Metal. Plastic.',
+  html:`${words([['broken','partido / estragado'],['clear','transparente'],['dirty','sujo'],['empty','vazio'],['perfect','perfeito'],['soft','macio'],['gold','dourado / ouro'],['silver','prateado / prata'],['cotton','algodão'],['leather','cabedal / couro'],['metal','metal'],['plastic','plástico']])}
+  <div class="rule"><p class="t">Ordem dos adjetivos</p><p>como é → <b>cor</b> → <b>material</b> → coisa<br>an <b>empty</b> <b>green</b> <b>plastic</b> bottle</p></div>`},
+ qs:[
+  {q:'My phone doesn\'t work. It is <span class="gap"></span> .',pt:'Não funciona = está estragado.',o:['broken','soft','clear'],a:0,ex:'<b>broken</b>.'},
+  {q:'There is no water in the bottle. It is <span class="gap"></span> .',pt:'Sem nada lá dentro.',o:['empty','dirty','perfect'],a:0,ex:'<b>empty</b> = vazio.'},
+  {q:'My cat is very <span class="gap"></span> .',pt:'Macio ao tocar.',o:['soft','broken','metal'],a:0,ex:'<b>soft</b> = macio.'},
+  {q:'This T-shirt is made of <span class="gap"></span> .',pt:'Tecido de algodão.',o:['cotton','metal','gold'],a:0,ex:'<b>cotton</b> = algodão.'},
+  {q:'Shoes and wallets are often made of <span class="gap"></span> .',pt:'Couro.',o:['leather','plastic','clear'],a:0,ex:'<b>leather</b>.'},
+  {q:'Which order is correct?',pt:'Como é → cor → material.',o:['a red plastic chair','a plastic red chair','a chair red plastic'],a:0,ex:'<b>a red plastic chair</b>.'},
+  {q:'Which order is correct?',pt:'Como é → cor → material.',o:['a black leather wallet','a leather black wallet'],a:0,ex:'<b>black leather</b>.'},
+  {q:'Which order is correct?',pt:'Como é → cor → material.',o:['an empty blue plastic bottle','an empty plastic blue bottle','a plastic empty blue bottle'],a:0,ex:'<b>empty blue plastic</b>.'},
+  {type:'type',q:'Wash your hands. They are very <span class="gap"></span> .',pt:'O contrário de "clean". Começa por "d".',a:['dirty'],ex:'<b>dirty</b> = sujo.'},
+  {type:'type',q:'Not gold, but <span class="gap"></span> .',pt:'Prateado. Começa por "s".',a:['silver'],ex:'<b>silver</b>.'}
+ ]},
+{id:'count',ic:'2',en:'How much · how many',pt:'Contáveis e incontáveis',
+ intro:{say:'How many bananas? How much water? A book. Two books. Some water. Some money.',
+  html:`<div class="rule"><p class="t">Contáveis (dá para contar)</p><ul><li>a book · two books · an apple</li><li>Pergunta: <b>How many</b> books?</li></ul></div>
+  <div class="rule"><p class="t">Incontáveis (não dá para contar)</p><ul><li>water · money · time · food · music · information · bread · homework</li><li>Sem "a" e sem -s!</li><li>Pergunta: <b>How much</b> water?</li></ul></div>`},
+ qs:[
+  {q:'How <span class="gap"></span> bananas have we got?',pt:'"bananas" contam-se.',o:['much','many'],a:1,ex:'<b>How many</b> bananas.'},
+  {q:'How <span class="gap"></span> water did you bring?',pt:'"water" não se conta.',o:['much','many'],a:0,ex:'<b>How much</b> water.'},
+  {q:'How <span class="gap"></span> money did you spend?',pt:'"money" não se conta.',o:['much','many'],a:0,ex:'<b>How much</b> money.'},
+  {q:'How <span class="gap"></span> T-shirts have you got?',pt:'"T-shirts" contam-se.',o:['much','many'],a:1,ex:'<b>How many</b> T-shirts.'},
+  {q:'Which word is uncountable?',pt:'Qual NÃO se conta?',o:['apple','music','bag'],a:1,ex:'<b>music</b>.'},
+  {q:'Which word is countable?',pt:'Qual se conta?',o:['money','juice','shop'],a:2,ex:'<b>shop</b> → two shops.'},
+  {q:'I need some <span class="gap"></span> , please.',pt:'"information" não tem plural.',o:['information','informations'],a:0,ex:'some <b>information</b>.'},
+  {q:'I\'ve got <span class="gap"></span> dog and a cat.',pt:'Contável, um só.',o:['a','some','much'],a:0,ex:'<b>a</b> dog.'},
+  {q:'Would you like <span class="gap"></span> apple?',pt:'"apple" começa por vogal.',o:['a','an'],a:1,ex:'<b>an</b> apple.'},
+  {type:'type',q:'There isn\'t <span class="gap"></span> traffic near my house.',pt:'"traffic" não se conta. 4 letras.',a:['much'],ex:'not <b>much</b> traffic.'},
+  {type:'type',q:'How <span class="gap"></span> pairs of shoes do you have?',pt:'"pairs" contam-se. 4 letras.',a:['many'],ex:'How <b>many</b> pairs.'}
+ ]},
+{id:'this',ic:'3',en:'this · that · these · those',pt:'Este, aquele, estes, aqueles',
+ intro:{say:'This. That. These. Those.',
+  html:`<div class="rule"><p class="t">Perto de mim (here)</p><ul><li><b>this</b> + 1 coisa → this book</li><li><b>these</b> + 2 ou mais → these books</li></ul></div>
+  <div class="rule"><p class="t">Longe de mim (there)</p><ul><li><b>that</b> + 1 coisa → that book</li><li><b>those</b> + 2 ou mais → those books</li></ul></div>`},
+ qs:[
+  {q:'I\'ll buy <span class="gap"></span> sunglasses here.',pt:'Perto, mais de um.',o:['this','these','that'],a:1,ex:'<b>these</b> sunglasses.'},
+  {q:'Do you like <span class="gap"></span> blue dress over there?',pt:'Longe, um só.',o:['this','that','those'],a:1,ex:'<b>that</b> dress over there.'},
+  {q:'I like <span class="gap"></span> trainers over there.',pt:'Longe, mais de um.',o:['these','those','that'],a:1,ex:'<b>those</b> trainers.'},
+  {q:'I prefer <span class="gap"></span> green one here.',pt:'Perto, um só.',o:['this','those','these'],a:0,ex:'<b>this</b> one.'},
+  {q:'Can you pass me <span class="gap"></span> sugar over there?',pt:'Longe, uma coisa.',o:['this','that','these'],a:1,ex:'<b>that</b> sugar.'},
+  {q:'Shall I put it all in <span class="gap"></span> bowl here?',pt:'Perto, uma coisa.',o:['this','those','that'],a:0,ex:'<b>this</b> bowl.'},
+  {q:'Do you like <span class="gap"></span> coat over there?',pt:'"over there" = longe.',o:['this','that'],a:1,ex:'<b>that</b> coat over there.'},
+  {type:'type',q:'Give me <span class="gap"></span> eggs behind you.',pt:'Longe, mais de um. Começa por "th".',a:['those'],ex:'<b>those</b> eggs.'},
+  {type:'type',q:'I\'ll cut up <span class="gap"></span> bananas here.',pt:'Perto, mais de um.',a:['these'],ex:'<b>these</b> bananas.'}
+ ]},
+{id:'can',ic:'4',en:'can · could',pt:'Conseguir agora e antes',
+ intro:{say:'I can swim. I can\'t sing. I could ride a bike when I was five. I couldn\'t read when I was two.',
+  html:`<div class="rule"><p class="t">Agora</p><ul><li>I <b>can</b> swim. · I <b>can't</b> sing.</li><li><b>Can</b> you swim? Yes, I can.</li></ul></div>
+  <div class="rule"><p class="t">No passado</p><ul><li>I <b>could</b> ride a bike when I was five.</li><li>I <b>couldn't</b> find her yesterday.</li></ul></div>
+  <div class="rule"><p class="t">Truque</p><p>Depois de can / could, o verbo fica normal: can <b>swim</b> (não "swims").</p></div>`},
+ qs:[
+  {q:'My dad <span class="gap"></span> speak six languages.',pt:'Agora.',o:['can','could'],a:0,ex:'Agora → <b>can</b>.'},
+  {q:'<span class="gap"></span> you ride a bike when you were five?',pt:'No passado.',o:['Can','Could'],a:1,ex:'Passado → <b>Could</b>.'},
+  {q:'You\'re talking very quietly. I <span class="gap"></span> hear you.',pt:'Agora, não consigo.',o:['can\'t','couldn\'t'],a:0,ex:'<b>can\'t</b> hear.'},
+  {q:'I looked for Sarah yesterday, but I <span class="gap"></span> find her.',pt:'Ontem = passado.',o:['can\'t','couldn\'t'],a:1,ex:'<b>couldn\'t</b> find.'},
+  {q:'Josie is tired, but she <span class="gap"></span> sleep.',pt:'Agora, não consegue.',o:['can\'t','couldn\'t'],a:0,ex:'<b>can\'t</b> sleep.'},
+  {q:'<span class="gap"></span> you say "hello" in three languages?',pt:'Agora.',o:['Can','Could'],a:0,ex:'<b>Can</b> you…?'},
+  {q:'She can <span class="gap"></span> very well.',pt:'Depois de "can" o verbo fica normal.',o:['sing','sings','singing'],a:0,ex:'can <b>sing</b>.'},
+  {type:'type',q:'When I was young, I <span class="gap"></span> run really fast.',pt:'Passado. Começa por "c".',a:['could'],ex:'<b>could</b>.'},
+  {type:'type',q:'<span class="gap"></span> you talk when you were two years old?',pt:'Passado.',a:['could'],ex:'<b>Could</b> you…?'}
+ ]},
+{id:'clothes',ic:'5',en:'Clothes and accessories',pt:'Roupa e acessórios',
+ intro:{say:'Backpack. Bracelet. Earrings. Jewellery. Make-up. Necklace. Tennis racket. Tracksuit. Trainers. Wallet.',
+  html:`${words([['backpack','mochila'],['bracelet','pulseira'],['earrings','brincos'],['jewellery','joias'],['make-up','maquilhagem'],['necklace','colar'],['tennis racket','raquete de ténis'],['tracksuit','fato de treino'],['trainers','sapatilhas'],['wallet','carteira']])}`},
+ qs:[
+  {q:'You keep money in it.',pt:'Onde guardas o dinheiro?',o:['wallet','backpack','bracelet'],a:0,ex:'<b>wallet</b>.'},
+  {q:'You wear them in your ears.',pt:'Nas orelhas.',o:['earrings','trainers','necklace'],a:0,ex:'<b>earrings</b>.'},
+  {q:'You wear them on your feet to do sport.',pt:'Nos pés.',o:['trainers','earrings','tracksuit'],a:0,ex:'<b>trainers</b>.'},
+  {q:'It has a top and trousers. You wear it to do sport.',pt:'Fato de treino.',o:['tracksuit','necklace','wallet'],a:0,ex:'<b>tracksuit</b>.'},
+  {q:'You carry things in it on your back.',pt:'Nas costas.',o:['backpack','bracelet','wallet'],a:0,ex:'<b>backpack</b>.'},
+  {q:'You wear it around your neck.',pt:'À volta do pescoço.',o:['necklace','bracelet','earrings'],a:0,ex:'<b>necklace</b>.'},
+  {q:'Don\'t forget your <span class="gap"></span> . You\'ve got tennis today.',pt:'Para jogar ténis.',o:['tennis racket','make-up','wallet'],a:0,ex:'<b>tennis racket</b>.'},
+  {type:'type',q:'Earrings, necklaces and bracelets are all <span class="gap"></span> .',pt:'Joias. Começa por "j".',a:['jewellery','jewelry'],ex:'<b>jewellery</b>.'},
+  {type:'type',q:'You wear a <span class="gap"></span> on your arm.',pt:'Pulseira. Começa por "b".',a:['bracelet'],ex:'<b>bracelet</b>.'}
+ ]},
+{id:'read5',ic:'6',en:'Reading: For sale!',pt:'Leitura: anúncios de venda',
+ story:['FOR SALE: Necklace.','It\'s very old but in perfect condition.','It is long and silver with a beautiful, large, green stone.','Only £20.','Other jewellery also for sale.','—','FOR SALE: Cool red backpack.','It is very big, so there is lots of space for your wallet, phone and papers.','Perfect condition because I only used it once.','I am selling it because I have too many bags. Only £10.'],
+ intro:{html:`<p>Lê os dois anúncios. Depois responde.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'What colour is the necklace?',pt:'De que cor é o colar?',o:['gold','silver','red'],a:1,ex:'<b>silver</b> com uma pedra verde.'},
+  {q:'What colour is the stone?',pt:'E a pedra?',o:['green','blue','red'],a:0,ex:'<b>green</b>.'},
+  {q:'How much is the necklace?',pt:'Quanto custa o colar?',o:['£10','£20','£30'],a:1,ex:'<b>£20</b>.'},
+  {q:'Why is the backpack in perfect condition?',pt:'Porque está perfeita?',o:['It is new from the shop.','The person only used it once.','It is made of metal.'],a:1,ex:'Só foi usada <b>uma vez</b>.'},
+  {q:'Why is the person selling the backpack?',pt:'Porque vende?',o:['It\'s broken.','They have too many bags.','It\'s too small.'],a:1,ex:'<b>too many bags</b>.'},
+  {type:'type',q:'The backpack costs £ <span class="gap"></span> .',pt:'Escreve o número.',a:['10'],ex:'<b>£10</b>.'}
+ ]},
+{id:'sb-shop',sb:1,ic:'7',en:'Reading: Why is shopping great?',pt:'Leitura: porque é bom ir às compras?',
+ story:['Paulina (17): I go shopping when I feel stressed. It makes me feel better. I go with friends and we chat and look in the windows. I don\'t need to spend money! Today I bought a backpack and some make-up, and I helped my friend choose a new wallet.','Alec (22): I work in a sports shop. I love my job because I help people choose trainers, tracksuits and tennis rackets. Before, I didn\'t have a job or any money. There aren\'t many jobs in my area, so lots of my friends work in shops.','Mai (34): I have a small shop. I sell fair trade necklaces, bracelets and earrings. I started two years ago. I buy the jewellery from villages in Thailand, my home country, so I help people there.'],
+ intro:{html:`<p>Ouve e lê o que dizem três pessoas. Depois responde: quem…?</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'Who comes from a different country?',pt:'Quem é de outro país?',o:['Paulina','Alec','Mai'],a:2,ex:'A <b>Mai</b> é da Tailândia.'},
+  {q:'Who is shopping with friends?',pt:'Quem está com amigos?',o:['Paulina','Alec','Mai'],a:0,ex:'A <b>Paulina</b>.'},
+  {q:'Who has their own shop?',pt:'Quem tem a sua própria loja?',o:['Paulina','Alec','Mai'],a:2,ex:'A <b>Mai</b>.'},
+  {q:'Who is happy to have a job?',pt:'Quem está contente por ter emprego?',o:['Paulina','Alec','Mai'],a:1,ex:'O <b>Alec</b>.'},
+  {q:'Who helped a friend?',pt:'Quem ajudou uma amiga?',o:['Paulina','Alec','Mai'],a:0,ex:'A <b>Paulina</b> ajudou a escolher uma carteira.'},
+  {q:'Who knows people who work in shops?',pt:'Quem tem amigos que trabalham em lojas?',o:['Paulina','Alec','Mai'],a:1,ex:'O <b>Alec</b>.'}
+ ]},
+{id:'sb-tidy',sb:1,ic:'8',en:'Reading: How to tidy',pt:'Leitura: como arrumar',
+ story:['Marie Kondo helps people to tidy their homes.','First of all, think about how you want your room to look. Draw a picture or write a description.','Then decide what things to keep.','Don\'t start small! Put all your clothes on your bed.','Does each thing "spark joy"? Does it make you happy?','If not, say "thank you and goodbye". Find new ways to use it. For example, use old socks for cleaning.','Don\'t buy anything new until your old things are organised!'],
+ intro:{html:`<p>Ouve e lê o texto. Depois diz se as frases são verdadeiras (True) ou falsas (False).</p>`},
+ qs:[
+  {q:'First, think about how you want your room to look.',pt:'Verdadeiro ou falso?',o:['True','False'],a:0,ex:'<b>True</b>.'},
+  {q:'You should start with something small, like socks.',pt:'Verdadeiro ou falso?',o:['True','False'],a:1,ex:'<b>False</b>. "Don\'t start small!"'},
+  {q:'"Spark joy" means it makes you happy.',pt:'Verdadeiro ou falso?',o:['True','False'],a:0,ex:'<b>True</b>.'},
+  {q:'You can use old socks for cleaning.',pt:'Verdadeiro ou falso?',o:['True','False'],a:0,ex:'<b>True</b>.'},
+  {q:'Buy new things before you tidy.',pt:'Verdadeiro ou falso?',o:['True','False'],a:1,ex:'<b>False</b>. Não compres nada novo.'}
+ ]},
+{id:'w-advert',kind:'write',ic:'A',en:'Write: An online advert',pt:'Escrever um anúncio de venda',
+ task:'Write an advert to sell something you don\'t use. Describe it, say why you are selling it and give the price.',
+ taskPt:'Escreve um anúncio para vender algo que já não usas. Descreve, diz porque vendes e o preço.',
+ min:25,
+ starters:['FOR SALE','It is ','It is in perfect condition because ','I am selling it because ','Only £'],
+ bank:['for sale','perfect','condition','big','small','soft','plastic','leather','metal','cotton','because','only','£'],
+ checks:[
+  {l:'Tem o título "For sale"',re:/for sale/i},
+  {l:'Usa adjetivos para descrever',re:/\b(big|small|soft|perfect|old|new|red|blue|black|white|green|plastic|leather|metal|cotton|silver|gold|broken|clean)\b/i},
+  {l:'Diz porque vendes (because)',re:/\bbecause\b/i},
+  {l:'Diz o preço (£ ou euros)',re:/(£|€|\beuros?\b|\d)/i},
+  {l:'Começa com letra maiúscula',re:/^\s*[A-Z]/}],
+ model:'FOR SALE\nBlue and green trainers, size 39. They are very comfortable and perfect for sport. I didn\'t wear them much, so they are in good condition. I am selling them because they are too small for me. Only £10.'},
+{id:'w-things',kind:'write',ic:'B',en:'Write: My favourite things',pt:'Escrever sobre as tuas coisas preferidas',
+ task:'Describe three things you like in your bedroom. Use adjectives in the right order.',
+ taskPt:'Descreve três coisas de que gostas no teu quarto. Usa adjetivos pela ordem certa.',
+ min:25,
+ starters:['In my bedroom I have got ','My favourite thing is ','I also like ','It is made of '],
+ bank:['soft','old','new','perfect','big','small','red','blue','black','white','plastic','metal','leather','cotton','this','these'],
+ checks:[
+  {l:'Usa cores',re:/\b(red|blue|green|black|white|yellow|pink|purple|orange|brown|grey|gray)\b/i},
+  {l:'Usa materiais (plastic, metal, cotton…)',re:/\b(plastic|metal|cotton|leather|wood|wooden|gold|silver)\b/i},
+  {l:'Escreve pelo menos 3 frases',fn:t=>(t.match(/[.!?]/g)||[]).length>=3},
+  {l:'Começa com letra maiúscula',re:/^\s*[A-Z]/}],
+ model:'In my bedroom I have got a soft blue cotton blanket. My favourite thing is a small black metal lamp. I also like my old brown leather backpack. It is perfect for school.'}
+]},
+
+{id:'u6',n:'6',title:'Unit 6',name:'It\'s showtime!',locked:true,sections:[
+{id:'ent',ic:'1',en:'Kinds of entertainment',pt:'Tipos de espetáculos',
+ intro:{say:'Cartoon. Circus. Comedy. Concert. Exhibition. Food festival. Play. Science fiction film. Soap opera. TV show.',
+  html:`${words([['cartoon','desenhos animados'],['circus','circo'],['comedy','comédia'],['concert','concerto'],['exhibition','exposição'],['food festival','festival de comida'],['play','peça de teatro'],['science fiction film','filme de ficção científica'],['soap opera','novela'],['TV show','programa de TV']])}`},
+ qs:[
+  {q:'"Mia & Mike – every night at 7 pm on Channel 6"',pt:'Uma história na TV todos os dias.',o:['soap opera','circus','exhibition'],a:0,ex:'<b>soap opera</b> = novela.'},
+  {q:'"Paintings by local artists – City Gallery"',pt:'Quadros numa galeria.',o:['concert','exhibition','comedy'],a:1,ex:'<b>exhibition</b> = exposição.'},
+  {q:'"Catch the Robot – in cinemas from October"',pt:'Filme com robôs.',o:['science fiction film','food festival','play'],a:0,ex:'<b>science fiction film</b>.'},
+  {q:'"Ha ha! He he! – at the Blue Theatre"',pt:'Para rir.',o:['comedy','soap opera','exhibition'],a:0,ex:'<b>comedy</b>.'},
+  {q:'"50 kinds of food – 1 big tent"',pt:'Muita comida.',o:['food festival','concert','cartoon'],a:0,ex:'<b>food festival</b>.'},
+  {q:'I went to the theatre to see my cousin in a school <span class="gap"></span> .',pt:'Peça de teatro.',o:['play','cartoon','soap opera'],a:0,ex:'school <b>play</b>.'},
+  {q:'I\'m going to a <span class="gap"></span> to see my favourite band!',pt:'Música ao vivo.',o:['concert','exhibition','circus'],a:0,ex:'<b>concert</b>.'},
+  {q:'Which one do you usually watch on a screen?',pt:'Vê-se num ecrã.',o:['cartoon','circus','concert'],a:0,ex:'<b>cartoon</b>.'},
+  {type:'type',q:'Clowns, acrobats and a big tent: the <span class="gap"></span> .',pt:'Começa por "c". 6 letras.',a:['circus'],ex:'<b>circus</b>.'}
+ ]},
+{id:'music',ic:'2',en:'Kinds of music',pt:'Tipos de música',
+ intro:{say:'Classical. Hip hop. Jazz. Opera. Pop. Rock.',
+  html:`${words([['classical','clássica (Mozart, Beethoven)'],['hip hop','hip hop (falado, rápido)'],['jazz','jazz (trompete, piano)'],['opera','ópera (cantado, alto)'],['pop','pop (moderna, dança)'],['rock','rock (guitarra elétrica, bateria)']])}`},
+ qs:[
+  {q:'Beethoven, Mozart and Bach wrote this music.',pt:'Música antiga com orquestra.',o:['classical','hip hop','rock'],a:0,ex:'<b>classical</b>.'},
+  {q:'A play that people sing, often loudly. Example: Carmen.',pt:'Teatro cantado.',o:['opera','jazz','pop'],a:0,ex:'<b>opera</b>.'},
+  {q:'Loud music with electric guitars and drums.',pt:'Guitarras elétricas.',o:['rock','classical','opera'],a:0,ex:'<b>rock</b>.'},
+  {q:'The singer speaks the words, often quickly.',pt:'Fala rápido.',o:['hip hop','classical','jazz'],a:0,ex:'<b>hip hop</b>.'},
+  {q:'It started in the USA. It often has trumpets and pianos.',pt:'Trompetes, piano.',o:['jazz','rock','pop'],a:0,ex:'<b>jazz</b>.'},
+  {q:'Modern music with singing and dancing. Famous bands from South Korea!',pt:'K-pop!',o:['pop','opera','classical'],a:0,ex:'<b>pop</b>.'},
+  {type:'type',q:'Mozart\'s "The Marriage of Figaro" is an <span class="gap"></span> .',pt:'Começa por "o".',a:['opera'],ex:'<b>opera</b>.'}
+ ]},
+{id:'ever',ic:'3',en:'Have you ever…?',pt:'Já alguma vez…?',
+ intro:{say:'Have you ever been to Paris? Yes, I have. No, I haven\'t. Have you ever seen a lion? Have you ever eaten sushi?',
+  html:`<div class="rule"><p class="t">Pergunta</p><p><b>Have you ever</b> + particípio…?<br>Have you ever <b>seen</b> a lion?</p></div>
+  <div class="rule"><p class="t">Resposta curta</p><p>Yes, I <b>have</b>. · No, I <b>haven't</b>.</p></div>
+  <div class="rule"><p class="t">Particípios a decorar</p><ul><li>be → <b>been</b> · go → <b>gone/been</b> · see → <b>seen</b></li><li>eat → <b>eaten</b> · swim → <b>swum</b> · meet → <b>met</b></li><li>do → <b>done</b> · make → <b>made</b> · read → <b>read</b></li><li>regulares: visit → <b>visited</b> · play → <b>played</b></li></ul></div>`},
+ qs:[
+  {q:'Have you ever <span class="gap"></span> a famous person?',pt:'meet → ?',o:['meet','met','meeted'],a:1,ex:'meet → <b>met</b>.'},
+  {q:'Have you ever <span class="gap"></span> a play at the theatre?',pt:'see → ?',o:['saw','seen','see'],a:1,ex:'see → <b>seen</b>.'},
+  {q:'Have you ever <span class="gap"></span> in the sea?',pt:'swim → ?',o:['swum','swam','swimmed'],a:0,ex:'swim → <b>swum</b>.'},
+  {q:'Have you ever <span class="gap"></span> Mexican food?',pt:'eat → ?',o:['ate','eaten','eat'],a:1,ex:'eat → <b>eaten</b>.'},
+  {q:'Have you ever been to France?<br>No, I <span class="gap"></span> .',pt:'Resposta curta negativa.',o:['haven\'t','didn\'t','don\'t'],a:0,ex:'No, I <b>haven\'t</b>.'},
+  {q:'Have you ever visited the circus?<br>Yes, I <span class="gap"></span> .',pt:'Resposta curta.',o:['have','did','am'],a:0,ex:'Yes, I <b>have</b>.'},
+  {q:'<span class="gap"></span> you ever watched a soap opera?',pt:'Começa a pergunta.',o:['Have','Did','Do'],a:0,ex:'<b>Have</b> you ever…?'},
+  {type:'type',q:'Have you ever <span class="gap"></span> a cake? (make)',pt:'make → ? Começa por "m".',a:['made'],ex:'make → <b>made</b>.'},
+  {type:'type',q:'Have you ever <span class="gap"></span> to Paris? (be)',pt:'be → ? 4 letras.',a:['been'],ex:'be → <b>been</b>.'},
+  {type:'order',q:'Put the words in order.',pt:'Já alguma vez estiveste num festival de comédia?',a:['Have','you','ever','been','to','a','comedy','festival','?'],ex:'<b>Have you ever been to a comedy festival?</b>'}
+ ]},
+{id:'quant',ic:'4',en:'a lot of · much · many · a few · a little',pt:'Quantidades',
+ intro:{say:'A lot of friends. Many friends. Much money. A few guitars. A little time. Few people. Little time.',
+  html:`<div class="rule"><p class="t">Muito</p><ul><li>contáveis: <b>many</b> / <b>a lot of</b> friends</li><li>incontáveis: <b>much</b> / <b>a lot of</b> money</li><li>Frases normais (+): usa <b>a lot of</b>.</li></ul></div>
+  <div class="rule"><p class="t">Pouco</p><ul><li>contáveis: <b>a few</b> guitars (alguns, positivo)</li><li>incontáveis: <b>a little</b> time (um bocadinho, positivo)</li><li><b>few</b> / <b>little</b> sem "a" = quase nenhum (negativo)</li></ul></div>`},
+ qs:[
+  {q:'There aren\'t <span class="gap"></span> CDs in my house.',pt:'"CDs" contam-se.',o:['much','many'],a:1,ex:'not <b>many</b> CDs.'},
+  {q:'I don\'t listen to <span class="gap"></span> classical music.',pt:'"music" não se conta.',o:['much','many'],a:0,ex:'not <b>much</b> music.'},
+  {q:'I can play <span class="gap"></span> different instruments.',pt:'Alguns (contáveis).',o:['a few','a little'],a:0,ex:'<b>a few</b> instruments.'},
+  {q:'I only have <span class="gap"></span> money left.',pt:'Um bocadinho (incontável).',o:['a few','a little'],a:1,ex:'<b>a little</b> money.'},
+  {q:'We\'ve got <span class="gap"></span> pets. I love animals!',pt:'Muitos (frase normal +).',o:['much','a lot of','a little'],a:1,ex:'<b>a lot of</b> pets.'},
+  {q:'How <span class="gap"></span> books do you have?',pt:'"books" contam-se.',o:['much','many'],a:1,ex:'How <b>many</b>.'},
+  {q:'Can you buy some milk? We haven\'t got <span class="gap"></span> left.',pt:'"milk" não se conta.',o:['much','many'],a:0,ex:'not <b>much</b>.'},
+  {q:'I need to buy <span class="gap"></span> things for dinner.',pt:'Algumas coisas.',o:['a few','a little','much'],a:0,ex:'<b>a few</b> things.'},
+  {type:'type',q:'Ellie has a <span class="gap"></span> of friends. She\'s very popular.',pt:'"a <span class="gap"></span>_ of". 3 letras.',a:['lot'],ex:'a <b>lot</b> of friends.'}
+ ]},
+{id:'read6',ic:'5',en:'Reading: Comedy festival',pt:'Leitura: festival de comédia',
+ story:['The Bankton Comedy Festival is back for the fifth year!','There are comedy shows in three theatres from Friday to Sunday.','There is a big concert in Avermore Park after lunch on Saturday.','There is also a small food festival with food from around the world, and an exhibition of local artists in the town hall.','You can buy tickets on our website or at the town hall.','Our circus tent is back too! There are shows for children on Saturday and Sunday morning.','New this year: comedy classes on Saturday afternoon, to learn to be funnier!','On Saturday evening there is a comedy competition. The winner won\'t get money, but they can have a show at next year\'s festival!'],
+ intro:{html:`<p>Ouve e lê o anúncio do festival. Depois responde.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'When can people enjoy music at the festival?',pt:'Quando há música?',o:['on Saturday afternoon','on Friday morning','on Sunday evening'],a:0,ex:'O concerto é <b>sábado depois do almoço</b>.'},
+  {q:'Where can children enjoy the festival most?',pt:'O melhor sítio para crianças?',o:['in the town hall','in a circus tent','in the park café'],a:1,ex:'<b>in a circus tent</b>.'},
+  {q:'What is new this year?',pt:'O que é novo?',o:['the competition','the comedy classes','the food festival'],a:1,ex:'<b>the comedy classes</b> ("for the first time").'},
+  {q:'How can someone be in a show next year?',pt:'Como entrar no festival do próximo ano?',o:['by buying a ticket','by winning a competition','by taking a class'],a:1,ex:'<b>by winning a competition</b>.'},
+  {q:'Can you win money at the festival?',pt:'Pode-se ganhar dinheiro?',o:['Yes','No'],a:1,ex:'<b>No</b>. "The winner won\'t become rich".'},
+  {q:'Can you see an art exhibition?',pt:'Há exposição de arte?',o:['Yes','No'],a:0,ex:'<b>Yes</b>, na câmara (town hall).'}
+ ]},
+{id:'sb-viral',sb:1,ic:'6',en:'Reading: My uncle went viral!',pt:'Leitura: o tio ficou famoso na internet',
+ story:['My uncle Bob organises food festivals for his job. He works from home with his cat.','Sometimes he answers questions about food on a TV show.','A few months ago, he "went viral". Over 10 million people saw a video of him!','During an interview about a food festival, his cat walked into the room.','It climbed the bookcase behind him and walked along the top.','A glass bowl fell off and broke! The cat jumped onto a lamp and then ran out.','Bob was wearing headphones. He didn\'t hear anything! He just continued talking.','At first Bob didn\'t like it. Later he understood it was funny.','A month later he was on a TV show called "Very Viral" and he enjoyed it.'],
+ intro:{html:`<p>Ouve e lê o texto do Jack sobre o tio. Depois responde.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'What is Bob\'s job?',pt:'Qual é o trabalho do Bob?',o:['He organises food festivals.','He is a vet.','He is a TV presenter.'],a:0,ex:'Organiza <b>festivais de comida</b>.'},
+  {q:'What did the cat do?',pt:'O que fez o gato?',o:['It walked on some furniture.','It ate Bob\'s food.','It slept on the bed.'],a:0,ex:'Subiu à estante: <b>walked on some furniture</b>.'},
+  {q:'What fell and broke?',pt:'O que se partiu?',o:['a lamp','a glass bowl','a phone'],a:1,ex:'<b>a glass bowl</b>.'},
+  {q:'Why didn\'t Bob stop talking?',pt:'Porque continuou a falar?',o:['He was wearing headphones.','He didn\'t like the cat.','He was angry.'],a:0,ex:'Tinha <b>auscultadores</b> e não ouviu nada.'},
+  {q:'How did Bob feel at the end?',pt:'Como se sentiu no fim?',o:['pleased','angry','scared'],a:0,ex:'<b>pleased</b>: gostou de ir ao "Very Viral".'},
+  {q:'"Went viral" means…',pt:'O que quer dizer?',o:['lots of people saw it online','he was ill','he lost his job'],a:0,ex:'Muita gente viu na internet.'}
+ ]},
+{id:'sb-worst',sb:1,ic:'7',en:'Reading: The worst music on Earth?',pt:'Leitura: a pior música do mundo?',
+ story:['Renata: For 72 hours I ate the worst food on Earth: lettuce! Now I challenge Stu, Didar and Asma to listen to the worst music on Earth.','Stu: I hate opera. I listened to "The Marriage of Figaro" by Mozart. People say it\'s a comedy, but I didn\'t laugh once! Now I think opera is very long and very boring.','Didar: I thought jazz was the worst music. But there are lots of different kinds. Now I love jazz you can dance to!','Asma: My favourite music is classical, and I play classical guitar. My dad lent me his rock music. At first I hated it. Now I like some of the guitarists, but I still hate the singing.'],
+ intro:{html:`<p>Ouve e lê as mensagens. Depois responde: quem…?</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'Who didn\'t think something was funny?',pt:'Quem não achou piada?',o:['Stu','Didar','Asma'],a:0,ex:'O <b>Stu</b> não se riu.'},
+  {q:'Who borrowed music from a family member?',pt:'Quem pediu música emprestada?',o:['Stu','Didar','Asma'],a:2,ex:'A <b>Asma</b>, ao pai.'},
+  {q:'Who asked friends to do a challenge?',pt:'Quem lançou o desafio?',o:['Renata','Stu','Asma'],a:0,ex:'A <b>Renata</b>.'},
+  {q:'Who plays an instrument?',pt:'Quem toca um instrumento?',o:['Stu','Didar','Asma'],a:2,ex:'A <b>Asma</b> toca guitarra.'},
+  {q:'Who likes a new kind of music now?',pt:'Quem passou a gostar?',o:['Stu','Didar','Renata'],a:1,ex:'O <b>Didar</b> gosta de jazz agora.'},
+  {q:'What did Renata eat for 72 hours?',pt:'O que comeu a Renata?',o:['lettuce','pizza','fish'],a:0,ex:'<b>lettuce</b> = alface.'}
+ ]},
+{id:'sb-opinion',sb:1,ic:'8',en:'Giving opinions',pt:'Dar opinião, concordar, discordar',
+ intro:{say:'I think. In my opinion. I agree because. Yes, that\'s right. Well, I disagree because. Good idea! That\'s interesting.',
+  html:`<div class="rule"><p class="t">Dar opinião</p><p>I think… · In my opinion,…</p></div>
+  <div class="rule"><p class="t">Concordar</p><p>I agree because… · Yes, that's right!</p></div>
+  <div class="rule"><p class="t">Discordar (com educação)</p><p>Yes, but… · Well, I disagree because…</p></div>
+  <div class="rule"><p class="t">Responder bem</p><p>Good idea! · That's interesting. · Yes, that's true!</p></div>`},
+ qs:[
+  {q:'Which phrase gives an opinion?',pt:'Dar opinião.',o:['In my opinion…','Good idea!','Thank you.'],a:0,ex:'<b>In my opinion…</b>'},
+  {q:'Which phrase agrees?',pt:'Concordar.',o:['I disagree because…','Yes, that\'s right!','Yes, but…'],a:1,ex:'<b>Yes, that\'s right!</b>'},
+  {q:'Which phrase disagrees politely?',pt:'Discordar com educação.',o:['Well, I disagree because…','That\'s stupid!','I agree.'],a:0,ex:'<b>Well, I disagree because…</b>'},
+  {q:'Which is open body language?',pt:'Linguagem corporal aberta.',o:['smiling and looking forward','arms crossed','looking down'],a:0,ex:'<b>Sorrir e olhar em frente</b>.'},
+  {q:'"Cartoons are great." – "<span class="gap"></span> I love them too!"',pt:'Concordar.',o:['I agree!','I disagree.'],a:0,ex:'<b>I agree!</b>'}
+ ]},
+{id:'w-script',kind:'write',ic:'A',en:'Write: A short script',pt:'Escrever um guião',
+ task:'Write a short script for a funny scene with two characters. Add stage directions in CAPITALS.',
+ taskPt:'Escreve um guião curto e engraçado com duas personagens. Põe as indicações de palco em MAIÚSCULAS.',
+ min:30,
+ starters:['SAM IS SITTING AT A DESK.','Brian: ','Sam: ','BRIAN LEAVES.'],
+ bank:['IS SITTING','IS STANDING','ENTERS','LEAVES','LAUGHS','Don\'t move!','Surprise!','What\'s wrong?'],
+ checks:[
+  {l:'Tem nome + dois pontos (Sam: …)',re:/^[A-Z][a-z]+\s*:/m},
+  {l:'Tem indicações em MAIÚSCULAS',re:/\b[A-Z]{3,}\s+[A-Z]{3,}/},
+  {l:'Tem pelo menos duas personagens',fn:t=>new Set((t.match(/^[A-Z][a-z]+(?=\s*:)/gm)||[])).size>=2},
+  {l:'Tem pelo menos 30 palavras',fn:t=>wordCount(t)>=30}],
+ model:'AMY AND JIM ARE IN THE KITCHEN.\nAmy: Don\'t be angry, but I need to tell you something.\nJim: Why? What have you done?\nAmy: I know your secret. It\'s your birthday today!\nFRIENDS JUMP OUT.\nFriends: Surprise!\nJIM LAUGHS.'},
+{id:'w-ever',kind:'write',ic:'B',en:'Write: Have you ever…?',pt:'Escrever sobre experiências',
+ task:'Write about three things you have done and one thing you have never done.',
+ taskPt:'Escreve sobre três coisas que já fizeste e uma que nunca fizeste.',
+ min:25,
+ starters:['I have been to ','I have seen ','I have eaten ','I have never '],
+ bank:['have been','have seen','have eaten','have met','have swum','have never','a concert','a circus','a play','because'],
+ checks:[
+  {l:'Usa "I have…" ou "I\'ve…"',re:/\b(I have|I've)\b/i},
+  {l:'Usa "never"',re:/\bnever\b/i},
+  {l:'Usa um particípio (been, seen, eaten…)',re:/\b(been|seen|eaten|met|swum|done|made|visited|watched|played)\b/i},
+  {l:'Escreve pelo menos 4 frases',fn:t=>(t.match(/[.!?]/g)||[]).length>=4}],
+ model:'I have been to a pop concert. I have seen a play at the theatre. I have eaten sushi and I loved it. I have never been to the circus, but I want to go!'}
+]},
+{id:'u7',n:'7',title:'Unit 7',name:'Take CTRL',locked:true,sections:[
+{id:'tech',ic:'1',en:'Technology',pt:'Tecnologia',
+ intro:{say:'Battery. Charger. Drone. Headphones. Keyboard. Laptop. Mobile phone. Printer. Robot. Screen. Speakers. Tablet.',
+  html:`${words([['battery','bateria'],['charger','carregador'],['drone','drone'],['headphones','auscultadores'],['keyboard','teclado'],['laptop','portátil'],['mobile phone','telemóvel'],['printer','impressora'],['robot','robô'],['screen','ecrã'],['speakers','colunas'],['tablet','tablet']])}`},
+ qs:[
+  {img:'headphones',q:'What are they?',pt:'Para ouvir música só tu.',o:['headphones','speakers','keyboard'],a:0,ex:'<b>headphones</b>.'},
+  {img:'computer',q:'What is it?',pt:'Computador que se fecha e leva.',o:['laptop','printer','drone'],a:0,ex:'<b>laptop</b>.'},
+  {q:'My phone has 5% <span class="gap"></span> . I need my charger!',pt:'Bateria.',o:['battery','screen','printer'],a:0,ex:'5% <b>battery</b>.'},
+  {q:'Can you put more paper in the <span class="gap"></span> ?',pt:'Impressora.',o:['printer','speakers','drone'],a:0,ex:'the <b>printer</b>.'},
+  {q:'It flies and takes photos from the sky.',pt:'Voa.',o:['drone','robot','tablet'],a:0,ex:'<b>drone</b>.'},
+  {q:'You type letters on it.',pt:'Escreves com ele.',o:['keyboard','screen','charger'],a:0,ex:'<b>keyboard</b>.'},
+  {q:'Music plays loudly from the <span class="gap"></span> .',pt:'Colunas.',o:['speakers','headphones','battery'],a:0,ex:'<b>speakers</b>.'},
+  {q:'You use it to charge your phone.',pt:'Carregador.',o:['charger','keyboard','printer'],a:0,ex:'<b>charger</b>.'},
+  {type:'type',q:'A machine that can move and do jobs is a <span class="gap"></span> .',pt:'Robô. 5 letras.',a:['robot'],ex:'<b>robot</b>.'},
+  {type:'type',q:'You look at the <span class="gap"></span> of your phone.',pt:'Ecrã. Começa por "s".',a:['screen'],ex:'<b>screen</b>.'}
+ ]},
+{id:'phrases',ic:'2',en:'Technology phrases',pt:'Expressões de tecnologia',
+ intro:{say:'Connect to the wi-fi. Download a game. Look online. Remember my password. Send a text. Tap the screen. Use an app. Watch videos.',
+  html:`${words([['connect to the wi-fi','ligar à rede wi-fi'],['download a game','descarregar um jogo'],['look online','procurar na internet'],['remember my password','lembrar a palavra-passe'],['send a text','mandar uma mensagem'],['tap the screen','tocar no ecrã'],['use an app','usar uma aplicação'],['watch videos','ver vídeos']])}`},
+ qs:[
+  {q:'connect <span class="gap"></span> the wi-fi',pt:'Ligar à rede.',o:['to','on','at'],a:0,ex:'connect <b>to</b> the wi-fi.'},
+  {q:'<span class="gap"></span> a text',pt:'Mandar uma mensagem.',o:['send','tap','watch'],a:0,ex:'<b>send</b> a text.'},
+  {q:'<span class="gap"></span> the screen',pt:'Tocar no ecrã.',o:['tap','download','send'],a:0,ex:'<b>tap</b> the screen.'},
+  {q:'<span class="gap"></span> a game',pt:'Descarregar um jogo.',o:['download','remember','connect'],a:0,ex:'<b>download</b> a game.'},
+  {q:'<span class="gap"></span> my password',pt:'Lembrar a palavra-passe.',o:['remember','watch','tap'],a:0,ex:'<b>remember</b> my password.'},
+  {q:'Sam doesn\'t know what time the film starts. Please <span class="gap"></span> a text to tell him.',pt:'Mandar mensagem.',o:['send','use','look'],a:0,ex:'<b>send</b> a text.'},
+  {q:'When I don\'t know how to cook something, I <span class="gap"></span> videos online.',pt:'Ver vídeos.',o:['watch','tap','connect'],a:0,ex:'<b>watch</b> videos.'},
+  {q:'My parents <span class="gap"></span> an app to choose their shopping.',pt:'Usar uma app.',o:['use','send','download'],a:0,ex:'<b>use</b> an app.'},
+  {type:'type',q:'look <span class="gap"></span> (procurar na internet)',pt:'Começa por "o".',a:['online'],ex:'look <b>online</b>.'}
+ ]},
+{id:'passive',ic:'3',en:'The passive',pt:'A voz passiva',
+ intro:{say:'Phones are sold every year. The first email was sent in 1971. Romeo and Juliet was written by Shakespeare.',
+  html:`<div class="rule"><p class="t">Como se faz</p><p><b>be</b> + particípio (made, sold, written…)</p></div>
+  <div class="rule"><p class="t">Presente</p><ul><li>It <b>is made</b> in China.</li><li>Phones <b>are sold</b> every year.</li></ul></div>
+  <div class="rule"><p class="t">Passado</p><ul><li>Our school <b>was built</b> in 2010.</li><li>These books <b>were written</b> long ago.</li></ul></div>
+  <div class="rule"><p class="t">Quem fez?</p><p>Usa <b>by</b>: written <b>by</b> Shakespeare.</p></div>`},
+ qs:[
+  {q:'Cars <span class="gap"></span> built in that factory.',pt:'Presente, plural.',o:['is','are','was'],a:1,ex:'cars → <b>are</b> built.'},
+  {q:'Our school <span class="gap"></span> built in 2010.',pt:'Passado, singular.',o:['is','was','were'],a:1,ex:'2010 → <b>was</b> built.'},
+  {q:'These headphones <span class="gap"></span> made in China.',pt:'Passado, plural.',o:['was','were','is'],a:1,ex:'<b>were</b> made.'},
+  {q:'London <span class="gap"></span> visited by millions of people every year.',pt:'Todos os anos = presente.',o:['is','was','are'],a:0,ex:'<b>is</b> visited.'},
+  {q:'Don Quixote was written <span class="gap"></span> Miguel de Cervantes.',pt:'Quem escreveu?',o:['by','of','from'],a:0,ex:'written <b>by</b>.'},
+  {q:'Bananas <span class="gap"></span> grown in cold countries.',pt:'Negativa, plural.',o:['aren\'t','isn\'t','wasn\'t'],a:0,ex:'<b>aren\'t</b> grown.'},
+  {q:'Active or passive? "The robots are made in South Korea."',pt:'Tem be + particípio?',o:['active','passive'],a:1,ex:'<b>passive</b>.'},
+  {q:'Active or passive? "Many students use tablets."',pt:'Tem be + particípio?',o:['active','passive'],a:0,ex:'<b>active</b>.'},
+  {type:'type',q:'My mum\'s phone was <span class="gap"></span> yesterday. (steal)',pt:'steal → particípio. Começa por "st".',a:['stolen'],ex:'was <b>stolen</b>.'},
+  {type:'order',q:'Put the words in order.',pt:'O primeiro email foi enviado em 1971.',a:['The','first','email','was','sent','in','1971','.'],ex:'<b>The first email was sent in 1971.</b>'}
+ ]},
+{id:'adverb',ic:'4',en:'Adverbs: quickly · well',pt:'Advérbios de modo',
+ intro:{say:'Quickly. Slowly. Quietly. Beautifully. Happily. Angrily. Well. Fast. Hard. Late.',
+  html:`<div class="rule"><p class="t">Dizem COMO se faz</p><p>adjetivo + <b>-ly</b>: quick → quick<b>ly</b> · slow → slow<b>ly</b></p></div>
+  <div class="rule"><p class="t">Cuidado</p><ul><li>happy → <b>happily</b> · angry → <b>angrily</b> (y → ily)</li><li>comfortable → <b>comfortably</b></li><li>good → <b>well</b>!</li><li>fast → fast · hard → hard · late → late · early → early</li></ul></div>
+  <div class="rule"><p class="t">Adjetivo ou advérbio?</p><p>The test was <b>easy</b>. (coisa) · I did it <b>easily</b>. (ação)</p></div>`},
+ qs:[
+  {q:'good → ?',pt:'Advérbio de "good".',o:['goodly','well','good'],a:1,ex:'good → <b>well</b>.'},
+  {q:'happy → ?',pt:'y → ily.',o:['happyly','happily','happly'],a:1,ex:'<b>happily</b>.'},
+  {q:'My drone is old, but it still flies <span class="gap"></span> .',pt:'Como voa?',o:['perfect','perfectly'],a:1,ex:'flies <b>perfectly</b>.'},
+  {q:'My grandma\'s English is <span class="gap"></span> .',pt:'Descreve "English" (coisa).',o:['perfect','perfectly'],a:0,ex:'is <b>perfect</b>.'},
+  {q:'The internet is very <span class="gap"></span> today.',pt:'Descreve "internet".',o:['slow','slowly'],a:0,ex:'is <b>slow</b>.'},
+  {q:'I type my passwords <span class="gap"></span> and carefully.',pt:'Como escrevo?',o:['slow','slowly'],a:1,ex:'type <b>slowly</b>.'},
+  {q:'We didn\'t play very <span class="gap"></span> , so we didn\'t win.',pt:'good → ?',o:['good','well'],a:1,ex:'play <b>well</b>.'},
+  {q:'He got up <span class="gap"></span> and had to run to school.',pt:'"late" não muda.',o:['late','lately'],a:0,ex:'got up <b>late</b>.'},
+  {type:'type',q:'She speaks so <span class="gap"></span> ! I can\'t understand. (quick)',pt:'Junta -ly.',a:['quickly'],ex:'<b>quickly</b>.'},
+  {type:'type',q:'My teacher looked at me <span class="gap"></span> . (angry)',pt:'y → ily.',a:['angrily'],ex:'<b>angrily</b>.'}
+ ]},
+{id:'read7',ic:'5',en:'Reading: Buy a ROBOT!',pt:'Leitura: compra um robô!',
+ story:['Do you need help with your studies? Would you like a teacher that can answer your questions 24 hours a day?','The ROBOTEACH500 is here to help you learn!','This small but amazing robot can answer any question, give you study advice and help you with your homework.','It can also print your homework with its own printer!','The battery lasts for five hours, and it comes with a charger.','You can connect it to your laptop or tablet.','When you finish studying, you can relax by listening to music or watching videos.'],
+ intro:{html:`<p>Ouve e lê o anúncio. Depois responde.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'A teacher that can <span class="gap"></span> your questions.',pt:'Responder.',o:['ask','give','answer'],a:2,ex:'<b>answer</b> questions.'},
+  {q:'This small <span class="gap"></span> amazing robot…',pt:'Pequeno MAS incrível.',o:['but','so','because'],a:0,ex:'small <b>but</b> amazing.'},
+  {q:'The <span class="gap"></span> lasts for five hours.',pt:'O que dura 5 horas?',o:['screen','battery','headphones'],a:1,ex:'the <b>battery</b>.'},
+  {q:'It comes <span class="gap"></span> a charger.',pt:'Vem COM um carregador.',o:['by','for','with'],a:2,ex:'comes <b>with</b>.'},
+  {q:'<span class="gap"></span> you finish studying, you can relax.',pt:'Quando acabares.',o:['When','Before','During'],a:0,ex:'<b>When</b> you finish.'},
+  {q:'…listening to music or <span class="gap"></span> videos.',pt:'Ver vídeos.',o:['seeing','watching','doing'],a:1,ex:'<b>watching</b> videos.'},
+  {q:'What can the robot print?',pt:'O que imprime?',o:['your homework','photos of you','money'],a:0,ex:'<b>your homework</b>.'}
+ ]},
+{id:'sb-sportbox',sb:1,ic:'6',en:'Reading: A sports box',pt:'Leitura: uma caixa de desporto',
+ story:['There are lots of parks in the city, with amazing places to play sports.','But often, people haven\'t got the equipment they need.','My invention is a box which stores sports equipment in the park.','It can contain a chess board or tennis rackets. A large box can even have a surfboard inside!','People pay to borrow the equipment with a mobile phone.','If any equipment is broken, the box sends a message to a manager.','These boxes help people learn, play, stay healthy and meet new people.'],
+ intro:{html:`<p>Ouve e lê a invenção. Depois escolhe a palavra certa.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'Parks with amazing <span class="gap"></span> to play sports.',pt:'Sítios.',o:['bits','rooms','places'],a:2,ex:'<b>places</b>.'},
+  {q:'People can <span class="gap"></span> windsurfing on a lake.',pt:'"<span class="gap"></span>_ windsurfing".',o:['go','play','take'],a:0,ex:'<b>go</b> windsurfing.'},
+  {q:'A large box can <span class="gap"></span> have a surfboard inside!',pt:'Até.',o:['very','even','only'],a:1,ex:'can <b>even</b> have.'},
+  {q:'People pay to <span class="gap"></span> the equipment.',pt:'Pedir emprestado.',o:['lend','work','borrow'],a:2,ex:'<b>borrow</b>.'},
+  {q:'If any equipment is <span class="gap"></span> , it is repaired.',pt:'Estragado.',o:['empty','dirty','broken'],a:2,ex:'<b>broken</b>.'},
+  {q:'The boxes help people stay <span class="gap"></span> .',pt:'Saudáveis.',o:['comfortable','healthy','interesting'],a:1,ex:'stay <b>healthy</b>.'}
+ ]},
+{id:'sb-invent',sb:1,ic:'7',en:'Reading: Great inventions?',pt:'Leitura: grandes invenções?',
+ story:['1. The phone-holder tie: you can watch videos on the way to school. BUT the phone is very close to your face, and the tie is heavy and uncomfortable.','2. The wi-fi password robot: wave to the robot and it gives you the café\'s wi-fi password. BUT robots are expensive, and there is a cheaper way.','3. The chessboard drone: it flies between houses so you can play chess with a friend. BUT each move takes 5 minutes, so a game takes more than three hours!'],
+ intro:{html:`<p>Ouve e lê sobre três invenções. Qual é o problema de cada uma?</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'"Inventions have to be comfortable and easy to use." Which invention?',pt:'Desconfortável.',o:['the tie','the robot','the drone'],a:0,ex:'The <b>tie</b>: pesada e desconfortável.'},
+  {q:'"If an invention is too expensive, people won\'t buy it." Which invention?',pt:'Caro.',o:['the tie','the robot','the drone'],a:1,ex:'The <b>robot</b>: os robôs são caros.'},
+  {q:'"New inventions mustn\'t be slower than other ways." Which invention?',pt:'Lento.',o:['the tie','the robot','the drone'],a:2,ex:'The <b>drone</b>: mais de 3 horas!'},
+  {q:'How long does one chess move take with the drone?',pt:'Quanto demora cada jogada?',o:['5 minutes','5 hours','40 minutes'],a:0,ex:'<b>5 minutes</b>.'}
+ ]},
+{id:'w-story7',kind:'write',ic:'A',en:'Write: A phone story',pt:'Escrever uma história com advérbios',
+ task:'Write a story about someone and their phone. Use three adverbs (quickly, sadly, happily…). 35 words or more.',
+ taskPt:'Escreve uma história sobre alguém e o telemóvel. Usa três advérbios. Pelo menos 35 palavras.',
+ min:35,
+ starters:['One day, ','Then ','After that, ','Finally, '],
+ bank:['quickly','slowly','sadly','happily','carefully','accidentally','angrily','then','so','because','broken','screen'],
+ checks:[
+  {l:'Usa pelo menos 2 advérbios em -ly',fn:t=>(t.match(/\b[a-z]+ly\b/gi)||[]).filter(w=>!/^(only|family|early|really|lovely|friendly|ugly|silly)$/i.test(w)).length>=2},
+  {l:'Usa "then", "so" ou "because"',re:/\b(then|so|because)\b/i},
+  {l:'Usa verbos no passado',re:/\b(was|were|went|walked|fell|looked|took|dropped|broke)\b/i},
+  {l:'Tem pelo menos 35 palavras',fn:t=>wordCount(t)>=35}],
+ model:'Judy was walking quickly along the street, watching a video on her phone. Then she accidentally walked into a tree, so her phone fell and hit the ground. Judy was OK, but she picked up her phone and looked at it sadly. The screen was broken.'},
+{id:'w-invent',kind:'write',ic:'B',en:'Write: My invention',pt:'Escrever sobre uma invenção',
+ task:'Invent something new. What is it? What problem does it solve? Use the passive (It is made of… It is used to…).',
+ taskPt:'Inventa uma coisa nova. O que é? Que problema resolve? Usa a passiva (It is made of… It is used to…).',
+ min:25,
+ starters:['My invention is ','It is made of ','It is used to ','It helps people because '],
+ bank:['is made of','is used to','is called','plastic','metal','battery','screen','app','robot','because','problem'],
+ checks:[
+  {l:'Usa a passiva (is made / is used…)',re:/\b(is|are|was|were) (made|used|called|sold|built|controlled)\b/i},
+  {l:'Diz que problema resolve (because / problem)',re:/\b(because|problem|help)/i},
+  {l:'Escreve pelo menos 3 frases',fn:t=>(t.match(/[.!?]/g)||[]).length>=3},
+  {l:'Começa com letra maiúscula',re:/^\s*[A-Z]/}],
+ model:'My invention is a robot bag. It is made of plastic and metal. It is used to carry heavy school books. It is controlled with an app. It helps students because their backs don\'t hurt.'}
+]},
+
+{id:'u8',n:'8',title:'Unit 8',name:'How healthy are you?',locked:true,sections:[
+{id:'body',ic:'1',en:'Parts of the body',pt:'Partes do corpo',
+ intro:{say:'Back. Brain. Elbow. Finger. Heart. Knee. Neck. Shoulder. Skin. Stomach. Thumb. Toe.',
+  html:`${words([['back','costas'],['brain','cérebro'],['elbow','cotovelo'],['finger','dedo (da mão)'],['heart','coração'],['knee','joelho'],['neck','pescoço'],['shoulder','ombro'],['skin','pele'],['stomach','estômago / barriga'],['thumb','polegar'],['toe','dedo do pé']])}`},
+ qs:[
+  {q:'We use the <span class="gap"></span> to think.',pt:'Para pensar.',o:['brain','heart','knee'],a:0,ex:'<b>brain</b>.'},
+  {q:'We have four fingers and a <span class="gap"></span> on each hand.',pt:'Polegar.',o:['thumb','toe','elbow'],a:0,ex:'<b>thumb</b>.'},
+  {q:'We have ten <span class="gap"></span> on our feet.',pt:'Dedos dos pés.',o:['fingers','toes','knees'],a:1,ex:'<b>toes</b>.'},
+  {q:'If I eat too much food, my <span class="gap"></span> hurts.',pt:'Barriga.',o:['stomach','neck','shoulder'],a:0,ex:'<b>stomach</b>.'},
+  {q:'The middle of your arm is your <span class="gap"></span> .',pt:'Cotovelo.',o:['knee','elbow','back'],a:1,ex:'<b>elbow</b>.'},
+  {q:'The middle of your leg is your <span class="gap"></span> .',pt:'Joelho.',o:['knee','elbow','neck'],a:0,ex:'<b>knee</b>.'},
+  {q:'If you carry something too heavy, you might hurt your <span class="gap"></span> .',pt:'Costas.',o:['back','toe','skin'],a:0,ex:'your <b>back</b>.'},
+  {q:'They are at the top of your arms. You have two.',pt:'Ombros.',o:['shoulders','knees','thumbs'],a:0,ex:'<b>shoulders</b>.'},
+  {q:'A giraffe has a very long <span class="gap"></span> .',pt:'Pescoço.',o:['neck','toe','thumb'],a:0,ex:'a long <b>neck</b>.'},
+  {type:'type',q:'It pumps blood around your body: your <span class="gap"></span> .',pt:'Coração. Começa por "h".',a:['heart'],ex:'<b>heart</b>.'}
+ ]},
+{id:'health',ic:'2',en:'Health problems',pt:'Problemas de saúde',
+ intro:{say:'Broken bone. Cold. Cough. Headache. Sore throat. Stomach ache. Toothache. Chemist. Medicine. Nurse. Patient.',
+  html:`${words([['broken bone','osso partido'],['cold','constipação'],['cough','tosse'],['headache','dor de cabeça'],['sore throat','dor de garganta'],['stomach ache','dor de barriga'],['toothache','dor de dentes'],['chemist','farmácia / farmacêutico'],['medicine','medicamento'],['nurse','enfermeiro/a'],['patient','doente / paciente']])}
+  <div class="rule"><p class="t">Truque</p><p>parte do corpo + <b>ache</b> = dor: head<b>ache</b>, tooth<b>ache</b>, stomach <b>ache</b></p></div>`},
+ qs:[
+  {q:'My head hurts. I have a <span class="gap"></span> .',pt:'Dor de cabeça.',o:['headache','toothache','cough'],a:0,ex:'<b>headache</b>.'},
+  {q:'My tooth hurts. I have <span class="gap"></span> .',pt:'Dor de dentes.',o:['toothache','stomach ache','cold'],a:0,ex:'<b>toothache</b>.'},
+  {q:'It hurts when I swallow. I have a sore <span class="gap"></span> .',pt:'Garganta.',o:['throat','bone','head'],a:0,ex:'sore <b>throat</b>.'},
+  {q:'A sick person at the doctor is a <span class="gap"></span> .',pt:'Doente.',o:['patient','nurse','chemist'],a:0,ex:'<b>patient</b>.'},
+  {q:'You buy medicine at the <span class="gap"></span> .',pt:'Farmácia.',o:['chemist','nurse','patient'],a:0,ex:'the <b>chemist</b>.'},
+  {q:'She works in a hospital and helps sick people.',pt:'Enfermeira.',o:['nurse','patient','chemist'],a:0,ex:'<b>nurse</b>.'},
+  {q:'Which one is something you take when you are ill?',pt:'Algo que se toma.',o:['medicine','cough','nurse'],a:0,ex:'<b>medicine</b>.'},
+  {q:'He fell off his bike and has a broken <span class="gap"></span> .',pt:'Osso partido.',o:['bone','cold','ache'],a:0,ex:'broken <b>bone</b>.'},
+  {type:'type',q:'Achoo! I have a <span class="gap"></span> . (constipação)',pt:'4 letras. Começa por "c".',a:['cold'],ex:'a <b>cold</b>.'},
+  {type:'type',q:'Cough, cough! I have a bad <span class="gap"></span> .',pt:'Tosse. Começa por "c".',a:['cough'],ex:'a <b>cough</b>.'}
+ ]},
+{id:'degree',ic:'3',en:'really · too · quite · a bit',pt:'Muito, demasiado, um pouco',
+ intro:{say:'Really. So. Very. Too. Quite. A bit. A little. Nearly. Almost.',
+  html:`<div class="rule"><p class="t">Mais forte</p><p><b>really</b> · <b>so</b> · <b>very</b> · <b>too</b> (= demasiado!)</p></div>
+  <div class="rule"><p class="t">Mais fraco</p><p><b>quite</b> · <b>a bit</b> · <b>a little</b></p></div>
+  <div class="rule"><p class="t">Quase (≈ 90%)</p><p><b>nearly</b> · <b>almost</b></p></div>`},
+ qs:[
+  {q:'We couldn\'t carry the bags. They were <span class="gap"></span> heavy.',pt:'Demasiado.',o:['too','a bit','nearly'],a:0,ex:'<b>too</b> heavy.'},
+  {q:'I can stop working soon. My project is <span class="gap"></span> finished.',pt:'Quase.',o:['almost','too','so'],a:0,ex:'<b>almost</b> finished.'},
+  {q:'The film was <span class="gap"></span> good. We all loved it!',pt:'Muito.',o:['really','a bit','nearly'],a:0,ex:'<b>really</b> good.'},
+  {q:'I don\'t mind fish. It\'s <span class="gap"></span> nice, but not my favourite.',pt:'Mais ou menos.',o:['quite','too','so'],a:0,ex:'<b>quite</b> nice.'},
+  {q:'My leg is <span class="gap"></span> sore, but it\'ll be OK tomorrow.',pt:'Um bocadinho.',o:['a bit','too','really'],a:0,ex:'<b>a bit</b> sore.'},
+  {q:'I <span class="gap"></span> missed the bus this morning!',pt:'Quase perdi.',o:['nearly','too','quite'],a:0,ex:'<b>nearly</b> missed.'},
+  {q:'It\'s <span class="gap"></span> cold outside! Wear a warm jacket.',pt:'Tão frio!',o:['so','a little','nearly'],a:0,ex:'<b>so</b> cold.'},
+  {q:'Which word makes it weaker?',pt:'Mais fraco.',o:['a bit','really','so'],a:0,ex:'<b>a bit</b>.'},
+  {type:'type',q:'I ate my lunch <span class="gap"></span> quickly and now I feel sick.',pt:'Demasiado. 3 letras.',a:['too'],ex:'<b>too</b> quickly.'}
+ ]},
+{id:'should',ic:'4',en:'should · must · have to',pt:'Conselhos e obrigações',
+ intro:{say:'You should eat vegetables. You shouldn\'t eat too much sugar. You must listen to the doctor. You mustn\'t swim in dirty water. You don\'t have to play.',
+  html:`<div class="rule"><p class="t">Conselho (mais fraco)</p><p>You <b>should</b> sleep more. · You <b>shouldn't</b> eat junk food.</p></div>
+  <div class="rule"><p class="t">Muito importante (mais forte)</p><p>You <b>must</b> / <b>have to</b> listen to the doctor.</p></div>
+  <div class="rule"><p class="t">Diferentes!</p><ul><li><b>mustn't</b> = é proibido / muito mau</li><li><b>don't have to</b> = não é preciso</li></ul></div>
+  <div class="rule"><p class="t">Truque</p><p>should / must + verbo SEM "to": You should <b>eat</b>.</p></div>`},
+ qs:[
+  {q:'You <span class="gap"></span> eat lots of fruit and vegetables.',pt:'Bom conselho.',o:['should','shouldn\'t'],a:0,ex:'<b>should</b>.'},
+  {q:'You <span class="gap"></span> eat too much sugar.',pt:'Mau hábito.',o:['should','shouldn\'t'],a:1,ex:'<b>shouldn\'t</b>.'},
+  {q:'The water is very dirty. You <span class="gap"></span> swim in it!',pt:'É perigoso.',o:['mustn\'t','don\'t have to'],a:0,ex:'<b>mustn\'t</b> = não podes mesmo.'},
+  {q:'It\'s Saturday. You <span class="gap"></span> get up early.',pt:'Não é preciso.',o:['mustn\'t','don\'t have to'],a:1,ex:'<b>don\'t have to</b> = não é preciso.'},
+  {q:'The doctor said you need to rest. You <span class="gap"></span> listen to him!',pt:'Muito importante.',o:['must','shouldn\'t'],a:0,ex:'<b>must</b>.'},
+  {q:'You should <span class="gap"></span> to bed earlier.',pt:'Sem "to" depois de should.',o:['go','to go','goes'],a:0,ex:'should <b>go</b>.'},
+  {q:'I always get in trouble for talking in class.',pt:'Que conselho?',o:['You shouldn\'t talk in class.','You should talk more.'],a:0,ex:'<b>You shouldn\'t talk in class.</b>'},
+  {q:'I can\'t swim.',pt:'Que conselho?',o:['You should have swimming lessons.','You mustn\'t swim.'],a:0,ex:'<b>You should have swimming lessons.</b>'},
+  {type:'type',q:'I have to go to the doctor. = I <span class="gap"></span> go to the doctor.',pt:'Começa por "m". 4 letras.',a:['must'],ex:'<b>must</b>.'}
+ ]},
+{id:'read8',ic:'5',en:'Reading: Indah\'s email',pt:'Leitura: o email da Indah',
+ story:['Hi Taman,','I hope you are well! Everyone at school says hello and we all miss you. What is your new school like?','I\'m really sorry, but I\'m not going to be able to visit you this weekend.','I was playing with my little brother yesterday and I fell over and badly hurt my knee.','I can\'t walk at the moment – I can\'t even go to school!','The doctor says it isn\'t broken, but I need to rest.','I hope I will feel better soon, so maybe I can come to see you next month.','Love, Indah'],
+ intro:{html:`<p>Ouve e lê o email da Indah. Depois responde.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'Why is Indah writing?',pt:'Porque escreve?',o:['to say she can\'t visit','to invite Taman','to ask for homework'],a:0,ex:'Não pode visitar <b>este fim de semana</b>.'},
+  {q:'How did Indah hurt herself?',pt:'Como se magoou?',o:['She fell over.','She fell off a bike.','She played football.'],a:0,ex:'<b>She fell over</b> a brincar com o irmão.'},
+  {q:'What did she hurt?',pt:'O que magoou?',o:['her knee','her back','her elbow'],a:0,ex:'<b>her knee</b> = joelho.'},
+  {q:'What can\'t she do?',pt:'O que não consegue fazer?',o:['walk','talk','read'],a:0,ex:'<b>walk</b> e ir à escola.'},
+  {q:'Is her knee broken?',pt:'O joelho está partido?',o:['Yes','No'],a:1,ex:'<b>No</b>. Precisa de descansar.'},
+  {q:'When does Indah want to visit?',pt:'Quando quer visitar?',o:['next weekend','next month','tomorrow'],a:1,ex:'<b>next month</b>.'},
+  {type:'type',q:'The doctor says she needs to <span class="gap"></span> .',pt:'Descansar. Começa por "r".',a:['rest'],ex:'<b>rest</b>.'}
+ ]},
+{id:'sb-frogs',sb:1,ic:'6',en:'Reading: Old medicine',pt:'Leitura: remédios antigos',
+ story:['Next time you are sick, remember how lucky you are! Many years ago, medicine was very different.','In Roman times, a doctor called Pliny said you should eat frog soup for a cough, and put snail juice on a sore throat!','But the Romans also used lavender for headaches and mint for stomach aches. We still use these today.','In medieval times, a barber didn\'t just cut hair. You went to the barber for toothache or a broken bone!','In the 1800s, doctors told patients to have a holiday by the sea.','If you didn\'t have the money, you could try smelling an old sock for a cold!'],
+ intro:{html:`<p>Ouve e lê o texto. Depois diz se as frases são verdadeiras (True) ou falsas (False).</p>`},
+ qs:[
+  {q:'Pliny was a Roman doctor.',pt:'Verdadeiro ou falso?',o:['True','False'],a:0,ex:'<b>True</b>.'},
+  {q:'No ideas from Roman times are used now.',pt:'Verdadeiro ou falso?',o:['True','False'],a:1,ex:'<b>False</b>. Ainda usamos alfazema e hortelã.'},
+  {q:'Snails were used for headaches.',pt:'Verdadeiro ou falso?',o:['True','False'],a:1,ex:'<b>False</b>. Eram para a garganta.'},
+  {q:'Barbers in medieval times helped with toothache.',pt:'Verdadeiro ou falso?',o:['True','False'],a:0,ex:'<b>True</b>.'},
+  {q:'People smelled old socks for a cold.',pt:'Verdadeiro ou falso?',o:['True','False'],a:0,ex:'<b>True</b>. Eca!'},
+  {q:'The Romans used mint for…',pt:'Hortelã servia para…',o:['stomach aches','headaches','coughs'],a:0,ex:'<b>stomach aches</b>.'}
+ ]},
+{id:'sb-open',sb:1,ic:'7',en:'Open and closed questions',pt:'Perguntas abertas e fechadas',
+ intro:{say:'What do you do when you have a cough? Do you eat lots of vegetables?',
+  html:`<div class="rule"><p class="t">Fechada</p><p>Resposta: Yes / No.<br><b>Do</b> you eat vegetables?</p></div>
+  <div class="rule"><p class="t">Aberta</p><p>Muitas respostas possíveis. Começa por What, How, Why, When…<br><b>What</b> do you do when you have a cough?</p></div>`},
+ qs:[
+  {q:'"Do you eat lots of vegetables?"',pt:'Aberta ou fechada?',o:['open','closed'],a:1,ex:'<b>closed</b>: Yes / No.'},
+  {q:'"What do you do when you have a cough?"',pt:'Aberta ou fechada?',o:['open','closed'],a:0,ex:'<b>open</b>.'},
+  {q:'"Have you ever had toothache?"',pt:'Aberta ou fechada?',o:['open','closed'],a:1,ex:'<b>closed</b>.'},
+  {q:'"What is helpful for stomach ache?"',pt:'Aberta ou fechada?',o:['open','closed'],a:0,ex:'<b>open</b>.'},
+  {q:'A friend looks sad. What do you say?',pt:'Pergunta com cuidado.',o:['What\'s the matter?','What do you want?'],a:0,ex:'<b>What\'s the matter?</b>'},
+  {q:'"I hurt my leg." – "<span class="gap"></span> "',pt:'Resposta simpática.',o:['Oh dear, I\'m sorry to hear that.','So what?'],a:0,ex:'<b>Oh dear, I\'m sorry to hear that.</b>'}
+ ]},
+{id:'w-advice8',kind:'write',ic:'A',en:'Write: Give advice',pt:'Escrever conselhos a um amigo',
+ task:'A friend writes: "I have a bad cough, a sore throat and a headache, but tomorrow I\'m singing in the school concert! What should I do?" Write a reply.',
+ taskPt:'Um amigo tem tosse, dor de garganta e de cabeça, e amanhã canta no concerto. Escreve uma resposta com conselhos.',
+ min:25,
+ starters:['I\'m sorry you feel ill! ','You should ','You must ','You shouldn\'t ','I hope '],
+ bank:['should','shouldn\'t','must','mustn\'t','have to','rest','drink','water','medicine','doctor','really','too','a bit'],
+ checks:[
+  {l:'Usa "should" ou "shouldn\'t"',re:/\bshould(n't)?\b/i},
+  {l:'Usa "must" ou "have to"',re:/\b(must|have to)\b/i},
+  {l:'Escreve pelo menos 3 frases',fn:t=>(t.match(/[.!?]/g)||[]).length>=3},
+  {l:'Começa com letra maiúscula',re:/^\s*[A-Z]/}],
+ model:'I\'m sorry you feel ill! You should drink lots of warm water and go to bed early. You must rest your voice today. You shouldn\'t talk too much. I hope you feel better for the concert!'},
+{id:'w-healthy',kind:'write',ic:'B',en:'Write: How to stay healthy',pt:'Escrever dicas de saúde',
+ task:'Write five tips for teenagers to stay healthy.',
+ taskPt:'Escreve cinco dicas para os jovens terem saúde.',
+ min:25,
+ starters:['You should ','You shouldn\'t ','You must ','You mustn\'t '],
+ bank:['should','shouldn\'t','must','mustn\'t','exercise','sleep','fruit','vegetables','water','junk food','sugar','every day'],
+ checks:[
+  {l:'Usa "should"',re:/\bshould\b/i},
+  {l:'Usa "shouldn\'t" ou "mustn\'t"',re:/\b(shouldn't|mustn't)\b/i},
+  {l:'Escreve pelo menos 5 frases',fn:t=>(t.match(/[.!?]/g)||[]).length>=5}],
+ model:'You should exercise every day. You should eat lots of fruit and vegetables. You must get enough sleep. You shouldn\'t eat too much junk food. You mustn\'t look at your phone in bed.'}
+]},
+{id:'u9',n:'9',title:'Unit 9',name:'Our world',locked:true,sections:[
+{id:'places',ic:'1',en:'Natural places',pt:'Lugares da natureza',
+ intro:{say:'Desert. Field. Hill. Island. Lake. Mountain. Ocean. Rainforest. Waterfall. Woods.',
+  html:`${words([['desert','deserto'],['field','campo'],['hill','colina'],['island','ilha'],['lake','lago'],['mountain','montanha'],['ocean','oceano'],['rainforest','floresta tropical'],['waterfall','cascata'],['woods','bosque']])}`},
+ qs:[
+  {img:'mountain',q:'What is it?',pt:'Muito alto, com neve no topo.',o:['mountain','hill','island'],a:0,ex:'<b>mountain</b>.'},
+  {q:'A place that is very dry and doesn\'t have many plants.',pt:'Seco, com areia.',o:['desert','lake','woods'],a:0,ex:'<b>desert</b>.'},
+  {q:'An area of land with water all around it.',pt:'Rodeada de água.',o:['island','field','hill'],a:0,ex:'<b>island</b>.'},
+  {q:'A high place that is smaller than a mountain.',pt:'Mais pequeno que uma montanha.',o:['hill','ocean','waterfall'],a:0,ex:'<b>hill</b>.'},
+  {q:'A humid place with lots of plants and tall trees.',pt:'Quente e húmido.',o:['rainforest','desert','field'],a:0,ex:'<b>rainforest</b>.'},
+  {q:'Water falls from a high place to a low place.',pt:'Água a cair.',o:['waterfall','lake','ocean'],a:0,ex:'<b>waterfall</b>.'},
+  {q:'A very large area of water, like the Pacific.',pt:'Enorme.',o:['ocean','lake','field'],a:0,ex:'<b>ocean</b>.'},
+  {q:'Water that is not connected to the sea.',pt:'Lago.',o:['lake','ocean','island'],a:0,ex:'<b>lake</b>.'},
+  {q:'The Kalahari is a…',pt:'É seco.',o:['desert','mountain','island'],a:0,ex:'a <b>desert</b>.'},
+  {type:'type',q:'An area with many trees: the <span class="gap"></span> .',pt:'Bosque. Começa por "w".',a:['woods'],ex:'<b>woods</b>.'},
+  {type:'type',q:'A large area on a farm for animals or plants: a <span class="gap"></span> .',pt:'Campo. Começa por "f".',a:['field'],ex:'<b>field</b>.'}
+ ]},
+{id:'nature',ic:'2',en:'Nature and technology',pt:'Natureza e tecnologia',
+ intro:{say:'Area. Chemicals. Crops. Grow. Farmer. Pollinate. Scientist. Wildlife.',
+  html:`${words([['area','área / zona'],['chemicals','químicos'],['crops','colheitas / plantações'],['grow','crescer / cultivar'],['farmer','agricultor'],['pollinate','polinizar'],['scientist','cientista'],['wildlife','animais selvagens / vida selvagem']])}`},
+ qs:[
+  {q:'Bees <span class="gap"></span> plants.',pt:'Polinizar.',o:['pollinate','grow','farm'],a:0,ex:'<b>pollinate</b>.'},
+  {q:'Someone who owns or manages a farm.',pt:'Agricultor.',o:['farmer','scientist','nurse'],a:0,ex:'<b>farmer</b>.'},
+  {q:'Plants that people grow for food.',pt:'Plantações.',o:['crops','chemicals','areas'],a:0,ex:'<b>crops</b>.'},
+  {q:'Animals, birds and insects that live in nature.',pt:'Vida selvagem.',o:['wildlife','crops','farmers'],a:0,ex:'<b>wildlife</b>.'},
+  {q:'Some farmers use these to kill insects.',pt:'Químicos.',o:['chemicals','crops','areas'],a:0,ex:'<b>chemicals</b>.'},
+  {q:'Someone who studies science.',pt:'Cientista.',o:['scientist','farmer','tourist'],a:0,ex:'<b>scientist</b>.'},
+  {q:'It is good to have a nature <span class="gap"></span> at your school.',pt:'Zona.',o:['area','crop','chemical'],a:0,ex:'a nature <b>area</b>.'},
+  {type:'type',q:'To get bigger or taller: to <span class="gap"></span> .',pt:'Crescer. Começa por "g".',a:['grow'],ex:'<b>grow</b>.'}
+ ]},
+{id:'perm',ic:'3',en:'can · may · be allowed to',pt:'Pedir e dar autorização',
+ intro:{say:'Can I go home? Yes, you can. Could I leave early, please? May I use your pen? You are allowed to eat here. You aren\'t allowed to swim.',
+  html:`<div class="rule"><p class="t">Pedir</p><p><b>Can</b> I…? · <b>Could</b> I…? · <b>May</b> I…? (mais educado) · <b>Am I allowed to</b>…?</p></div>
+  <div class="rule"><p class="t">Dizer sim</p><p>You <b>can</b>. · You <b>may</b>. · You <b>are allowed to</b>…</p></div>
+  <div class="rule"><p class="t">Dizer não</p><p>You <b>can't</b>. · You <b>may not</b>. · You <b>aren't allowed to</b>…</p></div>
+  <div class="rule"><p class="t">Cuidado</p><p><b>could</b> só serve para PEDIR, não para dar autorização.</p></div>`},
+ qs:[
+  {q:'<span class="gap"></span> I use your pen, please?',pt:'Pedir (educado).',o:['May','Must'],a:0,ex:'<b>May</b> I…?'},
+  {q:'Can I swim in the lake?<br>No, you <span class="gap"></span> .',pt:'Dizer não.',o:['can','can\'t'],a:1,ex:'No, you <b>can\'t</b>.'},
+  {q:'Students are not <span class="gap"></span> to talk in the exam.',pt:'Não é permitido.',o:['allow','allowed'],a:1,ex:'not <b>allowed</b> to.'},
+  {q:'Am I allowed <span class="gap"></span> go to the toilet?',pt:'allowed + to.',o:['to','—'],a:0,ex:'allowed <b>to</b> go.'},
+  {q:'You can <span class="gap"></span> my phone.',pt:'Depois de can, verbo normal.',o:['use','to use'],a:0,ex:'can <b>use</b>.'},
+  {q:'Which is NOT used to give permission?',pt:'Qual só serve para pedir?',o:['could','can','may'],a:0,ex:'<b>could</b> só serve para pedir.'},
+  {q:'Sign: "Take your rubbish home · Stay on the paths · No fires". What can you do?',pt:'O que é permitido?',o:['walk around','have a barbecue','stay the night'],a:0,ex:'<b>walk around</b> (nos caminhos).'},
+  {q:'Beach rules: you can\'t have fires. "Can we have a fire?"',pt:'Resposta?',o:['No, you aren\'t allowed to.','Yes, you may.'],a:0,ex:'<b>No, you aren\'t allowed to.</b>'},
+  {type:'type',q:'You <span class="gap"></span> camp in the field. (sim, é permitido)',pt:'3 letras. Começa por "c".',a:['can','may'],ex:'You <b>can</b> camp.'}
+ ]},
+{id:'future',ic:'4',en:'will · be going to',pt:'Futuro: will e going to',
+ intro:{say:'I\'m going to visit my grandparents. It\'s going to rain. I think it will be awesome. I\'ll help you!',
+  html:`<div class="rule"><p class="t">be going to</p><ul><li>Planos já decididos: I'<b>m going to</b> visit Grandma tomorrow.</li><li>Vês que vai acontecer: Look at the clouds! It'<b>s going to</b> rain.</li></ul></div>
+  <div class="rule"><p class="t">will / won't</p><ul><li>Decides agora: You look tired. I'<b>ll</b> make you a tea.</li><li>Opinião (I think…): I think it <b>will</b> be fun.</li></ul></div>`},
+ qs:[
+  {q:'Look at the dark clouds! It <span class="gap"></span> rain.',pt:'Vês que vai acontecer.',o:['will','is going to'],a:1,ex:'<b>is going to</b> rain.'},
+  {q:'You look tired. I <span class="gap"></span> make you a cup of tea.',pt:'Decides agora.',o:['\'ll','\'m going to'],a:0,ex:'I<b>\'ll</b> make…'},
+  {q:'I <span class="gap"></span> go hiking with my sister tomorrow. We planned it last week.',pt:'Plano decidido.',o:['will','am going to'],a:1,ex:'<b>am going to</b>.'},
+  {q:'I think you <span class="gap"></span> like this band.',pt:'Opinião (I think).',o:['\'ll','are going to'],a:0,ex:'I think you<b>\'ll</b> like.'},
+  {q:'I don\'t have any money! – Don\'t worry, I <span class="gap"></span> lend you some.',pt:'Decides agora.',o:['\'ll','\'m going to'],a:0,ex:'I<b>\'ll</b> lend you some.'},
+  {q:'The bus leaves in one minute. Oh no, I <span class="gap"></span> miss it!',pt:'Vês que vai acontecer.',o:['\'ll','\'m going to'],a:1,ex:'I<b>\'m going to</b> miss it.'},
+  {q:'Don\'t be silly, you <span class="gap"></span> be fine!',pt:'Opinião / previsão.',o:['\'ll','are going'],a:0,ex:'you<b>\'ll</b> be fine.'},
+  {q:'I don\'t think I <span class="gap"></span> pass the exam.',pt:'Negativa de will.',o:['will','won\'t'],a:0,ex:'I don\'t think I <b>will</b> pass.'},
+  {type:'type',q:'What would you like to drink?<br>I <span class="gap"></span> have a black coffee, please.',pt:'Decides agora. Escreve a palavra inteira (4 letras).',a:['will'],ex:'I <b>will</b> (I\'ll) have…'}
+ ]},
+{id:'read9',ic:'5',en:'Reading: Notices and messages',pt:'Leitura: avisos e mensagens',
+ story:['1. NEW NATURE CLUB! Starting next Wednesday after school. First class free!','2. To Leo, From Max: Hello from Brazil! Today I went to the beautiful rainforest and tomorrow I\'m going to the beach! See you next week!','3. END OF YEAR SALE – ends Monday! Half price tents. Special offers on sleeping bags.','4. Arrabella: The one-hour talk on the Galápagos Islands has changed from 11 am to 10.30 am. After the talk, the café next door is open until 12 noon.','5. To Hannah, From Lina: Did you note down the homework for biology? What do we need to do? Is it page 45?','6. VOLUNTEERS NEEDED! Help students put their rubbish in the correct bin. Speak to Mr Linton.'],
+ intro:{html:`<p>Lê os seis textos curtos. Depois escolhe a resposta certa.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'Text 1: Nature club',pt:'O que é verdade?',o:['You don\'t have to pay for the first week.','It\'s on Monday.','You have to pay next Wednesday.'],a:0,ex:'"First class <b>free</b>".'},
+  {q:'Text 2: Max',pt:'O que é verdade?',o:['Max is on holiday in Brazil.','Max has moved to Brazil.','Max works in Brazil.'],a:0,ex:'"See you next week" → está de <b>férias</b>.'},
+  {q:'Text 3: Sale',pt:'Porque visitar?',o:['for cheap camping equipment','to buy clothes','before the end of the year'],a:0,ex:'Tendas e sacos-cama baratos.'},
+  {q:'Text 4: The talk…',pt:'A palestra…',o:['starts at half past ten','is in the café','finishes at midday'],a:0,ex:'10.30 = <b>half past ten</b>.'},
+  {q:'Text 5: Lina…',pt:'O que quer a Lina?',o:['doesn\'t know what the homework is','wants help','wants to borrow a book'],a:0,ex:'Não sabe qual é o TPC.'},
+  {q:'Text 6: People are needed to…',pt:'Para quê?',o:['help with recycling','empty bins','collect rubbish'],a:0,ex:'<b>help with recycling</b>.'}
+ ]},
+{id:'sb-bees',sb:1,ic:'6',en:'Reading: Robot bees',pt:'Leitura: abelhas-robô',
+ story:['The world\'s bees are in danger!','This is because of climate change, the chemicals that some farmers use on their crops, and because there are fewer areas for wildlife.','Bees pollinate many of our fruits, flowers and vegetables. If there are no bees, many plants will die and there will be less food.','Some scientists have made robot bees. They fly from plant to plant, like real bees, to pollinate them.','Next, they are going to make the robot bees smaller.'],
+ intro:{html:`<p>Ouve e lê o texto. Depois responde.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'Why are bees in danger?',pt:'Porquê?',o:['climate change and chemicals','too many flowers','robots eat them'],a:0,ex:'<b>Alterações climáticas e químicos</b>.'},
+  {q:'What do bees do for plants?',pt:'O que fazem as abelhas?',o:['pollinate them','eat them','water them'],a:0,ex:'<b>pollinate</b>.'},
+  {q:'If there are no bees, there will be…',pt:'Sem abelhas…',o:['less food','more food','more flowers'],a:0,ex:'<b>less food</b>.'},
+  {q:'What have scientists made?',pt:'O que fizeram?',o:['robot bees','new flowers','bigger bees'],a:0,ex:'<b>robot bees</b>.'},
+  {q:'What are they going to do next?',pt:'O que vão fazer?',o:['make the robots smaller','make the robots bigger','stop the project'],a:0,ex:'<b>smaller</b>.'}
+ ]},
+{id:'w-email9',kind:'write',ic:'A',en:'Write: An email to a friend',pt:'Escrever um email (como no exame)',
+ task:'You are going on a geography trip to the woods tomorrow. Write an email to Bea. Tell her what time the bus leaves. Tell her what to bring. Ask if she wants to meet before the trip. 25 words or more.',
+ taskPt:'Amanhã vais numa visita de estudo ao bosque. Escreve à Bea: a que horas parte o autocarro, o que levar, e se quer encontrar-se antes.',
+ min:25,
+ starters:['Hi Bea,','The bus leaves at ','You should bring ','Do you want to meet ','See you tomorrow!'],
+ bank:['leaves at','o\'clock','bring','coat','boots','water','sandwich','meet','before','at the school gate','see you'],
+ checks:[
+  {l:'1. Começa com "Hi" ou "Dear"',re:/^\s*(hi|hello|dear)\b/i},
+  {l:'2. Diz a hora do autocarro',re:/(o'clock|half past|am\b|pm\b|\d)/i},
+  {l:'3. Diz o que levar (bring)',re:/\bbring\b/i},
+  {l:'4. Pergunta se quer encontrar-se (meet?)',re:/\bmeet\b[^?]*\?/i},
+  {l:'Tem pelo menos 25 palavras',fn:t=>wordCount(t)>=25}],
+ model:'Hi Bea,\nThe bus for our geography trip leaves at 9 o\'clock. You should bring a coat, boots and a sandwich. Do you want to meet at the café before the trip at half past eight?\nSee you tomorrow!\nAna'},
+{id:'w-rules',kind:'write',ic:'B',en:'Write: Park rules',pt:'Escrever as regras de um parque',
+ task:'Write the rules for a nature park. What can people do? What aren\'t they allowed to do?',
+ taskPt:'Escreve as regras de um parque natural. O que se pode fazer? O que não é permitido?',
+ min:20,
+ starters:['You can ','You are allowed to ','You can\'t ','You aren\'t allowed to '],
+ bank:['can','can\'t','are allowed to','aren\'t allowed to','walk','picnic','swim','fires','rubbish','dogs','paths','flowers'],
+ checks:[
+  {l:'Usa "can"',re:/\bcan\b/i},
+  {l:'Usa "can\'t" ou "aren\'t allowed to"',re:/\b(can't|cannot|aren't allowed|are not allowed|may not)\b/i},
+  {l:'Escreve pelo menos 4 regras',fn:t=>(t.match(/[.!?]/g)||[]).length>=4}],
+ model:'You can walk on the paths. You are allowed to have a picnic. You can\'t have fires. You aren\'t allowed to pick the flowers. Take your rubbish home!'}
+]},
+{id:'u10',n:'10',title:'Unit 10',name:'A job title',locked:true,sections:[
+{id:'jobs',ic:'1',en:'Jobs',pt:'Profissões',
+ intro:{say:'Actor. Builder. Chef. Cleaner. Dentist. Engineer. Mechanic. Police officer. Receptionist. Singer. Tour guide. Writer.',
+  html:`${words([['actor','ator'],['builder','construtor / pedreiro'],['chef','cozinheiro'],['cleaner','empregado de limpeza'],['dentist','dentista'],['engineer','engenheiro'],['mechanic','mecânico'],['police officer','polícia'],['receptionist','rececionista'],['singer','cantor'],['tour guide','guia turístico'],['writer','escritor']])}
+  <div class="rule"><p class="t">Terminações</p><p>-<b>er</b>: builder, singer · -<b>or</b>: actor · -<b>ist</b>: dentist</p></div>`},
+ qs:[
+  {q:'"My job is dirty. I work with my hands. I love cars."',pt:'Repara carros.',o:['mechanic','dentist','singer'],a:0,ex:'<b>mechanic</b>.'},
+  {q:'"I spend a lot of time on the phone and writing emails."',pt:'Atende o telefone.',o:['receptionist','builder','chef'],a:0,ex:'<b>receptionist</b>.'},
+  {q:'"I walk and talk. I know about the history of my town."',pt:'Mostra a cidade.',o:['tour guide','cleaner','engineer'],a:0,ex:'<b>tour guide</b>.'},
+  {q:'"I spend a lot of time looking at teeth!"',pt:'Dentes.',o:['dentist','actor','writer'],a:0,ex:'<b>dentist</b>.'},
+  {q:'Who uses a knife in a kitchen?',pt:'Cozinha.',o:['chef','mechanic','singer'],a:0,ex:'<b>chef</b>.'},
+  {q:'Who uses a microphone?',pt:'Canta.',o:['singer','builder','cleaner'],a:0,ex:'<b>singer</b>.'},
+  {q:'Who uses a mop and a bucket?',pt:'Limpa.',o:['cleaner','actor','engineer'],a:0,ex:'<b>cleaner</b>.'},
+  {q:'Who builds houses?',pt:'Constrói.',o:['builder','writer','dentist'],a:0,ex:'<b>builder</b>.'},
+  {type:'type',q:'He loves books. He wants to be a famous <span class="gap"></span> .',pt:'Escritor. Começa por "w".',a:['writer'],ex:'<b>writer</b>.'},
+  {type:'type',q:'She acts in films and plays. She is an <span class="gap"></span> .',pt:'Começa por "a".',a:['actor','actress'],ex:'<b>actor</b>.'}
+ ]},
+{id:'people',ic:'2',en:'Describing people',pt:'Descrever pessoas',
+ intro:{say:'Careful. Creative. Hard-working. Helpful. Polite. Reliable.',
+  html:`${words([['careful','cuidadoso'],['creative','criativo'],['hard-working','trabalhador'],['helpful','prestável'],['polite','bem-educado'],['reliable','de confiança']])}`},
+ qs:[
+  {q:'Remember to say "please" and "thank you". It\'s important to be <span class="gap"></span> .',pt:'Bem-educado.',o:['polite','careful','creative'],a:0,ex:'<b>polite</b>.'},
+  {q:'Sara studies all day and runs a business in the evening. She\'s very <span class="gap"></span> .',pt:'Trabalha muito.',o:['hard-working','polite','helpful'],a:0,ex:'<b>hard-working</b>.'},
+  {q:'My cousin has new ideas. He\'ll be a painter or an actor. He\'s very <span class="gap"></span> .',pt:'Tem boas ideias.',o:['creative','reliable','careful'],a:0,ex:'<b>creative</b>.'},
+  {q:'Gina is late. That\'s strange, she\'s usually very <span class="gap"></span> .',pt:'Pode-se confiar nela.',o:['reliable','creative','polite'],a:0,ex:'<b>reliable</b>.'},
+  {q:'Thank you for moving these boxes. That was very <span class="gap"></span> .',pt:'Ajudou.',o:['helpful','careful','creative'],a:0,ex:'<b>helpful</b>.'},
+  {q:'Daniel never makes mistakes. He\'s a very <span class="gap"></span> worker.',pt:'Cuidadoso.',o:['careful','creative','polite'],a:0,ex:'<b>careful</b>.'},
+  {type:'type',q:'Be <span class="gap"></span> ! You\'re going to drop that glass.',pt:'Cuidado! Começa por "c".',a:['careful'],ex:'Be <b>careful</b>!'}
+ ]},
+{id:'rel',ic:'3',en:'who · which · where',pt:'Quem, que, onde',
+ intro:{say:'A dentist is someone who checks teeth. A printer is something which prints. A supermarket is a place where you buy food.',
+  html:`<div class="rule"><p class="t">Pessoas</p><p><b>who</b> (ou that): a person <b>who</b> makes cakes</p></div>
+  <div class="rule"><p class="t">Coisas</p><p><b>which</b> (ou that): something <b>which</b> you need</p></div>
+  <div class="rule"><p class="t">Lugares</p><p><b>where</b>: a place <b>where</b> you buy food</p></div>`},
+ qs:[
+  {q:'A builder is someone <span class="gap"></span> makes houses.',pt:'Pessoa.',o:['who','which','where'],a:0,ex:'someone <b>who</b>.'},
+  {q:'A supermarket is a place <span class="gap"></span> you buy food.',pt:'Lugar.',o:['who','which','where'],a:2,ex:'a place <b>where</b>.'},
+  {q:'A printer is something <span class="gap"></span> you use to print.',pt:'Coisa.',o:['who','which','where'],a:1,ex:'something <b>which</b>.'},
+  {q:'This is a person <span class="gap"></span> grows food for their job.',pt:'Pessoa.',o:['who','where'],a:0,ex:'a person <b>who</b>.'},
+  {q:'A kitchen is the part of a home <span class="gap"></span> someone makes food.',pt:'Lugar.',o:['which','where'],a:1,ex:'<b>where</b>.'},
+  {q:'This is something <span class="gap"></span> a footballer kicks.',pt:'Coisa.',o:['who','which'],a:1,ex:'<b>which</b>.'},
+  {q:'Cairo is the city <span class="gap"></span> I was born.',pt:'Lugar.',o:['which','where','who'],a:1,ex:'<b>where</b>.'},
+  {type:'type',q:'A dentist is someone <span class="gap"></span> checks teeth.',pt:'Pessoa. 3 letras.',a:['who','that'],ex:'someone <b>who</b>.'},
+  {type:'type',q:'A chemist is a place <span class="gap"></span> you get medicine.',pt:'Lugar. Começa por "wh".',a:['where'],ex:'a place <b>where</b>.'}
+ ]},
+{id:'if',ic:'4',en:'If… will…',pt:'Se… vai…',
+ intro:{say:'If it rains tomorrow, we\'ll stay at home. If you study hard, you will pass the exam.',
+  html:`<div class="rule"><p class="t">Como se faz</p><p><b>If</b> + presente, <b>will / won't</b> + verbo<br>If it <b>rains</b>, we<b>'ll stay</b> at home.</p></div>
+  <div class="rule"><p class="t">Cuidado!</p><p>Depois de <b>if</b> NUNCA uses "will".<br>✗ If it will rain · ✓ If it <b>rains</b></p></div>`},
+ qs:[
+  {q:'If it <span class="gap"></span> tomorrow, we\'ll stay at home.',pt:'Depois de "if" → presente.',o:['rains','will rain'],a:0,ex:'If it <b>rains</b>.'},
+  {q:'If I pass my exams, I <span class="gap"></span> study in another country.',pt:'Resultado → will.',o:['\'ll','am'],a:0,ex:'I<b>\'ll</b> study.'},
+  {q:'If you aren\'t careful, you <span class="gap"></span> fall.',pt:'Resultado.',o:['\'ll','are'],a:0,ex:'you<b>\'ll</b> fall.'},
+  {q:'I won\'t sleep tonight if I <span class="gap"></span> coffee now.',pt:'Depois de "if" → presente.',o:['drink','will drink'],a:0,ex:'if I <b>drink</b>.'},
+  {q:'He\'ll get ill if he <span class="gap"></span> stop eating fast food.',pt:'Negativa no presente.',o:['doesn\'t','won\'t'],a:0,ex:'if he <b>doesn\'t</b> stop.'},
+  {q:'If Jess <span class="gap"></span> come soon, she\'ll miss the film.',pt:'Negativa no presente.',o:['doesn\'t','won\'t'],a:0,ex:'If Jess <b>doesn\'t</b> come.'},
+  {q:'We <span class="gap"></span> go skiing if it snows.',pt:'Resultado.',o:['\'ll','go'],a:0,ex:'We<b>\'ll</b> go.'},
+  {type:'type',q:'If you study hard, you <span class="gap"></span> pass the exam.',pt:'Resultado. 4 letras.',a:['will'],ex:'you <b>will</b> pass.'},
+  {type:'order',q:'Put the words in order.',pt:'Se chover, vamos ficar em casa.',a:['If','it','rains',',','we\'ll','stay','at','home','.'],ex:'<b>If it rains, we\'ll stay at home.</b>'}
+ ]},
+{id:'read10',ic:'5',en:'Reading: Part-time jobs',pt:'Leitura: trabalhos em part-time',
+ story:['Vinza: I started working in my father\'s café when I was ten. First I washed the dishes, now I\'m a waiter. My dad is teaching me to cook. One day I want my own restaurant in the city!','Julia: This summer I started working in a clothes shop. It\'s fun – I work with lots of other young people. I want to go to university next year and study to be an engineer, so I\'m saving money.','Hassan: I was helping my dad in the garden when our neighbour asked me to do her garden too. Now I do gardening for a few people in my area. I\'m outside and I can listen to music, but sometimes it\'s very hot.'],
+ intro:{html:`<p>Ouve e lê sobre três jovens. Depois responde: quem…?</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'Who works in different places?',pt:'Quem trabalha em vários sítios?',o:['Vinza','Julia','Hassan'],a:2,ex:'O <b>Hassan</b>, em vários jardins.'},
+  {q:'Who wants to do something very different in the future?',pt:'Quem quer mudar?',o:['Vinza','Julia','Hassan'],a:1,ex:'A <b>Julia</b> quer ser engenheira.'},
+  {q:'Who works for a family business?',pt:'Negócio da família?',o:['Vinza','Julia','Hassan'],a:0,ex:'O <b>Vinza</b>, no café do pai.'},
+  {q:'Who is learning a skill at work?',pt:'Quem está a aprender?',o:['Vinza','Julia','Hassan'],a:0,ex:'O <b>Vinza</b> aprende a cozinhar.'},
+  {q:'Who works with people of a similar age?',pt:'Com jovens?',o:['Vinza','Julia','Hassan'],a:1,ex:'A <b>Julia</b>.'},
+  {q:'Who wasn\'t looking for a job?',pt:'Quem não procurava trabalho?',o:['Vinza','Julia','Hassan'],a:2,ex:'O <b>Hassan</b>: a vizinha pediu.'},
+  {q:'Who says money is the most important reason?',pt:'Por causa do dinheiro?',o:['Vinza','Julia','Hassan'],a:1,ex:'A <b>Julia</b> está a poupar.'}
+ ]},
+{id:'sb-unusual',sb:1,ic:'6',en:'Reading: Unusual jobs',pt:'Leitura: profissões diferentes',
+ story:['Tiago: I always wanted to work on the family farm. I didn\'t go to university. I bought my first alpaca! It\'s hard work. I get up early seven days a week and work in the rain and snow.','Janelle: My parents said I played computer games too much. Now my job is playing computer games! I\'ve won lots of competitions. Next year I\'m going to the USA for my first competition in another country.','Leia: I studied art and engineering at university. Then I got a job in the USA, creating rides for fairs. I live there now, but I travel around the world making rides. I love the very fast rides!'],
+ intro:{html:`<p>Ouve e lê sobre três profissões diferentes. Depois responde: quem…?</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'Who moved to a new country for their job?',pt:'Mudou de país.',o:['Tiago','Janelle','Leia'],a:2,ex:'A <b>Leia</b>, para os EUA.'},
+  {q:'Who works with their family?',pt:'Com a família.',o:['Tiago','Janelle','Leia'],a:0,ex:'O <b>Tiago</b>, na quinta.'},
+  {q:'Who went to university?',pt:'Foi à universidade.',o:['Tiago','Janelle','Leia'],a:2,ex:'A <b>Leia</b>.'},
+  {q:'Whose family is surprised by their job?',pt:'Família surpreendida.',o:['Tiago','Janelle','Leia'],a:1,ex:'A <b>Janelle</b>: os pais nem acreditam.'},
+  {q:'Who works outside a lot?',pt:'Ao ar livre.',o:['Tiago','Janelle','Leia'],a:0,ex:'O <b>Tiago</b>, à chuva e à neve.'},
+  {q:'Whose hobby became their job?',pt:'Passatempo → trabalho.',o:['Tiago','Janelle','Leia'],a:1,ex:'A <b>Janelle</b>: jogos de computador.'}
+ ]},
+{id:'sb-future',sb:1,ic:'7',en:'Reading: The future of work',pt:'Leitura: o trabalho no futuro',
+ story:['Imagine it\'s 2050. A computer drives your taxi. A robot makes your new jeans in seconds.','Many people think robots and computers will take millions of jobs from people.','Robots are great at jobs which are always the same.','But there are three kinds of jobs robots will probably never do:','1. Creative jobs, like scientists, writers and musicians.','2. Jobs where working with people is important, like teachers and managers.','3. Jobs that are different every day, like firefighters.'],
+ intro:{html:`<p>Ouve e lê o texto. Depois responde.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ qs:[
+  {q:'Robots are great at jobs which are…',pt:'Robôs são bons em…',o:['always the same','different every day','creative'],a:0,ex:'<b>always the same</b>.'},
+  {q:'Which job will robots probably never do?',pt:'Trabalho criativo.',o:['writer','factory worker','taxi driver'],a:0,ex:'<b>writer</b>: é criativo.'},
+  {q:'Why will teachers keep their jobs?',pt:'Porquê?',o:['Working with people is important.','They are cheap.','They work fast.'],a:0,ex:'Trabalham com <b>pessoas</b>.'},
+  {q:'Firefighters\' jobs are…',pt:'Bombeiros.',o:['different every day','always the same'],a:0,ex:'<b>different every day</b>.'}
+ ]},
+{id:'w-apply',kind:'write',ic:'A',en:'Write: A job application',pt:'Escrever uma candidatura',
+ task:'Advert: "I need someone reliable to look after my cat and my plants while I am on holiday." Write an application.',
+ taskPt:'Anúncio: procuram alguém de confiança para tomar conta de um gato e plantas nas férias. Escreve a tua candidatura.',
+ min:30,
+ starters:['Dear Sir/Madam,','I would like to apply for the job of ','I am ','I have ','I hope you will give me the job.','Kind regards,'],
+ bank:['Dear Sir/Madam','I would like to apply','reliable','careful','helpful','hard-working','I love animals','I have','I can','Kind regards'],
+ checks:[
+  {l:'Começa com "Dear Sir/Madam"',re:/^\s*dear\b/i},
+  {l:'Diz "I would like to apply…"',re:/would like to apply/i},
+  {l:'Usa adjetivos (reliable, careful…)',re:/\b(reliable|careful|helpful|hard-working|polite|creative)\b/i},
+  {l:'Fala da tua experiência (I have… / I can…)',re:/\bI (have|can|look after|always)\b/i},
+  {l:'Termina com "Kind regards" e o nome',re:/kind regards/i}],
+ model:'Dear Sir/Madam,\nI would like to apply for the job of looking after your cat and plants. I have two cats and I always feed and play with them. I also look after my grandparents\' garden. I am very reliable and careful. I hope you will give me the job.\nKind regards,\nMarlon'},
+{id:'w-dream',kind:'write',ic:'B',en:'Write: My dream job',pt:'Escrever sobre o emprego de sonho',
+ task:'What job would you like? Why? Use "if" sentences (If I study hard, I will…).',
+ taskPt:'Que profissão gostavas de ter? Porquê? Usa frases com "if".',
+ min:25,
+ starters:['I want to be a ','I would like this job because ','If I study hard, I will ','I am '],
+ bank:['I want to be','because','if','will','creative','hard-working','helpful','study','university','help people'],
+ checks:[
+  {l:'Diz a profissão (I want to be…)',re:/\b(want to be|would like to be|I'd like to be)\b/i},
+  {l:'Usa "because"',re:/\bbecause\b/i},
+  {l:'Usa uma frase com "if" + will',re:/\bif\b[\s\S]*\b(will|'ll|won't)\b/i},
+  {l:'Escreve pelo menos 3 frases',fn:t=>(t.match(/[.!?]/g)||[]).length>=3}],
+ model:'I want to be a vet because I love animals. I am careful and hard-working. If I study hard, I will go to university. If I become a vet, I will help lots of animals.'}
 ]}
+
 ];
 
 /* ---------- helpers ---------- */
@@ -890,7 +1779,18 @@ const fmtDate=t=>{const d=new Date(t);return d.toLocaleDateString('pt-PT',{day:'
 const SECICON={free:'bike',present:'calendar',questions:'question',feel:'smile',read1:'book','sb-routine':'clock','sb-nothing':'cloud','sb-order':'puzzle',
   subjects:'backpack',must:'sign',like:'heart',school:'paper',read2:'envelope','sb-facts':'bulb','sb-pool':'wave','sb-time':'clock','sb-courses':'star',
   things:'sofa',where:'ballicon',some:'basket',adj:'house',read:'tent',email:'envelope','sb-flat':'key','sb-cat':'box','sb-cave':'mountain','sb-van':'van'};
-const UNITICON={u1:'sun',u2:'backpack',u3:'house'};
+const UNITICON={u1:'sun',u2:'backpack',u3:'house',u4:'van',u5:'bag',u6:'note',u7:'computer',u8:'heart',u9:'leaf',u10:'key'};
+Object.assign(SECICON,{travel:'van',past:'calendar',connect:'puzzle',hol:'tent',read4:'book','sb-thao':'mountain','sb-home':'house','sb-order4':'puzzle',
+  describe:'palette',count:'numbers',this:'question',can:'star',clothes:'bag',read5:'paper','sb-shop':'basket','sb-tidy':'box',
+  ent:'smile',music:'note',ever:'question',quant:'numbers',read6:'paper','sb-viral':'computer','sb-worst':'headphones','sb-opinion':'bulb',
+  tech:'computer',phrases:'envelope',passive:'flask',adverb:'clock',read7:'bulb','sb-sportbox':'football','sb-invent':'magnet',
+  body:'heart',health:'flask',degree:'numbers',should:'sign',read8:'envelope','sb-frogs':'leaf','sb-open':'question',
+  places:'mountain',nature:'leaf',perm:'sign',future:'calendar',read9:'paper','sb-bees':'globe',
+  jobs:'key',people:'friends',rel:'puzzle',if:'cloud',read10:'book','sb-unusual':'star','sb-future':'bulb'});
+/* ---------- locked units (parents unlock them in the parents' area) ---------- */
+let UNLOCKED=store.get('unlocked',[]);
+const isOpen=u=>!u.locked||UNLOCKED.includes(u.id);
+function setUnlocked(id,on){UNLOCKED=UNLOCKED.filter(x=>x!==id);if(on)UNLOCKED.push(id);store.set('unlocked',UNLOCKED)}
 const TINTS=['var(--green-soft)','var(--yellow-soft)','var(--blue-soft)','var(--pink-soft)'];
 const secIcon=s=>pic(s.kind==='write'?'pencil':SECICON[s.id]||'star');
 
@@ -951,7 +1851,7 @@ function home(){
     ${pip('hi',92)}
   </header>
   <div class="list">
-   ${UNITS.map((u,i)=>`<button class="sec unit" data-u="${u.id}">
+   ${UNITS.filter(isOpen).map((u,i)=>`<button class="sec unit" data-u="${u.id}">
      <span class="ic big" style="background:${TINTS[i%4]}">${pic(UNITICON[u.id])}</span>
      <span class="tx"><span class="pt">${u.title}</span><span class="en">${u.name}</span>
      ${stars(Math.round(unitStars(u)/(u.sections.length+1)))}</span></button>`).join('')}
@@ -962,11 +1862,23 @@ function home(){
     <span class="pt">${chCount()?'As perguntas que ainda te custam':'Ainda não há desafios. Quando uma pergunta custar, aparece aqui.'}</span></span>
     ${chCount()?`<span class="badge">${chCount()}</span>`:''}
   </button>
+  ${UNITS.some(u=>!isOpen(u))?`<p class="label">Próximas unidades</p>
+  <div class="list">
+   ${UNITS.filter(u=>!isOpen(u)).map(u=>`<button class="sec unit locked" data-lock="${u.id}" aria-label="${u.title}: fechada">
+     <span class="ic big">${pic(UNITICON[u.id])}</span>
+     <span class="tx"><span class="pt">${u.title}</span><span class="en">${u.name}</span></span>
+     <span class="lk">${pic('lock',26)}</span></button>`).join('')}
+  </div>
+  <div id="lockmsg"></div>`:''}
   <div class="footrow">
     <label class="toggle"><input type="checkbox" id="snd" ${soundOn?'checked':''}> Som quando acertas</label>
     <button class="parentbtn" id="par">${pic('lock',20)} Área dos pais</button>
   </div>`;
-  app.querySelectorAll('.sec').forEach(b=>b.onclick=()=>unitMenu(b.dataset.u));
+  app.querySelectorAll('.sec.unit[data-u]').forEach(b=>b.onclick=()=>unitMenu(b.dataset.u));
+  app.querySelectorAll('.sec.locked').forEach(b=>b.onclick=()=>{
+    const u=UNITS.find(x=>x.id===b.dataset.lock);
+    $('#lockmsg').innerHTML=`<div class="fb again pop">${pip('think',56)}<div><strong>${u.title} ainda está fechada.</strong><span>Ainda não iniciaram esta unidade nas aulas de Inglês. Será aberta assim que iniciarem.</span></div></div>`;
+    $('#lockmsg').scrollIntoView({behavior:'smooth',block:'nearest'})});
   $('#snd').onchange=e=>{soundOn=e.target.checked;store.set('quizsound',soundOn)};
   $('#par').onclick=parentGate;
   $('#pipch').onclick=()=>{if(chCount())startChallenges()};
@@ -974,6 +1886,7 @@ function home(){
 }
 
 function unitMenu(uid){
+  if(!isOpen(UNITS.find(x=>x.id===uid)))return home();
   const u=S.unit=UNITS.find(x=>x.id===uid);S.mode='unit';
   const q=u.sections.filter(s=>s.kind!=='write'&&!s.sb),sb=u.sections.filter(s=>s.kind!=='write'&&s.sb),w=u.sections.filter(s=>s.kind==='write');
   let n=0;
@@ -1316,11 +2229,17 @@ function parentArea(){
         <p class="sub">A verificação automática só vê a estrutura. Lê o texto para ver a gramática.</p></details>`).join(''):'<p class="sub">Ainda não há atividade.</p>'}
   </div>
 
+  <div class="card"><h2>Unidades</h2>
+    <p class="sub">Abre cada unidade quando a turma lá chegar. As unidades fechadas aparecem no ecrã inicial com um cadeado.</p>
+    <div class="plist">${UNITS.filter(u=>u.locked).map(u=>`<label class="prow unitsw"><div class="pq">${u.title} · ${u.name}</div><input type="checkbox" class="ulk" data-u="${u.id}" ${UNLOCKED.includes(u.id)?'checked':''}><span class="tag ${UNLOCKED.includes(u.id)?'good':'mid'}">${UNLOCKED.includes(u.id)?'aberta':'fechada'}</span></label>`).join('')}</div>
+  </div>
+
   <div class="card"><h2>Definições</h2>
     <div class="row"><button class="big alt" id="chpin">Mudar código</button><button class="big alt" id="clr">Apagar histórico</button></div>
     <div id="setmsg"></div>
   </div>`;
   $('#bk').onclick=home;
+  app.querySelectorAll('.ulk').forEach(c=>c.onchange=()=>{setUnlocked(c.dataset.u,c.checked);const t=c.nextElementSibling;t.className='tag '+(c.checked?'good':'mid');t.textContent=c.checked?'aberta':'fechada'});
   const txt=reportText();
   const copy=()=>{const fall=()=>{$('#shmsg').innerHTML=`<p class="sub">Seleciona e copia:</p><textarea class="field" style="min-height:200px;font-size:.9rem">${esc(txt)}</textarea>`;const t=$('#shmsg textarea');t.focus();t.select()};
     try{navigator.clipboard.writeText(txt).then(()=>{$('#shmsg').innerHTML='<p class="okmsg">Relatório copiado. Cola numa mensagem ou email.</p>'},fall)}catch(e){fall()}};
