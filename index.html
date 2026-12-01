@@ -339,14 +339,14 @@ const UNITS=[
   ${words([['bake a cake','fazer um bolo'],['draw pictures','fazer desenhos'],['go camping','acampar'],['go shopping','ir às compras'],['go cycling','andar de bicicleta'],['listen to music','ouvir música'],['play video games','jogar videojogos'],['spend time with friends','passar tempo com amigos'],['visit museums','visitar museus']])}
   <div class="rule"><p class="t">Truque</p><p><b>go</b> + palavra com <b>-ing</b>:<br>go camping · go shopping · go cycling</p></div>`},
  qs:[
-  {img:'bike',q:'What are they doing?',say:'What are they doing?',pt:'Andar de bicicleta.',o:['go cycling','go camping','go shopping'],a:0,ex:'<b>go cycling</b>.'},
-  {img:'cake',q:'What are they doing?',say:'What are they doing?',pt:'Fazer um bolo.',o:['draw pictures','bake a cake','visit museums'],a:1,ex:'<b>bake a cake</b>.'},
-  {img:'headphones',q:'What are they doing?',say:'What are they doing?',pt:'Ouvir música.',o:['listen to music','play video games','go camping'],a:0,ex:'<b>listen to music</b>.'},
-  {img:'gamepad',q:'What are they doing?',say:'What are they doing?',pt:'Jogar videojogos.',o:['go shopping','visit museums','play video games'],a:2,ex:'<b>play video games</b>.'},
+  {img:'bike',q:'Which activity is it?',say:'Which activity is it?',pt:'Andar de bicicleta.',o:['go cycling','go camping','go shopping'],a:0,ex:'<b>go cycling</b>.'},
+  {img:'cake',q:'Which activity is it?',say:'Which activity is it?',pt:'Fazer um bolo.',o:['draw pictures','bake a cake','visit museums'],a:1,ex:'<b>bake a cake</b>.'},
+  {img:'headphones',q:'Which activity is it?',say:'Which activity is it?',pt:'Ouvir música.',o:['listen to music','play video games','go camping'],a:0,ex:'<b>listen to music</b>.'},
+  {img:'gamepad',q:'Which activity is it?',say:'Which activity is it?',pt:'Jogar videojogos.',o:['go shopping','visit museums','play video games'],a:2,ex:'<b>play video games</b>.'},
   {q:'<span class="gap"></span> camping',say:'Blank camping.',pt:'Acampar.',o:['listen','go','draw'],a:1,ex:'<b>go</b> camping.'},
   {q:'<span class="gap"></span> museums',say:'Blank museums.',pt:'Visitar museus.',o:['bake','play','visit'],a:2,ex:'<b>visit</b> museums.'},
   {q:'<span class="gap"></span> time with friends',say:'Blank time with friends.',pt:'Passar tempo com os amigos.',o:['spend','go','listen'],a:0,ex:'<b>spend</b> time with friends.'},
-  {q:'Luca sings in his bedroom every day.<br>He likes to <span class="gap"></span>',say:'Luca sings in his bedroom every day. He likes to blank.',pt:'O Luca canta no quarto.',o:['listen to music','go camping','bake a cake'],a:0,ex:'Ele gosta de <b>listen to music</b>.'},
+  {q:'Luca puts on his headphones every evening.<br>He likes to <span class="gap"></span>',say:'Luca puts on his headphones every evening. He likes to blank.',pt:'O Luca põe os auscultadores todas as noites.',o:['listen to music','go camping','bake a cake'],a:0,ex:'Ele gosta de <b>listen to music</b>.'},
   {q:'Chloe is in the kitchen with eggs and sugar.<br>She wants to <span class="gap"></span>',say:'Chloe is in the kitchen with eggs and sugar. She wants to blank.',pt:'A Chloe está na cozinha com ovos e açúcar.',o:['go shopping','bake a cake','visit museums'],a:1,ex:'Ela quer <b>bake a cake</b>.'},
   {type:'type',q:'go <span class="gap"></span><br>(andar de bicicleta)',say:'Go blank.',pt:'Escreve a palavra em inglês. Termina em -ing.',a:['cycling'],ex:'go <b>cycling</b>.'},
   {type:'type',q:'<span class="gap"></span> pictures<br>(fazer desenhos)',say:'Blank pictures.',pt:'Escreve o verbo. São 4 letras.',a:['draw'],ex:'<b>draw</b> pictures.'}
@@ -414,7 +414,7 @@ const UNITS=[
  intro:{html:`<p>Três alunos contam o que fazem depois da escola. Ouve e lê, depois responde.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
  qs:[
   {q:'Who helps Grandma?',pt:'Quem ajuda a avó?',o:['Mia','Tim','Lisa'],a:0,ex:'A <b>Mia</b>.'},
-  {q:'Who lives in a big city?',pt:'Quem vive numa cidade grande?',o:['Mia','Tim','Lisa'],a:1,ex:'O <b>Tim</b>.'},
+  {q:'Whose school is in a big city?',pt:'De quem é a escola que fica numa cidade grande?',o:['Mia','Tim','Lisa'],a:1,ex:'A escola do <b>Tim</b>.'},
   {q:'Who goes cycling?',pt:'Quem anda de bicicleta?',o:['Mia','Tim','Lisa'],a:2,ex:'A <b>Lisa</b>.'},
   {q:'Who draws pictures on the train?',pt:'Quem desenha no comboio?',o:['Mia','Tim','Lisa'],a:1,ex:'O <b>Tim</b> desenha banda desenhada.'},
   {q:'Who does homework on Sundays?',pt:'Quem faz os TPC ao domingo?',o:['Mia','Tim','Lisa'],a:2,ex:'A <b>Lisa</b>.'},
@@ -425,10 +425,10 @@ const UNITS=[
  story:['I am always busy.','I have lots of hobbies and lots of homework.','But today is my "do nothing" day!','Experts say doing nothing is good for us.','It helps us to be creative and relaxed.','On a "do nothing" day, you can\'t use your phone or computer.','First, I turn off my phone.','Then I lie on the grass in the park and look at the clouds.','It starts raining, so I go home and look out of the window.','At the end of the day I feel calm. I sleep very well!'],
  intro:{html:`<p>Ouve e lê o artigo. Depois diz se as frases são verdadeiras (True) ou falsas (False).</p>`},
  qs:[
-  {q:'The writer is never busy.',pt:'O autor nunca está ocupado?',o:['True','False'],a:1,ex:'<b>False</b>. Ele diz "I am always busy".'},
+  {q:'The writer is never busy.',pt:'O autor nunca está ocupado?',o:['True','False'],a:1,ex:'<b>False</b>. O texto diz "I am always busy".'},
   {q:'Doing nothing is good for us.',pt:'Não fazer nada faz bem?',o:['True','False'],a:0,ex:'<b>True</b>.'},
   {q:'On a "do nothing" day you can use your phone.',pt:'Pode-se usar o telemóvel?',o:['True','False'],a:1,ex:'<b>False</b>. Não se pode usar o telemóvel.'},
-  {q:'The writer lies on the grass in the park.',pt:'Ele deita-se na relva do parque?',o:['True','False'],a:0,ex:'<b>True</b>.'},
+  {q:'The writer lies on the grass in the park.',pt:'O autor deita-se na relva do parque?',o:['True','False'],a:0,ex:'<b>True</b>.'},
   {q:'At the end of the day, the writer feels…',pt:'Como se sente no fim do dia?',o:['stressed','calm','bored'],a:1,ex:'Sente-se <b>calm</b> (calmo).'},
   {type:'type',q:'It starts <span class="gap"></span>, so I go home.',say:'It starts blank, so I go home.',pt:'Começa a chover. Começa por "r".',a:['raining'],ex:'<b>raining</b> = a chover.'}
  ]},
@@ -453,7 +453,7 @@ const UNITS=[
  checks:[
   {l:'Diz horas (o\'clock, half past, 7 am…)',re:/(o'clock|half past|quarter|\d)/i},
   {l:'Usa "then", "after" ou "before"',re:/\b(then|after|before)\b/i},
-  {l:'Começa as frases com "I"',re:/\bI\b/},
+  {l:'Fala de ti (usa "I")',re:/\bI\b/},
   {l:'Escreve pelo menos 4 frases',fn:t=>(t.match(/[.!?]/g)||[]).length>=4},
   {l:'Começa com letra maiúscula',re:/^\s*[A-Z]/}],
  model:'I wake up at 7 o\'clock. Then I have breakfast with my family. School starts at half past eight. After school I do my homework. In the evening I watch TV. Before bed I read a book.'},
@@ -461,7 +461,7 @@ const UNITS=[
  task:'Write about your free time. What do you like doing? How often?',
  taskPt:'Escreve sobre o que fazes nos tempos livres e quantas vezes.',
  min:20,
- starters:['In my free time I like ','I usually ',' at the weekend.','I sometimes ','I never '],
+ starters:['In my free time I like to ','I usually ',' at the weekend.','I sometimes ','I never '],
  bank:['listen to music','draw pictures','bake a cake','play video games','go cycling','go shopping','spend time with friends','always','usually','often','sometimes','never'],
  checks:[
   {l:'Fala de uma atividade',re:/(music|draw|bake|cake|video games|cycling|shopping|camping|friends|museum|play|read|dance|swim)/i},
@@ -549,7 +549,7 @@ const UNITS=[
   {q:'Who can go to the maths club?',pt:'Quem pode ir?',o:['only teachers','Year 7 pupils','parents'],a:1,ex:'Os alunos do <b>Year 7</b>.'},
   {q:'Where do you buy tickets for the trip?',pt:'Onde se compram os bilhetes?',o:['at the theatre','at the school office','online'],a:1,ex:'<b>at the school office</b> = na secretaria.'},
   {q:'Why does Rita write to Ana?',pt:'Porque é que a Rita escreve?',o:['to tell her about homework','to invite her to a party','to buy a ticket'],a:0,ex:'Para lhe dizer os <b>trabalhos de casa</b>.'},
-  {q:'Ana is ill today. True or false?',pt:'A Ana está doente hoje?',o:['True','False'],a:0,ex:'<b>True</b>. A Rita pergunta "Are you feeling better?"'},
+  {q:'Ana was ill. True or false?',say:'Ana was ill. True or false?',pt:'A Ana esteve doente?',o:['True','False'],a:0,ex:'<b>True</b>. A Rita pergunta "Are you feeling better?" (Já estás melhor?)'},
   {type:'type',q:'The homework is on page <span class="gap"></span>',say:'The homework is on page blank.',pt:'Escreve o número.',a:['20','twenty'],ex:'Page <b>20</b>.'}
  ]},
 {id:'sb-facts',sb:1,ic:'6',en:'Fun facts: which subject?',pt:'Curiosidades: que disciplina?',
@@ -586,7 +586,7 @@ const UNITS=[
   {pre:'<div class="clock">3:10</div>',q:'What time is it?',pt:'Três e dez.',o:['ten to three','ten past three','three o\'clock'],a:1,ex:'<b>ten past three</b>.'},
   {pre:'<div class="clock">9:15</div>',q:'What time is it?',pt:'Nove e um quarto.',o:['quarter past nine','quarter to nine','half past nine'],a:0,ex:'<b>quarter past nine</b>.'},
   {pre:'<div class="clock">2:45</div>',q:'What time is it?',pt:'Um quarto para as três.',o:['quarter past two','quarter to three','half past two'],a:1,ex:'2:45 → falta um quarto para as 3 → <b>quarter to three</b>.'},
-  {pre:'<div class="clock">2:20</div>',q:'What time is it?',pt:'Duas e vinte.',o:['twenty past two','twenty to two','two twenty o\'clock'],a:0,ex:'<b>twenty past two</b>.'},
+  {pre:'<div class="clock">2:20</div>',q:'What time is it?',pt:'Duas e vinte.',o:['twenty past two','twenty to two','half past two'],a:0,ex:'<b>twenty past two</b>.'},
   {type:'type',pre:'<div class="clock">8:00</div>',q:'Write the time: eight <span class="gap"></span>',say:'Write the time. Eight blank.',pt:'Hora certa. Escreve a palavra que falta.',a:['o\'clock','oclock','o clock'],ex:'eight <b>o\'clock</b>.'}
  ]},
 {id:'sb-courses',sb:1,ic:'9',en:'Reading: Unusual courses',pt:'Leitura: cursos diferentes',
@@ -697,7 +697,7 @@ const UNITS=[
  ]},
 {id:'adj',ic:'4',en:'Describing homes',pt:'Descrever casas',
  intro:{say:'Quiet. Noisy. Safe. Dangerous. Clean. Dirty. Tidy. Untidy. Comfortable. Uncomfortable. Modern. Traditional.',
-  html:`<p>Palavras para descrever uma casa. Estão aos pares: <b>bom</b> à esquerda, <b>mau</b> à direita.</p>
+  html:`<p>Palavras para descrever uma casa. Estão aos pares: primeiro o <b>bom</b>, depois o <b>mau</b>.</p>
   ${words([['quiet','silenciosa'],['noisy','barulhenta'],['safe','segura'],['dangerous','perigosa'],['clean','limpa'],['dirty','suja'],['tidy','arrumada'],['untidy','desarrumada'],['comfortable','confortável'],['uncomfortable','desconfortável'],['modern','moderna'],['traditional','tradicional']])}
   <div class="rule"><p class="t">Truque</p><p><b>un</b> no início faz o contrário.<br>tidy → <b>un</b>tidy</p></div>`},
  qs:[
