@@ -126,7 +126,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px soli
 .pic{display:flex;justify-content:center;background:var(--bg);border-radius:16px;padding:10px}
 .pic svg{width:100%;max-width:320px;height:auto}
 .opts{display:flex;flex-direction:column;gap:14px}
-.opt{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px 18px;font-size:1.3rem;font-weight:600;text-align:left;display:flex;align-items:center;gap:16px;min-height:66px;transition:transform .12s,border-color .12s}
+.opt{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px 18px;font-size:1.3rem;font-weight:600;text-align:left;display:flex;align-items:center;gap:16px;min-height:66px;transition:transform .1s ease-out,border-color .15s,background-color .15s}
 .opt:hover:not(:disabled){border-color:var(--green);transform:translateY(-2px)}
 .opt .k{flex:0 0 36px;height:36px;border-radius:10px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:1rem}
 .opt.right{border-color:var(--green);background:var(--green-soft)}
@@ -229,8 +229,38 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .items li.ok .mk{background:var(--green-soft);color:var(--green)} .items li.no .mk{background:var(--bad-soft);color:var(--bad)}
 .model{background:var(--yellow-soft);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;font-size:1.08rem}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-@keyframes pop{0%{transform:scale(.97);opacity:.6}100%{transform:scale(1);opacity:1}}
-.pop{animation:pop .25s ease-out}
+/* Motion: only transform + opacity (cheap on budget tablets), short, and off for reduced-motion users (rule above). */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes popok{0%{transform:scale(1)}45%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes starpop{0%{opacity:0;transform:scale(.3) rotate(-30deg)}70%{opacity:1;transform:scale(1.15) rotate(6deg)}100%{transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}60%{transform:rotate(6deg)}}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes tilein{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.pop{animation:rise .28s ease-out both}
+/* each new screen: its blocks rise in, lightly staggered */
+.wrap>*{animation:rise .3s ease-out both}
+.wrap>*:nth-child(2){animation-delay:.04s}.wrap>*:nth-child(3){animation-delay:.08s}.wrap>*:nth-child(4){animation-delay:.12s}.wrap>*:nth-child(n+5){animation-delay:.16s}
+.list>.sec{animation:rise .3s ease-out both}
+.list>.sec:nth-child(2){animation-delay:.05s}.list>.sec:nth-child(3){animation-delay:.1s}.list>.sec:nth-child(4){animation-delay:.15s}.list>.sec:nth-child(5){animation-delay:.2s}.list>.sec:nth-child(n+6){animation-delay:.25s}
+/* press feedback */
+.big,.sec,.tile,.chip,.starter,.helpbtn,.say,.parentbtn{transition:transform .1s ease-out}
+.big:active:not(:disabled),.sec:active,.tile:active:not(:disabled),.chip:active,.starter:active,.helpbtn:active,.say:active,.parentbtn:active,.opt:active:not(:disabled){transform:scale(.97)}
+/* answers */
+.opt.right{animation:popok .35s ease-out}
+.opt.wrong,.field.wrong,.build.wrong{animation:shake .35s ease-out}
+.field.right,.build.right{animation:popok .35s ease-out}
+#bld .tile{animation:tilein .15s ease-out}
+.dot{transition:background-color .25s}
+/* things that appear when tapped */
+.helptx,#stx,.model{animation:rise .22s ease-out}
+/* Pip and rewards */
+.hero .pip{animation:bob 3.2s ease-in-out infinite}
+.fb .pip{animation:wiggle .5s ease-out .1s}
+.result .stars svg{animation:starpop .45s ease-out both}
+.result .stars svg:nth-child(1){animation-delay:.25s}.result .stars svg:nth-child(2){animation-delay:.4s}.result .stars svg:nth-child(3){animation-delay:.55s}
+.badge{animation:pulse .6s ease-out .5s 2}
 </style>
 
 </head>
@@ -1087,7 +1117,7 @@ function typed(f){
   const q=S.list[S.i],v=norm(f.value);
   if(!v){f.focus();return}
   if(q.a.some(a=>norm(a)===v)){f.classList.add('right');f.readOnly=true;chime(true);speak(q.a[0]);$('#chk').disabled=true;$('#hint').disabled=true;finish(q,true);return}
-  S.tries++;S.given.push(f.value.trim());chime(false);f.classList.add('wrong');
+  S.tries++;S.given.push(f.value.trim());chime(false);f.classList.remove('wrong');void f.offsetWidth;f.classList.add('wrong');
   if(S.tries>=3){f.value=q.a[0];f.readOnly=true;f.classList.remove('wrong');f.classList.add('right');$('#chk').disabled=true;$('#hint').disabled=true;finish(q,false)}
   else{
     const a=q.a[0];
@@ -1101,7 +1131,7 @@ function ordered(bld){
   const q=S.list[S.i];const got=[...bld.children].map(c=>c.textContent);
   if(got.length<q.a.length){$('#fb').innerHTML=`<div class="fb again pop">${pip('think',56)}<div><strong>Ainda faltam palavras.</strong><span>Usa todas as palavras.</span></div></div>`;return}
   if(got.join('|')===q.a.join('|')){bld.classList.add('right');chime(true);speak(rightAnswer(q));$('#chk').disabled=true;$('#rst').disabled=true;app.querySelectorAll('.tile').forEach(t=>t.disabled=true);finish(q,true);return}
-  S.tries++;S.given.push(got.join(' '));chime(false);bld.classList.add('wrong');
+  S.tries++;S.given.push(got.join(' '));chime(false);bld.classList.remove('wrong');void bld.offsetWidth;bld.classList.add('wrong');
   if(S.tries>=2){bld.innerHTML=q.a.map(w=>`<span class="tile">${w}</span>`).join('');bld.classList.remove('wrong');bld.classList.add('right');$('#chk').disabled=true;$('#rst').disabled=true;app.querySelectorAll('#tls .tile').forEach(t=>t.disabled=true);finish(q,false)}
   else{const fb=got.findIndex((w,i)=>w!==q.a[i]);
     const tip=fb===0?`A primeira palavra é <b>${q.a[0]}</b>.`:fb===1?`A primeira palavra está certa. A seguir vem <b>${q.a[1]}</b>.`:`As primeiras ${fb} palavras estão certas. A seguir vem <b>${q.a[fb]}</b>.`;
@@ -1191,7 +1221,8 @@ function writeTask(){
     const okN=res.filter(r=>r.ok).length,st=okN===res.length?3:okN>=res.length-2&&n>=s.min?2:n>=s.min?1:0;
     if(st)saveStars(S.unit.id+':'+s.id,st);
     if(okN===res.length&&!awarded){awarded=true;chime(true)}
-    $('#done').innerHTML=okN===res.length?`<div class="fb good pop">${pip('happy',56)}<div><strong>Excelente texto!</strong><span>Lê o teu texto em voz alta, ou carrega no botão para o ouvir.</span><button class="helpbtn" id="rd" style="align-self:flex-start">${SPK} Ouvir o meu texto</button></div></div>`:'';
+    const allOk=okN===res.length;if(allOk===update.last)return;update.last=allOk;
+    $('#done').innerHTML=allOk?`<div class="fb good pop">${pip('happy',56)}<div><strong>Excelente texto!</strong><span>Lê o teu texto em voz alta, ou carrega no botão para o ouvir.</span><button class="helpbtn" id="rd" style="align-self:flex-start">${SPK} Ouvir o meu texto</button></div></div>`:'';
     const rd=$('#rd');if(rd)rd.onclick=()=>speak(ta.value);
   }
   ta.oninput=update;update();
