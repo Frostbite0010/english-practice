@@ -2,6 +2,7 @@
 <html lang="pt">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>6º Ano - English Practice with Pip</title>
 <meta name="theme-color" content="#1d8a52">
@@ -2168,11 +2169,29 @@ function parentGate(){
     <div id="msg"></div>
   </div>`;
   $('#bk').onclick=home;
-  const go=()=>{const v=$('#pin').value.trim();
+  /* Wrong-PIN lockout: after 3 wrong tries wait 30 s, then 1 min, then 5 min. Saved, so closing the app doesn't reset it. */
+  const WAITS=[30,60,300];
+  const fails=()=>store.get('pinfail',{n:0,until:0});
+  let timer=null;
+  const lockView=()=>{const f=fails(),left=Math.ceil((f.until-Date.now())/1000);
+    const inp=$('#pin'),btn=$('#ok');if(!inp){clearInterval(timer);return false}
+    if(left>0){inp.disabled=true;btn.disabled=true;inp.value='';
+      const t=left>=60?`${Math.floor(left/60)} min ${String(left%60).padStart(2,'0')} s`:`${left} s`;
+      $('#msg').innerHTML=`<p class="warn">Código errado demasiadas vezes. Espera ${t} para tentar outra vez.</p>`;return true}
+    clearInterval(timer);timer=null;inp.disabled=false;btn.disabled=false;
+    if($('#msg').textContent.startsWith('Código errado demasiadas'))$('#msg').innerHTML='';inp.focus();return false};
+  const startLock=()=>{if(lockView()&&!timer)timer=setInterval(lockView,1000)};
+  const go=()=>{if(pin&&Date.now()<fails().until)return startLock();
+    const v=$('#pin').value.trim();
     if(!/^\d{4}$/.test(v)){$('#msg').innerHTML='<p class="warn">O código tem de ter 4 números.</p>';return}
     if(!pin){store.set('parentpin',v);parentArea();return}
-    if(v===pin)parentArea();else{$('#msg').innerHTML='<p class="warn">Código errado.</p>';$('#pin').value=''}};
+    if(v===pin){store.set('pinfail',{n:0,until:0});clearInterval(timer);parentArea();return}
+    const f=fails();f.n++;
+    if(f.n>=3){f.until=Date.now()+WAITS[Math.min(f.n-3,WAITS.length-1)]*1000;store.set('pinfail',f);return startLock()}
+    store.set('pinfail',f);
+    $('#msg').innerHTML=`<p class="warn">Código errado. ${3-f.n===1?'Falta 1 tentativa':'Faltam '+(3-f.n)+' tentativas'} antes de teres de esperar.</p>`;$('#pin').value=''};
   $('#ok').onclick=go;$('#pin').onkeydown=e=>{if(e.key==='Enter')go()};$('#pin').focus();
+  if(pin)startLock();
 }
 
 function reportText(){
@@ -2248,7 +2267,7 @@ function parentArea(){
     try{navigator.clipboard.writeText(txt).then(()=>{$('#shmsg').innerHTML='<p class="okmsg">Relatório copiado. Cola numa mensagem ou email.</p>'},fall)}catch(e){fall()}};
   $('#cpy').onclick=copy;
   $('#shr').onclick=()=>{if(navigator.share){navigator.share({title:'English Practice: relatório',text:txt}).catch(()=>{})}else copy()};
-  $('#chpin').onclick=()=>{store.set('parentpin',null);try{localStorage.removeItem('parentpin')}catch(e){}parentGate()};
+  $('#chpin').onclick=()=>{store.set('parentpin',null);store.set('pinfail',{n:0,until:0});try{localStorage.removeItem('parentpin')}catch(e){}parentGate()};
   $('#clr').onclick=()=>{const b=$('#clr');if(b.dataset.sure){history=[];store.set('quizhistory',history);parentArea()}else{b.dataset.sure='1';b.textContent='Toca outra vez para apagar tudo';$('#setmsg').innerHTML='<p class="warn">Isto apaga todo o histórico e os textos guardados. As estrelas ficam.</p>'}};
   top0();
 }

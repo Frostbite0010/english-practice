@@ -43,7 +43,7 @@ Não há contas, publicidade nem recolha de dados. O progresso, as estrelas, o h
 
 ### Atualizar
 1. Substitui o `index.html` no repositório.
-2. Muda o `VERSION` em `sw.js` (por exemplo, `ep-v17` → `ep-v18`).
+2. Muda o `VERSION` em `sw.js` (por exemplo, `ep-v18` → `ep-v19`).
 3. O tablet recebe a versão nova da próxima vez que abrir a app com internet. O progresso não se perde.
 
 ### Ficheiros
@@ -109,7 +109,7 @@ There are no accounts, no ads and no tracking. Progress, stars, history and the 
 
 ### Updating
 1. Replace `index.html` in the repository.
-2. Change `VERSION` in `sw.js` (for example, `ep-v17` → `ep-v18`).
+2. Change `VERSION` in `sw.js` (for example, `ep-v18` → `ep-v19`).
 3. The tablet gets the new version the next time the app is opened online. Progress is kept.
 
 ### Files
