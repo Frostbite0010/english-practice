@@ -377,6 +377,27 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .pair b{font-family:var(--display);font-size:1.25rem}
 .pair span{color:var(--muted);font-size:.95rem}
 .qfrom{margin:0}
+
+/* home: units first, extras small */
+.hero.compact{align-items:flex-end}
+.hero.compact .apptitle{font-size:clamp(1.5rem,6vw,1.9rem)}
+.hero.compact p{margin:4px 0 0;font-size:1.05rem}
+.hchips{display:flex;gap:8px;flex-wrap:wrap}
+.hchip{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:4px 14px 4px 8px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--fg);font-variant-numeric:tabular-nums;cursor:pointer}
+.hchip.on{border-color:var(--yellow);background:var(--yellow-soft)}
+.xrow{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--fg);text-align:left;width:100%;cursor:pointer}
+.xrow .tx{display:flex;flex-direction:column;flex:1;min-width:0}
+.xrow .en{font-family:var(--display);font-weight:800;font-size:1.05rem}
+.xrow .pt{font-size:.88rem;color:var(--muted)}
+.xrow .badge{min-width:34px;height:34px;font-size:1rem}
+.xgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xtile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-family:var(--display);font-weight:800;font-size:1rem;color:var(--fg);cursor:pointer}
+.xrow:hover,.xtile:hover,.hchip:hover{border-color:var(--green)}
+.sec.unit.locked{padding:8px 14px;gap:12px;border-radius:16px}
+.sec.unit.locked .ic.big{flex:0 0 40px;width:40px;height:40px;border-radius:12px;padding:0}
+.sec.unit.locked .ic.big svg{width:28px;height:28px}
+.sec.unit.locked .tx{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sec.unit.locked .en{font-size:1rem}
 </style>
 
 </head>
@@ -1995,16 +2016,21 @@ const top0=()=>window.scrollTo(0,0);
 
 function home(){
   stopAudio();
+  const sk=streakNow(),got=BADGES.filter(b=>BG[b.id]).length,nch=chCount();
   app.innerHTML=`
-  <header class="hero">
+  <header class="hero compact">
     <div class="head" style="flex:1;min-width:0">
       <span class="grade">6º Ano</span>
       <h1 class="apptitle"><span class="nw">English Practice</span> <span class="nw pipname">with Pip</span></h1>
-      <p>Olá! Eu sou ${PG.a} <b>Pip</b>.<br>Vamos estudar juntos?<br>Tu consegues!</p>
+      <p>Olá! Sou ${PG.a} <b>Pip</b>.<br>Vamos estudar juntos!</p>
     </div>
-    ${pip('hi',92)}
+    ${pip('hi',72)}
   </header>
-  ${streakHtml()}
+  <div class="hchips">
+    <button class="hchip ${sk.today?'on':''}" id="hstk" aria-label="${sk.count} ${sk.count===1?'dia seguido':'dias seguidos'}">${flameSvg(24,sk.today||sk.count>0)}<span>${sk.count} ${sk.count===1?'dia':'dias'}</span></button>
+    <button class="hchip" id="hcoin" aria-label="${coins} moedas. Abrir o guarda-roupa">${coinSvg(24)}<span>${coins}</span></button>
+    <button class="hchip" id="hmed" aria-label="${got} de ${BADGES.length} medalhas">${medal(BADGES[1],22,got>0)}<span>${got}/${BADGES.length}</span></button>
+  </div>
   ${pipBoy===null?`<div class="reward gpickcard pop"><p class="label" style="margin:0">Escolhe a tua coruja</p>${genderPick()}</div>`:''}
   <div class="list">
    ${UNITS.filter(isOpen).map((u,i)=>`<button class="sec unit" data-u="${u.id}">
@@ -2012,23 +2038,12 @@ function home(){
      <span class="tx"><span class="pt">${u.title}</span><span class="en">${u.name}</span>
      ${stars(Math.round(unitStars(u)/(u.sections.length+1)))}</span></button>`).join('')}
   </div>
-  <button class="sec pipcard" id="pipch">
-    <span class="ic big">${pip(chCount()?'hi':'happy',50)}</span>
-    <span class="tx"><span class="en">Desafios ${PG.da} Pip</span>
-    <span class="pt">${chCount()?'As perguntas que ainda te custam':'Ainda não há desafios. Quando uma pergunta custar, aparece aqui.'}</span></span>
-    ${chCount()?`<span class="badge">${chCount()}</span>`:''}
-  </button>
-  <button class="sec wardcard" id="ward">
-    <span class="ic big">${pip('happy',50)}</span>
-    <span class="tx"><span class="en">Guarda-roupa ${PG.da} Pip</span>
-    <span class="pt">Ganha moedas nos jogos e veste ${PG.a} Pip.</span></span>
-    ${coinChip()}
-  </button>
-  <button class="sec bdgcard" id="bdg">
-    <span class="ic big">${medal(BADGES[1],44)}</span>
-    <span class="tx"><span class="en">Medalhas</span>
-    <span class="pt">Tens ${BADGES.filter(b=>BG[b.id]).length} de ${BADGES.length}. Vê as que faltam!</span></span>
-  </button>
+  <p class="label">Mais</p>
+  ${nch?`<button class="xrow" id="pipch">${pip('hi',40)}<span class="tx"><span class="en">Desafios ${PG.da} Pip</span><span class="pt">As perguntas que ainda te custam</span></span><span class="badge">${nch}</span></button>`:''}
+  <div class="xgrid">
+    <button class="xtile" id="ward">${pip('happy',44)}<span>Guarda-roupa</span></button>
+    <button class="xtile" id="bdg">${medal(BADGES[1],40)}<span>Medalhas</span></button>
+  </div>
   ${UNITS.some(u=>!isOpen(u))?`<p class="label">Próximas unidades</p>
   <div class="list">
    ${UNITS.filter(u=>!isOpen(u)).map(u=>`<button class="sec unit locked" data-lock="${u.id}" aria-label="${u.title}: fechada">
@@ -2049,9 +2064,12 @@ function home(){
     $('#lockmsg').scrollIntoView({behavior:'smooth',block:'nearest'})});
   $('#snd').onchange=e=>{soundOn=e.target.checked;store.set('quizsound',soundOn)};
   $('#par').onclick=parentGate;
-  $('#pipch').onclick=()=>{if(chCount())startChallenges()};
-  $('#ward').onclick=()=>wardrobe(home);
-  $('#bdg').onclick=()=>badgesScreen(home);
+  const pc=$('#pipch');if(pc)pc.onclick=startChallenges;
+  $('#ward').onclick=$('#hcoin').onclick=()=>wardrobe(home);
+  $('#bdg').onclick=$('#hmed').onclick=()=>badgesScreen(home);
+  $('#hstk').onclick=()=>{
+    const s=streakNow(),msg=s.today?'Já estudaste hoje. Volta amanhã!':s.count?(s.risk?'Ontem não estudaste, mas tens um escudo. Estuda hoje!':'Estuda hoje para continuar!'):'Faz uma atividade hoje para começar!';
+    toast(`${flameSvg(26,s.today||s.count>0)}<span><b>${s.count} ${s.count===1?'dia seguido':'dias seguidos'}</b><br>${msg}<br>Escudos: ${STK.shields}</span>`)};
   bindGenderPick(home);
   top0();
 }
