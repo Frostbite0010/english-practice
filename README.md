@@ -11,7 +11,7 @@ Live app: **https://frostbite0010.github.io/english-practice/**
 ### O que é
 Uma pequena app web para ajudar alunos do **6.º ano** a rever e treinar inglês para os testes. Segue as unidades do manual **Shining Lights Level 1** (Cambridge), usado na escola: Student's Book e Workbook.
 
-Nasceu como um projeto de pai para filha. Foi pensada para crianças que precisam de mais tempo e de mais apoio: perguntas curtas, poucas opções, ajuda em português em todas as perguntas e muito incentivo. A Pip, uma coruja, acompanha o aluno do princípio ao fim.
+Nasceu como um projeto de pai para filha. Foi pensada para crianças que precisam de mais tempo e de mais apoio: perguntas curtas, poucas opções, ajuda em português em todas as perguntas e muito incentivo. A Pip, uma coruja, acompanha o aluno do princípio ao fim. Na primeira vez, o aluno escolhe se a coruja é menina (a Pip) ou menino (o Pip); pode mudar no guarda-roupa.
 
 ### O que tem
 - **Unidades 1 a 10** do Shining Lights Level 1. Cada unidade tem:
@@ -23,6 +23,8 @@ Nasceu como um projeto de pai para filha. Foi pensada para crianças que precisa
 - **Ouvir**: o botão de altifalante lê as perguntas e os textos em inglês britânico.
 - **Estrelas** (1 a 3) por cada parte e por cada unidade.
 - **Desafios da Pip**: as perguntas que custaram voltam aqui até o aluno acertar duas vezes seguidas.
+- **Jogos de prémio**: ao acabar uma parte com 2 ou 3 estrelas, o aluno escolhe um jogo — **Jogo da memória** (inglês ↔ português), **Rebenta os balões** ou **Roda da sorte**. Sem tempo e sem perder. Um jogo por parte por dia.
+- **Guarda-roupa da Pip**: os jogos dão moedas (e 3 estrelas dão +2). Com as moedas o aluno compra roupas para a coruja (chapéus, capacete viking, máscara de herói, capa, mochila a jato…), com o nome em inglês e em português.
 - **Unidades fechadas**: as unidades que a turma ainda não começou aparecem com um cadeado. Os pais abrem cada uma quando chegar a altura.
 - **Área dos pais** (protegida por um código de 4 números):
   - progresso e percentagem de respostas certas à primeira;
@@ -43,7 +45,7 @@ Não há contas, publicidade nem recolha de dados. O progresso, as estrelas, o h
 
 ### Atualizar
 1. Substitui o `index.html` no repositório.
-2. Muda o `VERSION` em `sw.js` (por exemplo, `ep-v18` → `ep-v19`).
+2. Muda o `VERSION` em `sw.js` (por exemplo, `ep-v20` → `ep-v21`).
 3. O tablet recebe a versão nova da próxima vez que abrir a app com internet. O progresso não se perde.
 
 ### Ficheiros
@@ -77,7 +79,7 @@ Este é um projeto pessoal e educativo, sem fins lucrativos. Não tem qualquer l
 ### What it is
 A small web app to help **6th-grade** students (Portuguese school system, age 11–12) revise and practise English for their tests. It follows the units of the **Shining Lights Level 1** course (Cambridge) used at school: Student's Book and Workbook.
 
-It started as a parent's project for his daughter. It is designed for children who need a bit more time and support: short questions, few options, a Portuguese hint on every question and lots of encouragement. Pip, an owl, keeps the student company along the way.
+It started as a parent's project for his daughter. It is designed for children who need a bit more time and support: short questions, few options, a Portuguese hint on every question and lots of encouragement. Pip, an owl, keeps the student company along the way. On first use the student chooses whether Pip is a girl (*a Pip*) or a boy (*o Pip*); this can be changed in the wardrobe.
 
 ### Features
 - **Units 1 to 10** of Shining Lights Level 1. Each unit has:
@@ -89,6 +91,8 @@ It started as a parent's project for his daughter. It is designed for children w
 - **Read aloud**: the speaker button reads questions and texts in British English.
 - **Stars** (1 to 3) for each section and each unit.
 - **Pip's Challenges** (*Desafios da Pip*): questions the student got wrong come back here until they are answered correctly twice in a row.
+- **Reward games**: finishing a section with 2 or 3 stars unlocks a game of the student's choice — **Memory match** (English ↔ Portuguese), **Balloon pop** or **Prize wheel**. No timers and no losing. One game per section per day.
+- **Pip's wardrobe**: games earn coins (3 stars give +2 more). Coins buy clothes for Pip (hats, viking helmet, superhero mask, cape, jetpack…), each named in English and Portuguese.
 - **Locked units**: units the class hasn't started yet show a padlock. Parents unlock each one when it's time.
 - **Parents' area** (protected by a 4-digit PIN):
   - progress and first-try score;
@@ -109,7 +113,7 @@ There are no accounts, no ads and no tracking. Progress, stars, history and the 
 
 ### Updating
 1. Replace `index.html` in the repository.
-2. Change `VERSION` in `sw.js` (for example, `ep-v18` → `ep-v19`).
+2. Change `VERSION` in `sw.js` (for example, `ep-v20` → `ep-v21`).
 3. The tablet gets the new version the next time the app is opened online. Progress is kept.
 
 ### Files

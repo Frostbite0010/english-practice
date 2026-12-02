@@ -269,6 +269,59 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .unitsw input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--green)}
 .about{text-align:center;margin:4px 0 0;font-size:.9rem}
 .about a{color:var(--muted);text-underline-offset:3px;display:inline-block;padding:10px 6px}
+
+/* reward games + Pip's wardrobe */
+.coinchip{display:inline-flex;align-items:center;gap:6px;background:var(--yellow-soft);border-radius:999px;padding:3px 12px 3px 6px;font-family:var(--display);font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums;color:var(--fg);flex:0 0 auto}
+.coinline{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--display);font-size:1.3rem;margin:0}
+.wardcard{background:var(--yellow-soft);border-color:var(--yellow)}
+.sec.wardcard .ic{background:var(--card)}
+.reward{background:var(--blue-soft);border:2px solid var(--ball);border-radius:18px;padding:14px;width:100%;display:flex;flex-direction:column;gap:12px;text-align:center}
+.reward p{margin:0}
+.gbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:420px){.gbtns{grid-template-columns:1fr}.gbtns .gbtn{flex-direction:row;justify-content:flex-start;text-align:left}}
+.gbtn{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--display);font-weight:800;font-size:1rem;line-height:1.15;color:var(--fg)}
+.gbtn:hover{border-color:var(--ball)}
+.gbtn.on{border-color:var(--green);background:var(--green-soft)}
+.gpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gpickcard{text-align:center}
+.mm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (min-width:620px){.mm{grid-template-columns:repeat(4,1fr)}}
+.mcard{min-height:96px;border-radius:16px;border:2px solid #7d62cf;background:#9b7fe0;color:#fff;display:grid;place-items:center;padding:18px 6px 8px;font-family:var(--display);font-weight:800;font-size:1.05rem;line-height:1.2;text-align:center;position:relative;word-break:break-word}
+.mcard .mq{font-size:2rem;opacity:.85}
+.mcard.up{animation:flipin .22s ease-out}
+.mcard.up.en{background:var(--green-soft);color:var(--fg);border-color:var(--green)}
+.mcard.up.pt{background:var(--yellow-soft);color:var(--fg);border-color:var(--yellow)}
+.mcard .tg{position:absolute;top:4px;left:8px;font-size:.72rem;font-family:var(--body);opacity:.75}
+.mcard.ok{box-shadow:0 0 0 3px var(--green)}
+.mcard:disabled{cursor:default}
+@keyframes flipin{from{transform:scaleX(.15)}to{transform:none}}
+.btarget{font-size:1.25rem;line-height:1.6;margin:0}
+.btarget .tw{background:var(--yellow-soft);border:2px solid var(--yellow);border-radius:10px;padding:0 10px;font-size:1.4rem;white-space:nowrap}
+.bfield{position:relative;height:min(56vh,420px);border-radius:18px;background:linear-gradient(#bfe3ff,#eef8ff);overflow:hidden;touch-action:manipulation}
+.balloon{position:absolute;left:0;top:0;width:23%;aspect-ratio:4/5;border-radius:50% 50% 46% 46%/56% 56% 44% 44%;background:var(--bc);color:#1d2b24;font-family:var(--display);font-weight:800;font-size:clamp(.8rem,3.3vw,1.1rem);line-height:1.15;display:grid;place-items:center;padding:6px;box-shadow:inset -7px -9px 0 rgba(0,0,0,.08);will-change:transform;word-break:break-word;transition:scale .25s,opacity .25s}
+.balloon::after{content:'';position:absolute;top:100%;left:50%;width:2px;height:28px;background:#7a8a96}
+.balloon.popped{scale:1.5;opacity:0;pointer-events:none}
+.balloon.nope{animation:nope .45s}
+@keyframes nope{20%{rotate:-10deg}50%{rotate:9deg}80%{rotate:-5deg}}
+.bmsg{min-height:1.7em;text-align:center;font-size:1.05rem}
+.wheelwrap{position:relative;width:min(78vw,320px);margin:6px auto 0}
+.wheel{width:100%;display:block;transition:transform 4.2s cubic-bezier(.12,.7,.18,1)}
+.wpointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);border:14px solid transparent;border-top:26px solid var(--fg);border-bottom:0}
+.wstage{position:sticky;top:0;z-index:5;align-items:center;text-align:center;gap:12px}
+.wtop{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%}
+.wtop h2{margin:0;font-size:clamp(1.15rem,5vw,1.6rem);hyphens:none}
+.wprev{display:grid;place-items:center;min-height:150px}
+.wact{display:flex;flex-direction:column;gap:8px;align-items:center;width:100%;max-width:360px}
+.wact .big{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.witem{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;color:var(--fg)}
+.witem:hover{border-color:var(--pur-text)}
+.witem.on{border-color:var(--green);background:var(--green-soft)}
+.witem.sel{box-shadow:0 0 0 3px var(--pur-text)}
+.witem .nm{font-family:var(--display);font-weight:800;font-size:1rem;line-height:1.15}
+.witem .pt{font-size:.8rem;color:var(--muted);line-height:1.2}
+.witem .price{display:inline-flex;gap:4px;align-items:center;font-weight:700;font-size:.9rem;margin-top:2px}
+@media (max-width:480px){.wstage{padding:12px 14px}.wprev{min-height:120px}.wprev .pip{width:100px;height:auto}}
 </style>
 
 </head>
@@ -357,19 +410,23 @@ const ICONS={
 const pic=(k,size)=>ICONS[k]?`<svg viewBox="0 0 64 64" ${size?`width="${size}" height="${size}"`:''} aria-hidden="true">${ICONS[k]}</svg>`:'';
 
 /* Pip the owl: the quiz helper. mood: 'hi' | 'happy' | 'think' */
-function pip(mood='hi',size=72){
+function pip(mood='hi',size=72,wear=WR.wear,boy=pipBoy){
+  const it=sl=>{const x=wear&&wear[sl]&&WITEM[wear[sl]];return x&&x.slot===sl?x.svg:''},hat=it('head');
   const eyes=mood==='happy'
     ?`<path d="M22 30q5-6 10 0M38 30q5-6 10 0" stroke="${C.dk}" stroke-width="3.5" fill="none" stroke-linecap="round" transform="translate(-3 0)"/>`
     :`<circle cx="24" cy="30" r="9" fill="${C.wh}"/><circle cx="42" cy="30" r="9" fill="${C.wh}"/><circle cx="${mood==='think'?26:25}" cy="${mood==='think'?27:31}" r="4.5" fill="${C.dk}"/><circle cx="${mood==='think'?44:43}" cy="${mood==='think'?27:31}" r="4.5" fill="${C.dk}"/><circle cx="26.5" cy="29" r="1.4" fill="${C.wh}"/><circle cx="44.5" cy="29" r="1.4" fill="${C.wh}"/>`;
-  return `<svg class="pip" viewBox="0 0 66 70" width="${size}" height="${size*70/66}" aria-hidden="true">
+  return `<svg class="pip" viewBox="0 ${hat?-14:0} 66 ${hat?84:70}" width="${size}" height="${Math.round(size*(hat?84:70)/66)}" aria-hidden="true">
+   ${it('back')}
    <path d="M12 16l4 10M54 16l-4 10" stroke="#6b4fb8" stroke-width="5" stroke-linecap="round"/>
    <ellipse cx="33" cy="40" rx="25" ry="27" fill="${C.pur}"/>
    <ellipse cx="33" cy="50" rx="15" ry="15" fill="#d9cdf7"/>
    <path d="M27 52q3 2 6 0M33 56q3 2 6 0M27 60q3 2 6 0" stroke="#b9a5ec" stroke-width="2" fill="none"/>
    <path d="M8 42q-4 10 6 16M58 42q4 10-6 16" stroke="#7d62cf" stroke-width="6" fill="none" stroke-linecap="round"/>
    ${eyes}
+   ${boy===false?(mood==='happy'?`<path d="M19.5 29.5l-5-3M20.5 27l-3-4.5M44.5 29.5l5-3M43.5 27l3-4.5" stroke="${C.dk}" stroke-width="2.6" stroke-linecap="round"/>`:`<path d="M15.4 26.0L10.4 23.7M18.2 22.5L14.8 18.2M22.0 20.7L20.9 15.3M50.6 26.0L55.6 23.7M47.8 22.5L51.2 18.2M44.0 20.7L45.1 15.3" stroke="${C.dk}" stroke-width="2.8" stroke-linecap="round"/>`):''}
    <path d="M30 38h6l-3 5z" fill="${C.yel}"/>
    <path d="M24 68h6M36 68h6" stroke="${C.org}" stroke-width="4" stroke-linecap="round"/>
+   ${it('neck')}${it('face')}${hat}
   </svg>`;
 }
 
@@ -1771,6 +1828,44 @@ const app=$('#app');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let starsSaved=store.get('quizstars',{});
 function saveStars(id,n){starsSaved[id]=Math.max(starsSaved[id]||0,n);store.set('quizstars',starsSaved)}
+/* ---------- Pip's wardrobe: items drawn in Pip's own 66×70 space (hats reach up to y=-14) ---------- */
+const starPath=(cx,cy,R,r)=>{let d='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?r:R;d+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+' '+(cy+q*Math.sin(a)).toFixed(1)}return d+'Z'};
+const WITEMS=[
+ {id:'party',slot:'head',en:'party hat',pt:'chapéu de festa',price:8,svg:`<path d="M22 16L33-9L44 16Z" fill="${C.red}"/><path d="M26.5 6L39.5 6M24.5 11L41.5 11M29 0L37 0" stroke="${C.yel}" stroke-width="2.6"/><circle cx="33" cy="-10" r="3.6" fill="${C.yel}"/>`},
+ {id:'beanie',slot:'head',en:'beanie',pt:'gorro',price:10,svg:`<path d="M13 20Q13-3 33-3Q53-3 53 20Z" fill="${C.blue}"/><rect x="11" y="14" width="44" height="8" rx="4" fill="#3d6fd1"/><circle cx="33" cy="-5" r="5.5" fill="${C.wh}" stroke="${C.gry}" stroke-width="1"/>`},
+ {id:'cap',slot:'head',en:'cap',pt:'boné',price:10,svg:`<path d="M14 19Q14-1 33-1Q52-1 52 19Z" fill="${C.grn}"/><path d="M33 15H60Q64 19 58 20H33Z" fill="#2a8a5c"/><circle cx="33" cy="-1" r="2.4" fill="#2a8a5c"/>`},
+ {id:'headphones',slot:'head',en:'headphones',pt:'auscultadores',price:12,svg:`<path d="M9 32Q9 1 33 1Q57 1 57 32" stroke="${C.dk}" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="2" y="25" width="11" height="17" rx="5" fill="${C.red}"/><rect x="53" y="25" width="11" height="17" rx="5" fill="${C.red}"/>`},
+ {id:'tophat',slot:'head',en:'top hat',pt:'cartola',price:15,svg:`<rect x="22" y="-12" width="22" height="25" rx="2" fill="${C.dk}"/><rect x="22" y="5" width="22" height="5" fill="${C.red}"/><rect x="14" y="11" width="38" height="5" rx="2.5" fill="${C.dk}"/>`},
+ {id:'flowers',slot:'head',en:'flower crown',pt:'coroa de flores',price:15,svg:`<path d="M13 17Q33 2 53 17" stroke="${C.grn}" stroke-width="3" fill="none"/>${[[14,16,C.pink],[23,10,C.yel],[33,7,C.wh],[43,10,C.pink],[52,16,C.yel]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="#e08aa8" stroke-width="1"/><circle cx="${x}" cy="${y}" r="1.8" fill="${C.org}"/>`).join('')}`},
+ {id:'crown',slot:'head',en:'crown',pt:'coroa',price:20,svg:`<path d="M19 16V0L26 8L33-3L40 8L47 0V16Z" fill="${C.yel}" stroke="#c98a00" stroke-width="1.6" stroke-linejoin="round"/><circle cx="26" cy="12" r="2.2" fill="${C.red}"/><circle cx="33" cy="12" r="2.2" fill="${C.blue}"/><circle cx="40" cy="12" r="2.2" fill="${C.grn}"/>`},
+ {id:'headband',slot:'head',en:'headband',pt:'fita desportiva',price:8,svg:`<path d="M10 25Q33 4 56 25L56 19Q33-2 10 19Z" fill="${C.red}"/><path d="M10 22Q33 1 56 22" stroke="${C.wh}" stroke-width="1.6" fill="none"/>`},
+ {id:'pirate',slot:'head',en:'pirate hat',pt:'chapéu de pirata',price:15,svg:`<path d="M6 17Q12-6 33-7Q54-6 60 17Q33 9 6 17Z" fill="${C.dk}"/><circle cx="33" cy="3" r="4" fill="${C.wh}"/><circle cx="31.5" cy="2.5" r="1" fill="${C.dk}"/><circle cx="34.5" cy="2.5" r="1" fill="${C.dk}"/><path d="M27 7L39 12M39 7L27 12" stroke="${C.wh}" stroke-width="2" stroke-linecap="round"/>`},
+ {id:'wizard',slot:'head',en:'wizard hat',pt:'chapéu de feiticeiro',price:15,svg:`<path d="M19 16L35-14L47 16Z" fill="#3d4fb8"/><ellipse cx="33" cy="16" rx="21" ry="4" fill="#2f3e96"/><path d="${starPath(31,5,3.4,1.4)}" fill="${C.yel}"/><path d="${starPath(39,11,2.6,1.1)}" fill="${C.yel}"/><path d="${starPath(36,-3,2.2,.9)}" fill="${C.yel}"/>`},
+ {id:'viking',slot:'head',en:'viking helmet',pt:'capacete viking',price:20,svg:`<path d="M17 11Q5 7 6-9Q10 3 19 4Z" fill="#f3ead7" stroke="#c9b99a" stroke-width="1.2"/><path d="M49 11Q61 7 60-9Q56 3 47 4Z" fill="#f3ead7" stroke="#c9b99a" stroke-width="1.2"/><path d="M14 19Q14-3 33-3Q52-3 52 19Z" fill="#9aa7b2"/><rect x="13" y="13" width="40" height="6" rx="3" fill="#7b8794"/><circle cx="20" cy="16" r="1.3" fill="#d8dee3"/><circle cx="33" cy="16" r="1.3" fill="#d8dee3"/><circle cx="46" cy="16" r="1.3" fill="#d8dee3"/>`},
+ {id:'glasses',slot:'face',en:'glasses',pt:'óculos',price:8,svg:`<circle cx="24" cy="30" r="10.5" fill="${C.sky}" fill-opacity=".25" stroke="${C.dk}" stroke-width="2.6"/><circle cx="42" cy="30" r="10.5" fill="${C.sky}" fill-opacity=".25" stroke="${C.dk}" stroke-width="2.6"/><path d="M13.5 29L8 27M52.5 29L58 27" stroke="${C.dk}" stroke-width="2.6" stroke-linecap="round"/>`},
+ {id:'sunglasses',slot:'face',en:'sunglasses',pt:'óculos de sol',price:12,svg:`<rect x="12" y="23" width="21" height="14" rx="6" fill="${C.dk}"/><rect x="34" y="23" width="21" height="14" rx="6" fill="${C.dk}"/><path d="M31 27h4M12 27L7 25M55 27L60 25" stroke="${C.dk}" stroke-width="3" stroke-linecap="round"/><path d="M16 27l5-2M38 27l5-2" stroke="${C.wh}" stroke-width="2" stroke-linecap="round" opacity=".7"/>`},
+ {id:'starglasses',slot:'face',en:'star glasses',pt:'óculos de estrela',price:15,svg:`<path d="${starPath(23,30,13,6.5)}" fill="${C.yel}" fill-opacity=".3" stroke="#d08a00" stroke-width="2.6" stroke-linejoin="round"/><path d="${starPath(43,30,13,6.5)}" fill="${C.yel}" fill-opacity=".3" stroke="#d08a00" stroke-width="2.6" stroke-linejoin="round"/>`},
+ {id:'mask',slot:'face',en:'superhero mask',pt:'máscara de herói',price:12,svg:`<path fill-rule="evenodd" d="M7 30Q9 19 24 20Q33 23 42 20Q57 19 59 30Q57 39 44 38Q33 35 22 38Q9 39 7 30ZM30.5 30a6.5 6.5 0 1 0-13 0a6.5 6.5 0 1 0 13 0ZM48.5 30a6.5 6.5 0 1 0-13 0a6.5 6.5 0 1 0 13 0Z" fill="#2b3a8f"/>`},
+ {id:'bowtie',slot:'neck',en:'bow tie',pt:'laço',price:8,svg:`<path d="M33 48L22 42V54Z" fill="${C.red}"/><path d="M33 48L44 42V54Z" fill="${C.red}"/><circle cx="33" cy="48" r="3.4" fill="#c94b48"/>`},
+ {id:'scarf',slot:'neck',en:'scarf',pt:'cachecol',price:10,svg:`<path d="M10 44Q33 56 56 44L56 50Q33 62 10 50Z" fill="${C.org}"/><path d="M18 48.5L18 54M26 51L26 57M34 52L34 58M42 51L42 57M50 48.5L50 54" stroke="${C.yel}" stroke-width="2.2"/><rect x="38" y="52" width="9" height="17" rx="2" fill="${C.org}"/><path d="M38 64h9" stroke="${C.yel}" stroke-width="2.2"/>`},
+ {id:'medal',slot:'neck',en:'medal',pt:'medalha',price:20,svg:`<path d="M23 42L33 55M43 42L33 55" stroke="${C.blue}" stroke-width="4" stroke-linecap="round"/><circle cx="33" cy="58" r="7" fill="${C.yel}" stroke="#c98a00" stroke-width="1.6"/><path d="${starPath(33,58,4,1.8)}" fill="#c98a00"/>`},
+ {id:'tie',slot:'neck',en:'tie',pt:'gravata',price:8,svg:`<path d="M30 44h6l-1 4h-4z" fill="#2f5fbf"/><path d="M31 48h4l3 14-5 5-5-5z" fill="${C.blue}"/><path d="M30 53l6-3M29 58l8-4M30 63l7-4" stroke="${C.yel}" stroke-width="1.6"/>`},
+ {id:'cape',slot:'back',en:'cape',pt:'capa',price:15,svg:`<path d="M15 28Q5 50 3 70H63Q61 50 51 28Z" fill="#d64545"/><path d="M3 70H63" stroke="#b53333" stroke-width="2"/>`},
+ {id:'jetpack',slot:'back',en:'jetpack',pt:'mochila a jato',price:25,svg:`<path d="M3 58L7 69L11 58Z" fill="${C.org}"/><path d="M55 58L59 69L63 58Z" fill="${C.org}"/><path d="M5 58L7 64L9 58Z" fill="${C.yel}"/><path d="M57 58L59 64L61 58Z" fill="${C.yel}"/><rect x="1" y="27" width="12" height="31" rx="6" fill="#9aa7b2" stroke="#7b8794" stroke-width="1.5"/><rect x="53" y="27" width="12" height="31" rx="6" fill="#9aa7b2" stroke="#7b8794" stroke-width="1.5"/><rect x="1" y="35" width="12" height="4" fill="${C.red}"/><rect x="53" y="35" width="12" height="4" fill="${C.red}"/>`},
+];
+const WITEM=Object.fromEntries(WITEMS.map(i=>[i.id,i]));
+const WSLOTS=[['head','Na cabeça'],['face','Nos olhos'],['neck','Ao pescoço'],['back','Nas costas']];
+let WR=store.get('wardrobe',null)||{own:[],wear:{}};WR.own=(WR.own||[]).filter(id=>WITEM[id]);WR.wear=WR.wear||{};
+let coins=store.get('coins',0);
+/* Pip can be a girl (a Pip) or a boy (o Pip): chosen on first open, changeable in the wardrobe. null = not chosen yet (texts stay feminine). */
+let pipBoy=store.get('pipboy',null);
+const PG={get a(){return pipBoy?'o':'a'},get A(){return pipBoy?'O':'A'},get da(){return pipBoy?'do':'da'}};
+const setPipBoy=b=>{pipBoy=b;store.set('pipboy',b)};
+const saveWR=()=>store.set('wardrobe',WR);
+const addCoins=n=>{coins=Math.max(0,coins+n);store.set('coins',coins)};
+const coinSvg=(s=22)=>`<svg viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true" style="flex:0 0 auto"><circle cx="16" cy="16" r="14" fill="${C.yel}" stroke="#c98a00" stroke-width="2.5"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#ffe08a" stroke-width="2"/><path d="${starPath(16,16,5,2.2)}" fill="#c98a00"/></svg>`;
+const coinChip=()=>`<span class="coinchip" aria-label="${coins} moedas">${coinSvg(24)}<b>${coins}</b></span>`;
+
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const strip=h=>h.replace(/<span class="gap"><\/span>/g,' ___ ').replace(/<br>/g,' ').replace(/<[^>]+>/g,'').replace(/·/g,' ').replace(/\s+/g,' ').trim();
 const sayText=h=>strip(h).replace(/___/g,'blank');
@@ -1849,10 +1944,11 @@ function home(){
     <div class="head" style="flex:1;min-width:0">
       <span class="grade">6º Ano</span>
       <h1 class="apptitle"><span class="nw">English Practice</span> <span class="nw pipname">with Pip</span></h1>
-      <p>Olá! Eu sou a <b>Pip</b>.<br>Vamos estudar juntos?<br>Tu consegues!</p>
+      <p>Olá! Eu sou ${PG.a} <b>Pip</b>.<br>Vamos estudar juntos?<br>Tu consegues!</p>
     </div>
     ${pip('hi',92)}
   </header>
+  ${pipBoy===null?`<div class="reward gpickcard pop"><p class="label" style="margin:0">Escolhe a tua coruja</p>${genderPick()}</div>`:''}
   <div class="list">
    ${UNITS.filter(isOpen).map((u,i)=>`<button class="sec unit" data-u="${u.id}">
      <span class="ic big" style="background:${TINTS[i%4]}">${pic(UNITICON[u.id])}</span>
@@ -1861,9 +1957,15 @@ function home(){
   </div>
   <button class="sec pipcard" id="pipch">
     <span class="ic big">${pip(chCount()?'hi':'happy',50)}</span>
-    <span class="tx"><span class="en">Desafios da Pip</span>
+    <span class="tx"><span class="en">Desafios ${PG.da} Pip</span>
     <span class="pt">${chCount()?'As perguntas que ainda te custam':'Ainda não há desafios. Quando uma pergunta custar, aparece aqui.'}</span></span>
     ${chCount()?`<span class="badge">${chCount()}</span>`:''}
+  </button>
+  <button class="sec wardcard" id="ward">
+    <span class="ic big">${pip('happy',50)}</span>
+    <span class="tx"><span class="en">Guarda-roupa ${PG.da} Pip</span>
+    <span class="pt">Ganha moedas nos jogos e veste ${PG.a} Pip.</span></span>
+    ${coinChip()}
   </button>
   ${UNITS.some(u=>!isOpen(u))?`<p class="label">Próximas unidades</p>
   <div class="list">
@@ -1886,6 +1988,8 @@ function home(){
   $('#snd').onchange=e=>{soundOn=e.target.checked;store.set('quizsound',soundOn)};
   $('#par').onclick=parentGate;
   $('#pipch').onclick=()=>{if(chCount())startChallenges()};
+  $('#ward').onclick=()=>wardrobe(home);
+  bindGenderPick(home);
   top0();
 }
 
@@ -1941,7 +2045,7 @@ function intro(){
 }
 
 function startChallenges(){
-  S.mode='pip';S.isRetry=false;S.unit={id:'pip',title:'Desafios da Pip'};S.sec={id:'pip',en:'Desafios da Pip'};
+  S.mode='pip';S.isRetry=false;S.unit={id:'pip',title:'Desafios '+PG.da+' Pip'};S.sec={id:'pip',en:'Desafios '+PG.da+' Pip'};
   const keys=Object.keys(CH).filter(k=>QINDEX[k]).sort((a,b)=>(CH[a].streak-CH[b].streak)||(CH[a].added-CH[b].added)).slice(0,10);
   S.list=shuffle(keys.map(k=>({...QINDEX[k].q,from:QINDEX[k].s})));
   quizStart();
@@ -2061,6 +2165,7 @@ function result(){
   if(S.mode==='pip')return pipResult();
   const n=S.list.length,pct=S.firsts/n,st=pct>=.9?3:pct>=.6?2:1;
   if(!S.isRetry)saveStars(S.unit.id+':'+S.sec.id,st);
+  const gkey=S.unit.id+':'+S.sec.id,bonus=!S.isRetry&&st===3&&!gameUsedToday(gkey)?2:0;if(bonus)addCoins(bonus);
   logSession({t:Date.now(),kind:'quiz',unit:S.unit.title,sec:S.sec.en,retry:!!S.isRetry,n,firsts:S.firsts,stars:st,items:S.log});
   const missed=S.missed.slice();
   app.innerHTML=`
@@ -2071,6 +2176,8 @@ function result(){
     <h2>${st===3?'Fantástico!':st===2?'Muito bem!':'Bom trabalho!'}</h2>
     <p>Acertaste <b>${S.firsts} de ${n}</b> à primeira.</p>
     ${missed.length?`<p>Treina as ${missed.length} que custaram mais.<br>Assim aprendes de vez.</p>`:'<p>Acertaste tudo à primeira!</p>'}
+    ${bonus?`<p class="coinline">${coinSvg(30)}<b>+${bonus}</b> moedas pelas 3 estrelas!</p>`:''}
+    ${rewardHtml(st,gkey)}
     <div class="row" style="width:100%">
       ${missed.length?`<button class="big" id="rt">Treinar as que falhei</button>`:''}
       <button class="big alt" id="ag">Repetir tudo</button>
@@ -2078,6 +2185,7 @@ function result(){
     <button class="back" id="hm">Voltar à ${S.unit.title}</button>
   </div>`;
   if(st===3)confetti();
+  bindReward(gkey);
   if(missed.length)$('#rt').onclick=()=>{S.isRetry=true;start(S.sec.id,missed.map(({order,tiles,...q})=>q))};
   $('#ag').onclick=()=>{S.isRetry=false;start(S.sec.id)};
   $('#hm').onclick=()=>unitMenu(S.unit.id);
@@ -2086,11 +2194,11 @@ function result(){
 
 function pipResult(){
   const n=S.list.length,left=chCount();
-  logSession({t:Date.now(),kind:'quiz',unit:'Desafios da Pip',sec:'Desafios da Pip',retry:false,n,firsts:S.firsts,stars:0,items:S.log,mastered:S.mastered});
+  logSession({t:Date.now(),kind:'quiz',unit:'Desafios '+PG.da+' Pip',sec:'Desafios '+PG.da+' Pip',retry:false,n,firsts:S.firsts,stars:0,items:S.log,mastered:S.mastered});
   app.innerHTML=`
   <div class="card result pop">
     ${pip(S.mastered?'happy':'hi',110)}
-    <p class="sub">Desafios da Pip</p>
+    <p class="sub">Desafios ${PG.da} Pip</p>
     <h2>${S.mastered?`Dominaste ${S.mastered} ${S.mastered===1?'desafio':'desafios'}!`:'Bom treino!'}</h2>
     <p>Acertaste <b>${S.firsts} de ${n}</b> à primeira.</p>
     <p>${left?`Faltam <b>${left}</b> ${left===1?'desafio':'desafios'}. Cada um sai quando acertares duas vezes seguidas.`:'Não há mais desafios. Dominaste todos!'}</p>
@@ -2103,6 +2211,206 @@ function pipResult(){
   if(left)$('#more').onclick=startChallenges;
   $('#hm').onclick=home;
   top0();
+}
+
+/* ---------- reward games (after a section with 2+ stars, once per section per day) ---------- */
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let gameDays=store.get('gamedays',{});
+const gameUsedToday=k=>gameDays[k]===todayKey();
+const useGame=k=>{gameDays[k]=todayKey();store.set('gamedays',gameDays)};
+const GAMES={
+ mem:{name:'Jogo da memória',ic:`<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect x="4" y="4" width="18" height="18" rx="4" fill="${C.pur}"/><rect x="26" y="4" width="18" height="18" rx="4" fill="#dcf1e4" stroke="${C.grn}" stroke-width="2"/><rect x="4" y="26" width="18" height="18" rx="4" fill="#fff4d1" stroke="${C.yel}" stroke-width="2"/><rect x="26" y="26" width="18" height="18" rx="4" fill="${C.pur}"/></svg>`},
+ bal:{name:'Rebenta os balões',ic:`<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path d="M17 36Q19 42 15 46M33 32Q31 40 35 46" stroke="${C.gry}" stroke-width="1.6" fill="none"/><ellipse cx="17" cy="20" rx="11" ry="14" fill="${C.red}"/><ellipse cx="33" cy="17" rx="10" ry="13" fill="${C.blue}"/><ellipse cx="13" cy="15" rx="3" ry="4.5" fill="#fff" opacity=".5"/></svg>`},
+ whl:{name:'Roda da sorte',ic:`<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">${[C.red,C.yel,C.blue,C.grn,C.pur,C.org].map((c,i)=>{const a=i*Math.PI/3-Math.PI/2,b=a+Math.PI/3;return `<path d="M24 26L${(24+19*Math.cos(a)).toFixed(1)} ${(26+19*Math.sin(a)).toFixed(1)}A19 19 0 0 1 ${(24+19*Math.cos(b)).toFixed(1)} ${(26+19*Math.sin(b)).toFixed(1)}Z" fill="${c}"/>`}).join('')}<circle cx="24" cy="26" r="4" fill="#fff"/><path d="M19 2h10l-5 8z" fill="${C.dk}"/></svg>`},
+};
+const rewardHtml=(st,key)=>{
+  if(S.isRetry)return '';
+  if(st<2)return `<p class="sub">Com 2 ou 3 estrelas ganhas um jogo!</p>`;
+  if(gameUsedToday(key))return `<div class="reward"><p>Já jogaste hoje com esta parte.<br>Faz outra parte para ganhar mais um jogo!</p></div>`;
+  return `<div class="reward pop"><p class="label" style="margin:0;color:var(--ball)">Ganhaste um jogo! Escolhe um:</p>
+    <div class="gbtns">${Object.entries(GAMES).map(([k,g])=>`<button class="gbtn" data-g="${k}">${g.ic}<span>${g.name}</span></button>`).join('')}</div></div>`;
+};
+function bindReward(key){
+  const ctx={unit:S.unit,sec:S.sec};
+  app.querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>{useGame(key);({mem:memoryGame,bal:balloonGame,whl:wheelGame})[b.dataset.g](ctx)});
+}
+
+/* word pairs (English ↔ Portuguese) from the lesson boxes: this section first, then the rest of the unit */
+function vocab(u,sec,n){
+  const re=/<div class="w"><b>(.*?)<\/b><i>(.*?)<\/i><\/div>/g;
+  const clean=t=>t.replace(/<[^>]+>/g,'').replace(/\([^)]*\)/g,'').split(' / ')[0].replace(/\s+/g,' ').trim();
+  const get=s=>[...(((s.intro&&s.intro.html)||'').matchAll(re))].map(m=>({en:clean(m[1]),pt:clean(m[2])})).filter(p=>p.en&&p.pt&&p.en.length<=18&&p.pt.length<=20);
+  const mine=shuffle(get(sec||{})),rest=shuffle(u.sections.filter(s=>s!==sec).flatMap(get));
+  const out=[],seen=new Set();
+  for(const p of [...mine,...rest]){const a=p.en.toLowerCase(),b=p.pt.toLowerCase();if(seen.has(a)||seen.has(b))continue;seen.add(a);seen.add(b);out.push(p);if(out.length>=n)break}
+  return out;
+}
+const gameTop=(ctx,title)=>`<div class="top"><button class="back" id="bk">← Sair</button><span class="sub">${title}</span>${coinChip()}</div>`;
+const bindGameTop=ctx=>{$('#bk').onclick=()=>unitMenu(ctx.unit.id)};
+
+function gameDone(ctx,won,html){
+  addCoins(won);chime(true);confetti();
+  app.innerHTML=`
+  <div class="card result pop">
+    ${pip('happy',110)}
+    <h2>Muito bem!</h2>
+    ${html||''}
+    ${won?`<p class="coinline">${coinSvg(34)}<b>+${won}</b> ${won===1?'moeda':'moedas'}</p>`:''}
+    <p class="sub">Agora tens ${coins} ${coins===1?'moeda':'moedas'}.</p>
+    <div class="row" style="width:100%">
+      <button class="big" id="wd">Guarda-roupa ${PG.da} Pip</button>
+      <button class="big alt" id="hm">Voltar à ${ctx.unit.title}</button>
+    </div>
+  </div>`;
+  $('#wd').onclick=()=>wardrobe(()=>unitMenu(ctx.unit.id));
+  $('#hm').onclick=()=>unitMenu(ctx.unit.id);
+  top0();
+}
+
+/* 1. Memory match: English card + Portuguese card. No timer, no score. */
+function memoryGame(ctx){
+  const pairs=vocab(ctx.unit,ctx.sec,6);
+  if(pairs.length<3)return wheelGame(ctx);
+  const cards=shuffle(pairs.flatMap((p,i)=>[{i,lang:'en',t:p.en},{i,lang:'pt',t:p.pt}]));
+  let open=[],busy=false,found=0;
+  app.innerHTML=`${gameTop(ctx,'Jogo da memória')}
+  <div class="card pop">
+    <div class="head"><h2>Encontra os pares</h2><p class="sub">Junta cada palavra em <b>inglês</b> com a palavra em <b>português</b>.</p></div>
+    <div class="mm">${cards.map((c,k)=>`<button class="mcard ${c.lang}" data-k="${k}" aria-label="Carta ${k+1}"><span class="mq">?</span></button>`).join('')}</div>
+  </div>`;
+  bindGameTop(ctx);
+  const els=[...app.querySelectorAll('.mcard')];
+  const show=(k,on)=>{const c=cards[k],b=els[k];b.classList.toggle('up',on);b.innerHTML=on?`<span class="tg">${c.lang==='en'?'EN':'PT'}</span><span>${esc(c.t)}</span>`:'<span class="mq">?</span>';b.setAttribute('aria-label',on?c.t:'Carta '+(k+1))};
+  els.forEach((b,k)=>b.onclick=()=>{
+    if(busy||b.classList.contains('up'))return;
+    show(k,true);open.push(k);
+    if(cards[k].lang==='en'&&soundOn)speak(cards[k].t);
+    if(open.length<2)return;
+    const [a,c]=open;open=[];
+    if(cards[a].i===cards[c].i&&cards[a].lang!==cards[c].lang){
+      els[a].classList.add('ok');els[c].classList.add('ok');els[a].disabled=els[c].disabled=true;chime(true);found++;
+      if(found===pairs.length)setTimeout(()=>gameDone(ctx,4,`<p>Encontraste os ${pairs.length} pares!</p>`),700);
+    }else{busy=true;setTimeout(()=>{show(a,false);show(c,false);busy=false},1100)}
+  });
+  top0();
+}
+
+/* 2. Balloon pop: a Portuguese word at the top, pop the balloon with the English word. Balloons never escape: they loop. */
+function balloonGame(ctx){
+  const pool=vocab(ctx.unit,ctx.sec,14);
+  if(pool.length<4)return wheelGame(ctx);
+  const targets=pool.slice(0,Math.min(5,pool.length));
+  const COLS=['#ffb3c7','#a8d8ff','#ffe08a','#b8f0c8','#d9c8ff'];
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let r=0,busy=false,raf=0;
+  app.innerHTML=`${gameTop(ctx,'Rebenta os balões')}
+  <div class="card pop">
+    <div class="dots" aria-label="Rondas">${targets.map((_,k)=>`<span class="dot" id="rd${k}"></span>`).join('')}</div>
+    <h2 class="btarget" id="bt"></h2>
+    <div class="bfield" id="bf"></div>
+    <div class="bmsg" id="bm" aria-live="polite"></div>
+  </div>`;
+  bindGameTop(ctx);
+  const bf=$('#bf');
+  function round(){
+    busy=false;const t=targets[r];
+    $('#rd'+r).classList.add('now');
+    $('#bt').innerHTML=`Rebenta o balão que diz <b class="tw">${esc(t.pt)}</b> em inglês`;
+    $('#bm').textContent='';
+    const opts=shuffle([t,...shuffle(pool.filter(p=>p!==t)).slice(0,3)]);
+    bf.innerHTML=opts.map((o,k)=>`<button class="balloon" style="--bc:${COLS[(r+k)%COLS.length]}" data-k="${k}">${esc(o.en)}</button>`).join('');
+    const H=bf.clientHeight,W=bf.clientWidth;
+    const bs=[...bf.querySelectorAll('.balloon')].map((el,k)=>({el,lane:W*(.125+.25*k)-el.offsetWidth/2,y:still?H*(k%2?.45:.12):H*(.12+.55*((k*.37+Math.random()*.3)%1)),v:22+Math.random()*12,ph:Math.random()*6,h:el.offsetHeight}));
+    const place=(b,t)=>{b.el.style.transform=`translate(${b.lane+(still?0:Math.sin(t/1200+b.ph)*7)}px,${b.y}px)`};
+    bs.forEach(b=>place(b,0));
+    cancelAnimationFrame(raf);
+    if(!still){let last=performance.now();
+      const step=now=>{if(!bf.isConnected)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+        bs.forEach(b=>{if(b.el.classList.contains('popped'))return;b.y-=b.v*dt;if(b.y<-b.h-30)b.y=H+10;place(b,now)});raf=requestAnimationFrame(step)};
+      raf=requestAnimationFrame(step)}
+    bs.forEach((b,k)=>b.el.onclick=()=>{
+      if(busy)return;const o=opts[k];
+      if(o===t){busy=true;b.el.classList.add('popped');chime(true);if(soundOn)speak(t.en);
+        $('#bm').innerHTML=`<b>${pick(PRAISE)}</b> ${esc(t.pt)} = <b>${esc(t.en)}</b>`;
+        $('#rd'+r).classList.replace('now','ok');
+        setTimeout(()=>{r++;if(r<targets.length)round();else{cancelAnimationFrame(raf);gameDone(ctx,4,`<p>Rebentaste os ${targets.length} balões certos!</p>`)}},1300);
+      }else{b.el.classList.remove('nope');void b.el.offsetWidth;b.el.classList.add('nope');
+        $('#bm').innerHTML=`Esse diz <b>${esc(o.en)}</b> (${esc(o.pt)}). Procura <b>${esc(t.pt)}</b>!`}
+    });
+  }
+  top0();round();
+}
+
+/* 3. Prize wheel: every slice wins something. The gift gives a new piece of clothing for Pip. */
+function wheelGame(ctx){
+  const SL=[{c:2},{c:4},{c:3},{gift:1},{c:5},{c:2},{c:6},{c:3}];
+  const COLS=[C.red,C.yel,C.blue,C.grn,C.pur,C.org,C.pink,'#4cc3c9'];
+  const R=100,pt=(a,r)=>[(110+r*Math.sin(a)).toFixed(1),(110-r*Math.cos(a)).toFixed(1)];
+  const slices=SL.map((s,k)=>{const a=k*Math.PI/4,b=a+Math.PI/4,m=a+Math.PI/8,[x1,y1]=pt(a,R),[x2,y2]=pt(b,R),[tx,ty]=pt(m,R*.64);
+    const lbl=s.gift?`<g transform="translate(${tx-13} ${ty-13}) rotate(${k*45+22.5} 13 13)"><svg width="26" height="26" viewBox="0 0 64 64">${ICONS.box||''}</svg></g>`
+      :`<text x="${tx}" y="${ty}" transform="rotate(${k*45+22.5} ${tx} ${ty})" text-anchor="middle" dominant-baseline="central" font-family="Baloo 2, Trebuchet MS, sans-serif" font-weight="800" font-size="26" fill="#1d2b24">${s.c}</text>`;
+    return `<path d="M110 110L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z" fill="${COLS[k]}" stroke="#fff" stroke-width="2"/>${lbl}`}).join('');
+  app.innerHTML=`${gameTop(ctx,'Roda da sorte')}
+  <div class="card pop" style="align-items:center;text-align:center">
+    <div class="head"><h2>Roda da sorte</h2><p class="sub">Todos os espaços ganham! O presente dá uma roupa nova para ${PG.a} Pip.</p></div>
+    <div class="wheelwrap"><svg class="wheel" id="wh" viewBox="0 0 220 220" role="img" aria-label="Roda com prémios">${slices}<circle cx="110" cy="110" r="16" fill="#fff" stroke="${C.dk}" stroke-width="3"/></svg><span class="wpointer"></span></div>
+    <button class="big" id="spin" style="max-width:320px">Rodar!</button>
+  </div>`;
+  bindGameTop(ctx);
+  $('#spin').onclick=()=>{
+    $('#spin').disabled=true;$('#bk').disabled=true;
+    const k=Math.floor(Math.random()*SL.length),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('#wh').style.transform=`rotate(${360*5-(k*45+22.5)+(Math.random()*24-12)}deg)`;
+    setTimeout(()=>{
+      const s=SL[k],left=WITEMS.filter(i=>!WR.own.includes(i.id));
+      if(s.gift&&left.length){const it=pick(left);WR.own.push(it.id);saveWR();if(soundOn)speak(it.en);
+        gameDone(ctx,0,`<p>Ganhaste uma roupa nova: <b>${it.en}</b> (${it.pt})!</p><div class="wprev">${pip('happy',120,{...WR.wear,[it.slot]:it.id})}</div><p class="sub">Vai ao guarda-roupa para a vestir.</p>`);
+      }else gameDone(ctx,s.gift?8:s.c,s.gift?`<p>${PG.A} Pip já tem todas as roupas. Ganhas moedas extra!</p>`:'');
+    },still?400:4300);
+  };
+  top0();
+}
+
+const genderPick=()=>`<div class="gpick">${[[false,'A Pip é uma menina'],[true,'O Pip é um menino']].map(([b,t])=>`<button class="gbtn ${pipBoy===b?'on':''}" data-boy="${b}">${pip('hi',60,WR.wear,b)}<span>${t}</span></button>`).join('')}</div>`;
+const bindGenderPick=after=>app.querySelectorAll('.gpick .gbtn').forEach(b=>b.onclick=()=>{setPipBoy(b.dataset.boy==='true');chime(true);after()});
+
+/* ---------- the wardrobe screen (drawn once; taps only update the parts that change) ---------- */
+function wardrobe(back=home){
+  let sel=null;
+  app.innerHTML=`
+    <button class="back" id="bk" style="align-self:flex-start">← Voltar</button>
+    <div class="card wstage">
+      <div class="wtop"><h2>Guarda-roupa ${PG.da} Pip</h2><span id="wc"></span></div>
+      <div class="wprev" id="wp"></div>
+      <div class="wact" id="wact"></div>
+    </div>
+    ${WSLOTS.map(([slot,lab])=>`<p class="label">${lab}</p>
+    <div class="wgrid">${WITEMS.filter(i=>i.slot===slot).map(i=>`<button class="witem" data-i="${i.id}">${pip('hi',56,{[slot]:i.id})}
+      <span class="nm">${i.en}</span><span class="pt">${i.pt}</span><span class="price"></span></button>`).join('')}</div>`).join('')}
+    <p class="label">Menina ou menino?</p>${genderPick()}`;
+  const update=()=>{
+    const it=sel&&WITEM[sel],own=it&&WR.own.includes(sel),worn=it&&WR.wear[it.slot]===sel;
+    $('#wc').innerHTML=coinChip();
+    $('#wp').innerHTML=pip('happy',130,it&&!worn?{...WR.wear,[it.slot]:sel}:WR.wear);
+    $('#wact').innerHTML=!it?'<p class="sub" style="margin:0">Toca numa roupa para a experimentar.</p>'
+      :`<p style="margin:0"><b>${it.en}</b> <span class="sub">· ${it.pt}</span></p>`+
+       (own?`<button class="big" id="wa">${worn?'Tirar':'Vestir'}</button>`
+       :coins>=it.price?`<button class="big" id="wa">Comprar por ${it.price} ${coinSvg(22)}</button>`
+       :`<button class="big" disabled>Faltam ${it.price-coins} moedas</button><p class="sub" style="margin:0">Ganhas moedas nos jogos.</p>`);
+    app.querySelectorAll('.witem').forEach(b=>{const id=b.dataset.i,w=WR.wear[WITEM[id].slot]===id,o=WR.own.includes(id);
+      b.classList.toggle('on',w);b.classList.toggle('sel',sel===id);
+      b.querySelector('.price').innerHTML=w?'A usar':o?'É tua':`${coinSvg(18)} ${WITEM[id].price}`});
+    const wa=$('#wa');
+    if(wa)wa.onclick=()=>{
+      if(!own){addCoins(-it.price);WR.own.push(sel);WR.wear[it.slot]=sel;chime(true);confetti()}
+      else WR.wear[it.slot]=worn?null:sel;
+      saveWR();update();
+    };
+  };
+  $('#bk').onclick=back;
+  bindGenderPick(()=>wardrobe(back));
+  app.querySelectorAll('.witem').forEach(b=>b.onclick=()=>{sel=b.dataset.i;if(soundOn)speak(WITEM[sel].en);update()});
+  update();top0();
 }
 
 /* ---------- writing tasks ---------- */
@@ -2229,7 +2537,7 @@ function parentArea(){
     <div class="stat"><b>${tot?Math.round(fir/tot*100)+'%':'—'}</b><span>certas à primeira</span></div>
     <div class="stat"><b>${write.length}</b><span>textos escritos</span></div>
   </div>
-  <p class="sub">Última atividade: ${last} · Desafios da Pip por dominar: <b>${chCount()}</b></p>
+  <p class="sub">Última atividade: ${last} · Desafios ${PG.da} Pip por dominar: <b>${chCount()}</b> · Moedas: <b>${coins}</b> · Roupas ${PG.da} Pip: <b>${WR.own.length} de ${WITEMS.length}</b></p>
   <div class="row"><button class="big" id="shr">Partilhar relatório</button><button class="big alt" id="cpy">Copiar relatório</button></div>
   <div id="shmsg"></div>
 
