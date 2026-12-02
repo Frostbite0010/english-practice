@@ -2035,11 +2035,21 @@ let actx=null,soundOn=store.get('quizsound',true);
 function chime(good){
   if(!soundOn)return;
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
-    (good?[660,880]:[330]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
-      const t=actx.currentTime+i*.12;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);
-      o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.32)});
+    const now=actx.currentTime+.02;
+    const notes=good
+      ?[[784,0,.18,.09],[988,.06,.18,.09],[1175,.12,.18,.09],[1568,.18,.45,.11],[3136,.18,.3,.03]]
+      :[[320,0,.32,.12,200]];
+    notes.forEach(([f,t,d,g,f2])=>{const o=actx.createOscillator(),gn=actx.createGain();o.type='sine';
+      o.frequency.setValueAtTime(f,now+t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,now+t+d);
+      gn.gain.setValueAtTime(.0001,now+t);gn.gain.exponentialRampToValueAtTime(g,now+t+.015);gn.gain.exponentialRampToValueAtTime(.0001,now+t+d);
+      o.connect(gn).connect(actx.destination);o.start(now+t);o.stop(now+t+d+.05)});
   }catch(e){}
 }
+/* after a right answer the answer is said again only when it is English: the English voice can't say Portuguese well */
+const PTW=new Set('e de da das dos um uma uns umas que não é em ao aos à às com para pelo pela eu tu ele ela nós eles elas muito muita está estão são sou foi há também mas ou'.split(' '));
+const isPt=t=>{const x=String(t).replace(/<[^>]+>/g,'').toLowerCase();return /[ãõçáéíóúâêôà]/.test(x)||x.split(/[^a-zà-ÿ]+/).some(w=>PTW.has(w))};
+const sayAnswer=t=>{if(!isPt(t))setTimeout(()=>speak(String(t).replace(/<[^>]+>/g,'')),450)};
+const hasPtVoice=()=>!!window.AndroidTTS||voices.some(v=>v.lang.replace('_','-').toLowerCase().startsWith('pt'));
 function confetti(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const box=document.createElement('div');box.className='confetti';
@@ -2223,7 +2233,7 @@ function question(){
     <div class="qrow"><p class="q">${q.q}</p><button class="say" id="sp" aria-label="Ouvir a pergunta">${SPK}</button></div>
     ${q.l&&q.from&&q.from.listen?`<div class="help"><button class="helpbtn" id="lp">${SPK} Ouvir esta parte da conversa</button></div>`:''}
     <div class="help"><button class="helpbtn" id="hp">Ajuda em português</button>
-      <div class="helptx" id="hpt" hidden><span>${q.pt}</span><button class="helpbtn" id="hps" aria-label="Ouvir em português">${SPK}</button></div></div>
+      <div class="helptx" id="hpt" hidden><span>${q.pt}</span>${hasPtVoice()?`<button class="helpbtn" id="hps" aria-label="Ouvir em português">${SPK}</button>`:''}</div></div>
     ${q.type==='order'?`<div class="build ${q.sp?'letters':''}" id="bld"></div><div class="tiles ${q.sp?'letters':''}" id="tls">${q.tiles.map((w,i)=>`<button class="tile" data-i="${i}">${w}</button>`).join('')}</div>
       <div class="row"><button class="big" id="chk">Verificar</button><button class="big alt" id="rst">Recomeçar</button></div>`
     :isType?`<input class="field" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escreve aqui">
@@ -2236,7 +2246,7 @@ function question(){
   if(q.lw)setTimeout(()=>{if(S.list[S.i]===q&&!S.done)speak(q.lw)},350);
   $('#sp').onclick=()=>q.lw?speak(q.lw):speak((q.say||sayText(q.q))+(q.order?' ... '+q.order.map(k=>q.o[k]).join('. ... '):''));
   $('#hp').onclick=()=>{$('#hpt').hidden=!$('#hpt').hidden};
-  $('#hps').onclick=()=>speak(q.pt,'pt-PT');
+  const hps=$('#hps');if(hps)hps.onclick=()=>speak(q.pt,'pt-PT');
   if(st)$('#st').onclick=()=>{const t=$('#stx');t.hidden=!t.hidden;$('#st').lastChild.textContent=t.hidden?' Ver o texto':' Esconder o texto'};
   if(q.type==='order'){
     const bld=$('#bld');
@@ -2274,7 +2284,7 @@ const tryAgain=tip=>`<div class="fb again pop">${pip('think',56)}<div><strong>${
 function choose(b){
   if(S.done)return;
   const q=S.list[S.i],k=+b.dataset.k;
-  if(k===q.a){b.classList.add('right');chime(true);app.querySelectorAll('.opt').forEach(o=>o.disabled=true);speak(q.o[q.a]);finish(q,true)}
+  if(k===q.a){b.classList.add('right');chime(true);app.querySelectorAll('.opt').forEach(o=>o.disabled=true);if(!q.ptAns)sayAnswer(q.o[q.a]);finish(q,true)}
   else{
     S.tries++;S.given.push(q.o[k]);b.classList.add('wrong');b.disabled=true;chime(false);
     if(S.tries>=2||app.querySelectorAll('.opt:not(:disabled)').length===1){
@@ -2287,7 +2297,7 @@ function typed(f){
   if(S.done)return;
   const q=S.list[S.i],v=norm(f.value);
   if(!v){f.focus();return}
-  if(q.a.some(a=>norm(a)===v)){f.classList.add('right');f.readOnly=true;chime(true);speak(q.a[0]);$('#chk').disabled=true;$('#hint').disabled=true;finish(q,true);return}
+  if(q.a.some(a=>norm(a)===v)){f.classList.add('right');f.readOnly=true;chime(true);sayAnswer(q.a[0]);$('#chk').disabled=true;$('#hint').disabled=true;finish(q,true);return}
   S.tries++;S.given.push(f.value.trim());chime(false);f.classList.remove('wrong');void f.offsetWidth;f.classList.add('wrong');
   if(S.tries>=3){f.value=q.a[0];f.readOnly=true;f.classList.remove('wrong');f.classList.add('right');$('#chk').disabled=true;$('#hint').disabled=true;finish(q,false)}
   else{
@@ -2301,7 +2311,7 @@ function ordered(bld){
   if(S.done)return;
   const q=S.list[S.i];const got=[...bld.children].map(c=>c.textContent);
   if(got.length<q.a.length){$('#fb').innerHTML=`<div class="fb again pop">${pip('think',56)}<div><strong>Ainda faltam ${q.sp?'letras':'palavras'}.</strong><span>Usa todas as ${q.sp?'letras':'palavras'}.</span></div></div>`;return}
-  if(got.join('|')===q.a.join('|')){bld.classList.add('right');chime(true);speak(rightAnswer(q));$('#chk').disabled=true;$('#rst').disabled=true;app.querySelectorAll('.tile').forEach(t=>t.disabled=true);finish(q,true);return}
+  if(got.join('|')===q.a.join('|')){bld.classList.add('right');chime(true);sayAnswer(rightAnswer(q));$('#chk').disabled=true;$('#rst').disabled=true;app.querySelectorAll('.tile').forEach(t=>t.disabled=true);finish(q,true);return}
   S.tries++;S.given.push(got.join(' '));chime(false);bld.classList.remove('wrong');void bld.offsetWidth;bld.classList.add('wrong');
   if(S.tries>=2){bld.innerHTML=q.a.map(w=>`<span class="tile">${w}</span>`).join('');bld.classList.remove('wrong');bld.classList.add('right');$('#chk').disabled=true;$('#rst').disabled=true;app.querySelectorAll('#tls .tile').forEach(t=>t.disabled=true);finish(q,false)}
   else{const fb=got.findIndex((w,i)=>w!==q.a[i]);
@@ -2692,7 +2702,7 @@ function vocabQs(words,pool){
     const others=shuffle(pool.filter(p=>p!==w)).slice(0,2),ex=`<b>${esc(w.en)}</b> = ${esc(w.pt)}`,from=S.sec;
     const canSpell=/^[a-z]{3,7}$/i.test(w.en),t=i%3;
     if(t===2&&canSpell)return {type:'order',sp:1,lw:w.en,q:'Ouve e forma a palavra com as letras.',pt:`Quer dizer "${esc(w.pt)}". Toca nas letras pela ordem certa.`,a:w.en.split(''),ex,from};
-    if(t===1)return {q:`What does <b>${esc(w.en)}</b> mean?`,pt:`O que quer dizer "${esc(w.en)}" em português?`,o:[w.pt,...others.map(o=>o.pt)].map(esc),a:0,ex,from};
+    if(t===1)return {ptAns:1,q:`What does <b>${esc(w.en)}</b> mean?`,pt:`O que quer dizer "${esc(w.en)}" em português?`,o:[w.pt,...others.map(o=>o.pt)].map(esc),a:0,ex,from};
     return {lw:w.en,q:'Ouve e escolhe a palavra certa.',pt:'Toca no altifalante para ouvir outra vez.',o:[w.en,...others.map(o=>o.en)].map(esc),a:0,ex,from};
   }));
 }
