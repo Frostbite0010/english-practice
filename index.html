@@ -407,6 +407,22 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .roomsvg{display:block;width:100%;height:auto;border-radius:14px;border:2px solid var(--line)}
 .rtry{opacity:.75}
 @media (max-width:480px){.rstage{padding:10px 12px;gap:6px}.rstage .wtop h2{font-size:1.15rem}.rstage .wact .big{padding:10px}.rstage .pair b{font-size:1.05rem}}
+/* wardrobe + room: side by side on wide/landscape screens */
+.shop,.shopR{display:flex;flex-direction:column;gap:22px}
+@media (min-width:720px) and (orientation:landscape){
+  .wrap:has(.shop){max-width:1180px}
+  .shop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:22px}
+  .shop>.wstage{top:12px;max-height:calc(100vh - 24px);overflow:auto}
+  .shop .rprev{width:min(100%,calc((100vh - 220px)*1.6));align-self:center}
+  .shopR .label:first-child{margin-top:0}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .shop>.wstage{padding:10px 14px;gap:6px}
+  .shop .rprev{width:min(100%,calc((100vh - 215px)*1.6))}
+  .shop .pair b{font-size:1.05rem}
+  .shop .wprev{min-height:110px}.shop .wprev .pip{width:100px;height:auto}
+  .shop .wtop h2{font-size:1.15rem}.shop .wact .big{padding:10px}
+}
 .cstage{gap:10px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
 .cbtn{position:relative;background:none;border:0;padding:0;cursor:pointer;color:var(--fg)}
@@ -2571,15 +2587,18 @@ function wardrobe(back=home,pre=null){
   let sel=pre;
   app.innerHTML=`
     <button class="back" id="bk" style="align-self:flex-start">← Voltar</button>
+    <div class="shop">
     <div class="card wstage">
       <div class="wtop"><h2>Guarda-roupa ${PG.da} Pip</h2><span id="wc"></span></div>
       <div class="wprev" id="wp"></div>
       <div class="wact" id="wact"></div>
     </div>
+    <div class="shopR">
     ${WSLOTS.map(([slot,lab])=>`<p class="label">${lab}</p>
     <div class="wgrid">${WITEMS.filter(i=>i.slot===slot&&(xmasOk(i)||WR.own.includes(i.id))).map(i=>`<button class="witem" data-i="${i.id}">${pip('hi',56,{[slot]:i.id})}
       <span class="nm">${i.en}</span><span class="pt">${i.pt}</span><span class="price"></span></button>`).join('')}</div>`).join('')}
-    <p class="label">Menina ou menino?</p>${genderPick()}`;
+    <p class="label">Menina ou menino?</p>${genderPick()}
+    </div></div>`;
   const update=()=>{
     const it=sel&&WITEM[sel],own=it&&WR.own.includes(sel),worn=it&&WR.wear[it.slot]===sel;
     $('#wc').innerHTML=coinChip();
@@ -2891,14 +2910,17 @@ function roomScreen(back=home,pre=null){
   let sel=pre;
   app.innerHTML=`
     <button class="back" id="bk" style="align-self:flex-start">← Voltar</button>
+    <div class="shop">
     <div class="card wstage rstage">
       <div class="wtop"><h2>Quarto ${PG.da} Pip</h2><span id="wc"></span></div>
       <div class="rprev" id="rp"></div>
       <div class="wact" id="wact"></div>
     </div>
+    <div class="shopR">
     ${RGROUPS.filter(([g])=>RITEMS.some(i=>i.g===g&&(xmasOk(i)||RM.own.includes(i.id)))).map(([g,lab])=>`<p class="label">${lab}</p>
     <div class="wgrid">${RITEMS.filter(i=>i.g===g&&(xmasOk(i)||RM.own.includes(i.id))).map(i=>`<button class="witem" data-i="${i.id}"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">${rart(i.art)}</svg>
-      <span class="nm">${i.en}</span><span class="pt">${i.pt}</span><span class="price"></span></button>`).join('')}</div>`).join('')}`;
+      <span class="nm">${i.en}</span><span class="pt">${i.pt}</span><span class="price"></span></button>`).join('')}</div>`).join('')}
+    </div></div>`;
   const update=()=>{
     const it=sel&&RITEM[sel],own=it&&RM.own.includes(sel),hid=it&&RM.hide.includes(sel);
     $('#wc').innerHTML=coinChip();
