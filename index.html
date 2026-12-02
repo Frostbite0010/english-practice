@@ -7,8 +7,8 @@
 <title>6º Ano - English Practice with Pip</title>
 <meta name="theme-color" content="#1d8a52">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
 @font-face {
@@ -306,7 +306,7 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .balloon.popped{scale:1.5;opacity:0;pointer-events:none}
 .balloon.nope{animation:nope .45s}
 @keyframes nope{20%{rotate:-10deg}50%{rotate:9deg}80%{rotate:-5deg}}
-.bmsg{min-height:1.7em;text-align:center;font-size:1.05rem}
+.bmsg{min-height:3.4em;text-align:center;font-size:1.05rem;display:flex;flex-direction:column;align-items:center;gap:2px}
 .wheelwrap{position:relative;width:min(78vw,320px);margin:6px auto 0}
 .wheel{width:100%;display:block;transition:transform 4.2s cubic-bezier(.12,.7,.18,1)}
 .wpointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);border:14px solid transparent;border-top:26px solid var(--fg);border-bottom:0}
@@ -373,6 +373,10 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .bdg.got{border-color:var(--yellow)}
 .bdg .nm{font-family:var(--display);font-weight:800;line-height:1.15}
 .bdg .pt{font-size:.82rem;color:var(--muted);line-height:1.25}
+.pair{display:flex;flex-direction:column;align-items:center;margin:0;line-height:1.25}
+.pair b{font-family:var(--display);font-size:1.25rem}
+.pair span{color:var(--muted);font-size:.95rem}
+.qfrom{margin:0}
 </style>
 
 </head>
@@ -620,7 +624,7 @@ const UNITS=[
   {l:'Escreve pelo menos 3 frases',fn:t=>(t.match(/[.!?]/g)||[]).length>=3},
   {l:'Começa com letra maiúscula',re:/^\s*[A-Z]/}],
  model:'In my free time I like drawing pictures. I usually go cycling with my dad at the weekend. I sometimes bake a cake with my mum. I never play video games in the morning.'},
-{id:'w-dream',kind:'write',ic:'C',en:'Write: My dream day',pt:'Escrever um blog: o meu dia de sonho (Student\'s Book)',
+{id:'w-dream',kind:'write',ic:'C',en:'Write: My dream day',pt:'Escrever um blog: o meu dia de sonho',
  task:'Write a short blog post called "My dream day". Say where you are, the weather, the food, what you do and how you feel.',
  taskPt:'Escreve um blog chamado "My dream day": onde estás, como está o tempo, o que comes, o que fazes e como te sentes.',
  min:30,
@@ -776,7 +780,7 @@ const UNITS=[
   {l:'Começa com letra maiúscula',re:/^\s*[A-Z]/},
   {l:'Termina com ponto final',re:/[.!]\s*$/}],
  model:'My favourite subject is art because I love drawing. I don\'t like maths because it is difficult. At my school we must wear a uniform. We mustn\'t use our phones in class.'},
-{id:'w-post',kind:'write',ic:'C',en:'Write: A post about my school',pt:'Escrever um post sobre a escola (Student\'s Book)',
+{id:'w-post',kind:'write',ic:'C',en:'Write: A post about my school',pt:'Escrever uma publicação sobre a escola',
  task:'Asher is doing a project about schools. Answer his 3 questions: 1. Where is your school and what does it look like? 2. What is special about it? 3. What do you love about it?',
  taskPt:'O Asher faz um projeto sobre escolas. Responde às 3 perguntas: 1. Onde fica a tua escola e como é? 2. O que tem de especial? 3. O que adoras nela?',
  min:30,
@@ -973,7 +977,7 @@ const UNITS=[
   {l:'Diz o que queres comprar (buy)',re:/\b(buy|get)\b/i},
   {l:'Termina com o teu nome',fn:t=>/\n\s*[A-Z][a-z]+\s*$/.test(t)||/[.!]\s+[A-Z][a-z]+\s*$/.test(t)}],
  model:'Hi Daniel,\nCan you meet me at the shopping centre on Saturday at 10 o\'clock? I want to buy some things for my bedroom. I need a new lamp and two pillows. I hope you can come!\nMaria'},
-{id:'w-picnic',kind:'write',ic:'D',en:'Write: Invite a friend',pt:'Escrever um convite (Student\'s Book)',
+{id:'w-picnic',kind:'write',ic:'D',en:'Write: Invite a friend',pt:'Escrever um convite',
  task:'Write an email to your English friend Eric. Invite him to a picnic. Tell him what to bring. Ask him to reply.',
  taskPt:'Escreve um email ao teu amigo Eric. Convida-o para um piquenique, diz o que deve trazer e pede-lhe que responda.',
  min:25,
@@ -1071,7 +1075,7 @@ const UNITS=[
  ]},
 {id:'sb-thao',sb:1,ic:'6',en:'Reading: My New Year journey',pt:'Leitura: a viagem do Thao',
  story:['My name is Thao. Every year we travel from Ho Chi Minh City to Hanoi for Tet, the Vietnamese New Year.','We visit my grandparents. Normally we fly, but last year we took the train, because it was cheaper.','The plane takes two hours. The train takes 30 hours!','Our room on the train was very small. There wasn\'t much space with all our bags.','We slept on the train for two nights. We played games, read books and listened to music.','The best thing was looking out of the window. I saw forests, beaches and rivers.','My favourite part was the Hai Van Pass. The mountains and the sea were amazing!','At the end, the train went along "Train Street" in the centre of Hanoi. It was strange and cool!','My grandparents met us at the station.'],
- intro:{html:`<p>Ouve e lê o texto do Student's Book. Depois responde.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
+ intro:{html:`<p>Ouve e lê o texto do manual. Depois responde.</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
  qs:[
   {q:'Why did they take the train?',pt:'Porque foram de comboio?',o:['because it was faster','because it was cheaper','because they don\'t like planes'],a:1,ex:'<b>because it was cheaper</b> (mais barato).'},
   {q:'What was the room on the train like?',pt:'Como era o quarto?',o:['crowded','big','empty'],a:0,ex:'<b>crowded</b>: pouco espaço.'},
@@ -1812,7 +1816,7 @@ const UNITS=[
   {type:'type',q:'If you study hard, you <span class="gap"></span> pass the exam.',pt:'Resultado. 4 letras.',a:['will'],ex:'you <b>will</b> pass.'},
   {type:'order',q:'Put the words in order.',pt:'Se chover, vamos ficar em casa.',a:['If','it','rains',',','we\'ll','stay','at','home','.'],ex:'<b>If it rains, we\'ll stay at home.</b>'}
  ]},
-{id:'read10',ic:'5',en:'Reading: Part-time jobs',pt:'Leitura: trabalhos em part-time',
+{id:'read10',ic:'5',en:'Reading: Part-time jobs',pt:'Leitura: trabalhos a tempo parcial',
  story:['Vinza: I started working in my father\'s café when I was ten. First I washed the dishes, now I\'m a waiter. My dad is teaching me to cook. One day I want my own restaurant in the city!','Julia: This summer I started working in a clothes shop. It\'s fun – I work with lots of other young people. I want to go to university next year and study to be an engineer, so I\'m saving money.','Hassan: I was helping my dad in the garden when our neighbour asked me to do her garden too. Now I do gardening for a few people in my area. I\'m outside and I can listen to music, but sometimes it\'s very hot.'],
  intro:{html:`<p>Ouve e lê sobre três jovens. Depois responde: quem…?</p><p class="sub">Durante as perguntas podes abrir o texto outra vez.</p>`},
  qs:[
@@ -2041,7 +2045,7 @@ function home(){
   app.querySelectorAll('.sec.unit[data-u]').forEach(b=>b.onclick=()=>unitMenu(b.dataset.u));
   app.querySelectorAll('.sec.locked').forEach(b=>b.onclick=()=>{
     const u=UNITS.find(x=>x.id===b.dataset.lock);
-    $('#lockmsg').innerHTML=`<div class="fb again pop">${pip('think',56)}<div><strong>${u.title} ainda está fechada.</strong><span>Ainda não iniciaram esta unidade nas aulas de Inglês. Será aberta assim que iniciarem.</span></div></div>`;
+    $('#lockmsg').innerHTML=`<div class="fb again pop">${pip('think',56)}<div><strong>A ${u.title} ainda está fechada.</strong><span>Ainda não iniciaram esta unidade nas aulas de Inglês. Será aberta assim que iniciarem.</span></div></div>`;
     $('#lockmsg').scrollIntoView({behavior:'smooth',block:'nearest'})});
   $('#snd').onchange=e=>{soundOn=e.target.checked;store.set('quizsound',soundOn)};
   $('#par').onclick=parentGate;
@@ -2062,7 +2066,7 @@ function unitMenu(uid){
   app.innerHTML=`
   <button class="back" id="bk" style="align-self:flex-start">← Todas as unidades</button>
   <header class="hero"><div class="head" style="flex:1;min-width:0"><p class="sub">${u.title}</p><h1>${u.name}</h1></div><span class="unitpic">${pic(UNITICON[u.id],72)}</span></header>
-  <p class="label">Vocabulário e Listening</p><div class="list">${xv.map(item).join('')}</div>
+  <p class="label">Vocabulary &amp; Listening</p><div class="list">${xv.map(item).join('')}</div>
   <p class="label">Workbook</p><div class="list">${q.map(item).join('')}</div>
   ${sb.length?`<p class="label">Student's Book</p><div class="list">${sb.map(item).join('')}</div>`:''}
   ${w.length?`<p class="label">Escrever</p><div class="list">${w.map(item).join('')}</div>`:''}
@@ -2131,7 +2135,7 @@ function question(){
   app.innerHTML=`
   <div class="top"><button class="back" id="bk">← Sair</button><div class="dots" aria-label="Progresso">${S.list.map((_,k)=>`<span class="dot ${S.marks[k]} ${k===S.i?'now':''}"></span>`).join('')}</div></div>
   <div class="card pop">
-    <p class="sub">${S.sec.id==='mix'||S.mode==='pip'?q.from.en+' · ':''}${S.mode==='pip'?'Desafio':'Pergunta'} ${S.i+1} de ${S.list.length}${S.mode==='pip'&&CH[q._k]&&CH[q._k].streak?' · <span class="tag good">já acertaste 1 vez</span>':''}</p>
+    ${S.sec.id==='mix'||S.mode==='pip'?`<p class="sub qfrom">${q.from.en}</p>`:''}<p class="sub">${S.mode==='pip'?'Desafio':'Pergunta'} ${S.i+1} de ${S.list.length}${S.mode==='pip'&&CH[q._k]&&CH[q._k].streak?' · <span class="tag good">já acertaste 1 vez</span>':''}</p>
     ${st?`<div class="help"><button class="helpbtn" id="st">${pic('book',20)} Ver o texto</button><div class="story" id="stx" hidden>${storyHtml(st)}</div></div>`:''}
     ${q.img?`<div class="bigpic">${pic(q.img)}</div>`:''}
     ${q.pic?`<div class="pic">${scene(q.pic)}</div>`:''}
@@ -2402,11 +2406,11 @@ function balloonGame(ctx){
     bs.forEach((b,k)=>b.el.onclick=()=>{
       if(busy)return;const o=opts[k];
       if(o===t){busy=true;b.el.classList.add('popped');chime(true);if(soundOn)speak(t.en);
-        $('#bm').innerHTML=`<b>${pick(PRAISE)}</b> ${esc(t.pt)} = <b>${esc(t.en)}</b>`;
+        $('#bm').innerHTML=`<span class="pair"><b>${esc(t.en)}</b><span>${esc(t.pt)}</span></span><b>${pick(PRAISE)}</b>`;
         $('#rd'+r).classList.replace('now','ok');
         setTimeout(()=>{r++;if(r<targets.length)round();else{cancelAnimationFrame(raf);gameDone(ctx,4,`<p>Rebentaste os ${targets.length} balões certos!</p>`)}},1300);
       }else{b.el.classList.remove('nope');void b.el.offsetWidth;b.el.classList.add('nope');
-        $('#bm').innerHTML=`Esse diz <b>${esc(o.en)}</b> (${esc(o.pt)}). Procura <b>${esc(t.pt)}</b>!`}
+        $('#bm').innerHTML=`<span class="pair"><b>${esc(o.en)}</b><span>${esc(o.pt)}</span></span><span>Não é esse. Procura <b>${esc(t.pt)}</b>!</span>`}
     });
   }
   top0();round();
@@ -2435,7 +2439,7 @@ function wheelGame(ctx){
     setTimeout(()=>{
       const s=SL[k],left=WITEMS.filter(i=>!WR.own.includes(i.id));
       if(s.gift&&left.length){const it=pick(left);WR.own.push(it.id);saveWR();if(soundOn)speak(it.en);
-        gameDone(ctx,0,`<p>Ganhaste uma roupa nova: <b>${it.en}</b> (${it.pt})!</p><div class="wprev">${pip('happy',120,{...WR.wear,[it.slot]:it.id})}</div><p class="sub">Vai ao guarda-roupa para a vestir.</p>`);
+        gameDone(ctx,0,`<p>Ganhaste uma roupa nova!</p><p class="pair"><b>${it.en}</b><span>${it.pt}</span></p><div class="wprev">${pip('happy',120,{...WR.wear,[it.slot]:it.id})}</div><p class="sub">Vai ao guarda-roupa para a vestir.</p>`);
       }else gameDone(ctx,s.gift?8:s.c,s.gift?`<p>${PG.A} Pip já tem todas as roupas. Ganhas moedas extra!</p>`:'');
     },still?400:4300);
   };
@@ -2464,7 +2468,7 @@ function wardrobe(back=home){
     $('#wc').innerHTML=coinChip();
     $('#wp').innerHTML=pip('happy',130,it&&!worn?{...WR.wear,[it.slot]:sel}:WR.wear);
     $('#wact').innerHTML=!it?'<p class="sub" style="margin:0">Toca numa roupa para a experimentar.</p>'
-      :`<p style="margin:0"><b>${it.en}</b> <span class="sub">· ${it.pt}</span></p>`+
+      :`<p class="pair"><b>${it.en}</b><span>${it.pt}</span></p>`+
        (own?`<button class="big" id="wa">${worn?'Tirar':'Vestir'}</button>`
        :coins>=it.price?`<button class="big" id="wa">Comprar por ${it.price} ${coinSvg(22)}</button>`
        :`<button class="big" disabled>Faltam ${it.price-coins} moedas</button><p class="sub" style="margin:0">Ganhas moedas nos jogos.</p>`);
@@ -2657,11 +2661,11 @@ const BADGES=[
  {id:'first',n:'Primeiro passo',d:'Acaba a tua primeira atividade.',ic:'star',c:C.grn,ok:()=>sv().some(([,n])=>n>0)},
  {id:'three',n:'Tudo à primeira',d:'Ganha 3 estrelas numa atividade.',ic:'star',c:C.yel,ok:()=>sv().some(([,n])=>n===3)},
  {id:'three10',n:'Chuva de estrelas',d:'Ganha 3 estrelas em 10 atividades.',ic:'star',c:C.org,ok:()=>sv().filter(([,n])=>n===3).length>=10},
- {id:'final',n:'Teste final',d:'Ganha 3 estrelas num Final test.',ic:'key',c:C.pur,ok:()=>sv().some(([k,n])=>k.endsWith(':mix')&&n===3)},
+ {id:'final',n:'Teste final',d:'Ganha 3 estrelas no teste final de uma unidade.',ic:'key',c:C.pur,ok:()=>sv().some(([k,n])=>k.endsWith(':mix')&&n===3)},
  {id:'unit',n:'Unidade completa',d:'Faz todas as atividades de uma unidade.',ic:'book',c:C.blue,ok:()=>UNITS.some(u=>isOpen(u)&&u.sections.filter(s=>s.kind!=='write').every(s=>starsSaved[u.id+':'+s.id]>0))},
- {id:'listen1',n:'Bons ouvidos',d:'Acaba um Listening.',ic:'headphones',c:'#4cc3c9',ok:()=>sv().some(([k,n])=>k.endsWith(':listen')&&n>0)},
- {id:'listen5',n:'Ouvido de ouro',d:'Ganha 2 ou 3 estrelas em 5 Listenings.',ic:'headphones',c:C.yel,ok:()=>sv().filter(([k,n])=>k.endsWith(':listen')&&n>=2).length>=5},
- {id:'vocab1',n:'Palavra a palavra',d:'Acaba um Vocabulary.',ic:'pencil',c:C.grn,ok:()=>sv().some(([k,n])=>k.endsWith(':vocab')&&n>0)},
+ {id:'listen1',n:'Bons ouvidos',d:'Acaba uma conversa para ouvir.',ic:'headphones',c:'#4cc3c9',ok:()=>sv().some(([k,n])=>k.endsWith(':listen')&&n>0)},
+ {id:'listen5',n:'Ouvido de ouro',d:'Ganha 2 ou 3 estrelas em 5 conversas para ouvir.',ic:'headphones',c:C.yel,ok:()=>sv().filter(([k,n])=>k.endsWith(':listen')&&n>=2).length>=5},
+ {id:'vocab1',n:'Palavra a palavra',d:'Acaba uma lista de palavras.',ic:'pencil',c:C.grn,ok:()=>sv().some(([k,n])=>k.endsWith(':vocab')&&n>0)},
  {id:'ch5',n:'Desafios vencidos',d:`Domina 5 desafios.`,ic:'puzzle',c:C.pur,ok:()=>bcount('mastertotal')>=5},
  {id:'ch25',n:'Sem medo de errar',d:'Domina 25 desafios.',ic:'puzzle',c:C.red,ok:()=>bcount('mastertotal')>=25},
  {id:'write3',n:'Mãos à escrita',d:'Escreve 3 textos.',ic:'paper',c:C.blue,ok:()=>bcount('writetotal')>=3},

@@ -49,7 +49,7 @@ Não há contas, publicidade nem recolha de dados. O progresso, as estrelas, o h
 
 ### Atualizar
 1. Substitui o `index.html` no repositório.
-2. Muda o `VERSION` em `sw.js` (por exemplo, `ep-v22` → `ep-v23`).
+2. Muda o `VERSION` em `sw.js` (por exemplo, `ep-v24` → `ep-v25`).
 3. O tablet recebe a versão nova da próxima vez que abrir a app com internet. O progresso não se perde.
 
 ### Ficheiros
@@ -59,8 +59,7 @@ Não há contas, publicidade nem recolha de dados. O progresso, as estrelas, o h
 | `sw.js` | Cache para funcionar sem internet |
 | `audio/` | Conversas do Listening (2 versões por unidade: `-g` Pip menina, `-b` Pip menino) |
 | `manifest.webmanifest` | Nome, ícones e cores da app instalada |
-| `icon-*.png`, `apple-touch-icon.png` | Ícones |
-| `LEIA-ME.txt` | Instruções rápidas de instalação |
+| `icons/` | Ícones da app |
 
 ### Acrescentar conteúdo
 Todo o conteúdo está na lista `UNITS` dentro do `index.html`:
@@ -122,7 +121,7 @@ There are no accounts, no ads and no tracking. Progress, stars, history and the 
 
 ### Updating
 1. Replace `index.html` in the repository.
-2. Change `VERSION` in `sw.js` (for example, `ep-v22` → `ep-v23`).
+2. Change `VERSION` in `sw.js` (for example, `ep-v24` → `ep-v25`).
 3. The tablet gets the new version the next time the app is opened online. Progress is kept.
 
 ### Files
@@ -132,8 +131,7 @@ There are no accounts, no ads and no tracking. Progress, stars, history and the 
 | `sw.js` | Offline cache |
 | `audio/` | Listening conversations (2 versions per unit: `-g` Pip as a girl, `-b` Pip as a boy) |
 | `manifest.webmanifest` | Name, icons and colours of the installed app |
-| `icon-*.png`, `apple-touch-icon.png` | Icons |
-| `LEIA-ME.txt` | Quick install notes (Portuguese) |
+| `icons/` | App icons |
 
 ### Adding content
 All content lives in the `UNITS` list inside `index.html`:
