@@ -423,6 +423,10 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
   .shop .wprev{min-height:110px}.shop .wprev .pip{width:100px;height:auto}
   .shop .wtop h2{font-size:1.15rem}.shop .wact .big{padding:10px}
 }
+.wprize{background:var(--yellow-soft);border:2px solid var(--yellow);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.wprize p{margin:0}
+.wprize.win{align-items:center;text-align:center;gap:10px}
+.wprize .gbtn{width:100%;max-width:360px}
 .cstage{gap:10px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
 .cbtn{position:relative;background:none;border:0;padding:0;cursor:pointer;color:var(--fg)}
@@ -1997,6 +2001,10 @@ const WITEMS=[
  {id:'rainbowscarf',slot:'neck',en:'rainbow scarf',pt:'cachecol arco-íris',price:60,svg:`${[C.red,C.org,C.yel,C.grn,C.blue,C.pur].map((c,i)=>`<path d="M10 ${43+i*1.4}Q33 ${55+i*1.4} 56 ${43+i*1.4}" stroke="${c}" stroke-width="1.8" fill="none"/>`).join('')}<path d="M38 52h9v17h-9z" fill="${C.red}"/><path d="M38 55h9M38 58h9M38 61h9M38 64h9" stroke-width="1.6" stroke="${C.yel}"/>`},
  {id:'rainbowcape',slot:'back',en:'rainbow cape',pt:'capa arco-íris',price:100,svg:`${[C.red,C.org,C.yel,C.grn,C.blue,C.pur].map((c,i)=>`<path d="M${15-i*2} 28Q${5-i*2} 50 ${3-i*.3} 70H${63+i*.3}Q${61+i*2} 50 ${51+i*2} 28Z" fill="${c}" transform="translate(0 0) scale(1)" opacity="1"/>`).reverse().join('')}`},
  {id:'dragonwings',slot:'back',en:'dragon wings',pt:'asas de dragão',price:150,svg:`<path d="M14 34Q-2 14 2 2Q6 14 10 12Q8 20 14 22Q12 28 18 30Z" fill="${C.grn}" stroke="#2a8a5c" stroke-width="1.5" stroke-linejoin="round"/><path d="M52 34Q68 14 64 2Q60 14 56 12Q58 20 52 22Q54 28 48 30Z" fill="${C.grn}" stroke="#2a8a5c" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 5L13 28M63 5L53 28" stroke="#2a8a5c" stroke-width="1.5"/>`},
+ {id:'beret',slot:'head',earn:1,en:"writer's beret",pt:'boina de escritor',price:0,svg:`<path d="M10 17Q8 3 30 0Q56-1 57 12Q56 18 10 17Z" fill="#2f3e96"/><path d="M12 15Q33 20 56 14" stroke="#24307a" stroke-width="3" fill="none"/><path d="M31 1l2-6" stroke="#2f3e96" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(-28 48 6)"><rect x="45.5" y="-3" width="5" height="14" fill="${C.yel}"/><rect x="45.5" y="-5" width="5" height="3" fill="${C.pink}"/><path d="M45.5 11h5l-2.5 4z" fill="#f2c9a0"/></g>`},
+ {id:'goldpencil',slot:'back',earn:2,en:'golden pencil',pt:'lápis de ouro',price:0,svg:`<g transform="rotate(-20 54 34)"><rect x="49.5" y="1" width="9" height="6" rx="2" fill="${C.pink}"/><rect x="49.5" y="6" width="9" height="3" fill="#c3ccd2"/><rect x="49.5" y="9" width="9" height="45" fill="#ffd23f" stroke="#c98a00" stroke-width="1.4"/><path d="M52.5 9v45" stroke="#f0b400" stroke-width="1.5"/><path d="M49.5 54h9l-4.5 9z" fill="#f2c9a0"/><path d="M52.6 60h2.8l-1.4 3z" fill="${C.dk}"/></g>`},
+ {id:'goldglasses',slot:'face',earn:4,en:'golden glasses',pt:'óculos dourados',price:0,svg:`<circle cx="24" cy="30" r="10" fill="#fff" fill-opacity=".2" stroke="#d4a017" stroke-width="2.8"/><circle cx="42" cy="30" r="10" fill="#fff" fill-opacity=".2" stroke="#d4a017" stroke-width="2.8"/><path d="M31 29h4" stroke="#d4a017" stroke-width="2.4"/><path d="M14 31q-6 14 3 23M52 31q6 14-3 23" stroke="#d4a017" stroke-width="1.3" fill="none" stroke-dasharray="2 1.5"/>`},
+ {id:'abcscarf',slot:'neck',earn:6,en:'ABC scarf',pt:'cachecol ABC',price:0,svg:`<path d="M10 44Q33 56 56 44L56 51Q33 63 10 51Z" fill="#fff" stroke="#c3ccd2" stroke-width="1"/><rect x="38" y="52" width="8" height="15" rx="2" fill="#fff" stroke="#c3ccd2" stroke-width="1" transform="rotate(-8 42 52)"/><text x="17" y="52" font-size="7" font-weight="800" font-family="sans-serif" fill="${C.red}">A</text><text x="30" y="56" font-size="7" font-weight="800" font-family="sans-serif" fill="${C.blue}">B</text><text x="43" y="52" font-size="7" font-weight="800" font-family="sans-serif" fill="${C.grn}">C</text>`},
  {id:'santahat',slot:'head',xmas:1,en:'Santa hat',pt:'gorro de Pai Natal',price:15,svg:`<path d="M13 17C15 2 29-7 42-7C52-7 57 1 57 10L51 12C49 5 45 2 40 4C46 8 50 12 52 17Z" fill="${C.red}"/><rect x="10" y="13" width="45" height="7" rx="3.5" fill="#fff"/><circle cx="56" cy="11" r="4.8" fill="#fff"/>`},
  {id:'elfhat',slot:'head',xmas:1,en:'elf hat',pt:'chapéu de duende',price:15,svg:`<path d="M13 17Q22 3 33-5Q45-12 58-6L52-1Q45-4 40 1Q48 9 53 17Z" fill="${C.grn}"/><path d="M11 18l4.4-5 4.4 5 4.4-5 4.4 5 4.4-5 4.4 5 4.4-5 4.4 5 4.4-5 4.4 5" fill="${C.red}" stroke="${C.red}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="58" cy="-5" r="3.4" fill="${C.yel}" stroke="#c98a00" stroke-width="1"/>`},
  {id:'antlers',slot:'head',xmas:1,en:'reindeer antlers',pt:'hastes de rena',price:20,svg:`<path d="M11 21Q33 5 55 21" stroke="#7a4f27" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M17 15L13-1M14 5L6 1M15 9L9 11M13-1L10-7M13-1L17-6M49 15L53-1M52 5L60 1M51 9L57 11M53-1L56-7M53-1L49-6" stroke="#a8703a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`},
@@ -2594,8 +2602,8 @@ function wardrobe(back=home,pre=null){
       <div class="wact" id="wact"></div>
     </div>
     <div class="shopR">
-    ${WSLOTS.map(([slot,lab])=>`<p class="label">${lab}</p>
-    <div class="wgrid">${WITEMS.filter(i=>i.slot===slot&&(xmasOk(i)||WR.own.includes(i.id))).map(i=>`<button class="witem" data-i="${i.id}">${pip('hi',56,{[slot]:i.id})}
+    ${[['w','Prémios de escrita'],...WSLOTS].map(([slot,lab])=>`<p class="label">${lab}</p>
+    <div class="wgrid">${WITEMS.filter(i=>slot==='w'?i.earn:i.slot===slot&&!i.earn&&(xmasOk(i)||WR.own.includes(i.id))).map(i=>`<button class="witem" data-i="${i.id}">${pip('hi',56,{[i.slot]:i.id})}
       <span class="nm">${i.en}</span><span class="pt">${i.pt}</span><span class="price"></span></button>`).join('')}</div>`).join('')}
     <p class="label">Menina ou menino?</p>${genderPick()}
     </div></div>`;
@@ -2606,11 +2614,12 @@ function wardrobe(back=home,pre=null){
     $('#wact').innerHTML=!it?'<p class="sub" style="margin:0">Toca numa roupa para a experimentar.</p>'
       :`<p class="pair"><b>${it.en}</b><span>${it.pt}</span></p>`+
        (own?`<button class="big" id="wa">${worn?'Tirar':'Vestir'}</button>`
+       :it.earn?prizeMsg(it)
        :coins>=it.price?`<button class="big" id="wa">Comprar por ${it.price} ${coinSvg(22)}</button>`
        :`<button class="big" disabled>Faltam ${it.price-coins} moedas</button><p class="sub" style="margin:0">Ganhas moedas nos jogos.</p>`);
     app.querySelectorAll('.witem').forEach(b=>{const id=b.dataset.i,w=WR.wear[WITEM[id].slot]===id,o=WR.own.includes(id);
       b.classList.toggle('on',w);b.classList.toggle('sel',sel===id);
-      b.querySelector('.price').innerHTML=w?'A usar':o?'É tua':`${coinSvg(18)} ${WITEM[id].price}`});
+      b.querySelector('.price').innerHTML=w?'A usar':o?'É tua':WITEM[id].earn?prizeTag(WITEM[id]):`${coinSvg(18)} ${WITEM[id].price}`});
     const wa=$('#wa');
     if(wa)wa.onclick=()=>{
       if(!own){addCoins(-it.price);WR.own.push(sel);WR.wear[it.slot]=sel;chime(true);confetti();if(it.price>=80)binc('bigbuy')}
@@ -2806,6 +2815,8 @@ const BADGES=[
  {id:'ch5',n:'Desafios vencidos',d:`Domina 5 desafios.`,ic:'puzzle',c:C.pur,ok:()=>bcount('mastertotal')>=5},
  {id:'ch25',n:'Sem medo de errar',d:'Domina 25 desafios.',ic:'puzzle',c:C.red,ok:()=>bcount('mastertotal')>=25},
  {id:'write3',n:'Mãos à escrita',d:'Escreve 3 textos.',ic:'paper',c:C.blue,ok:()=>bcount('writetotal')>=3},
+ {id:'wperfect',n:'Texto perfeito',d:'Escreve um texto com todos os ✓ verdes.',ic:'pencil',c:C.yel,ok:()=>writeDone.length>=1},
+ {id:'wtrophy',n:'Escritor de ouro',d:'Ganha o troféu de escrita.',ic:'paper',c:C.org,ok:()=>RM.own.includes('trophy')},
  {id:'streak3',n:'3 dias seguidos',d:'Estuda 3 dias seguidos.',flame:1,c:C.org,ok:()=>(STK.best||0)>=3},
  {id:'streak7',n:'Uma semana inteira',d:'Estuda 7 dias seguidos.',flame:1,c:C.red,ok:()=>(STK.best||0)>=7},
  {id:'streak30',n:'Um mês de estudo',d:'Estuda 30 dias seguidos.',flame:1,c:C.pur,ok:()=>(STK.best||0)>=30},
@@ -2844,6 +2855,7 @@ Object.assign(SECICON,{listen:'headphones',vocab:'pencil'});
 
 /* ---------- Pip's room: furniture bought with coins (Unit 3 vocabulary) ---------- */
 const RART={
+ trophy:`<path d="M18 30h-5a6 6 0 0 1 0-12h5M46 30h5a6 6 0 0 0 0-12h-5" stroke="#c98a00" stroke-width="3" fill="none"/><path d="M17 8h30v16a15 15 0 0 1-30 0z" fill="#ffd23f" stroke="#c98a00" stroke-width="2"/><path d="${starPath(32,22,7,3)}" fill="#fff6c9"/><rect x="29" y="38" width="6" height="8" fill="#c98a00"/><rect x="21" y="46" width="22" height="5" rx="1" fill="#ffd23f" stroke="#c98a00" stroke-width="1.5"/><rect x="16" y="51" width="32" height="10" rx="2" fill="#7a4f27"/>`,
  desk:`<rect x="4" y="20" width="56" height="6" rx="2" fill="${C.wood}"/><rect x="8" y="26" width="5" height="30" fill="#a8703a"/><rect x="51" y="26" width="5" height="30" fill="#a8703a"/><rect x="32" y="26" width="19" height="14" fill="${C.wood}"/><circle cx="41.5" cy="33" r="1.8" fill="${C.dk}"/>`,
  chair:`<rect x="18" y="6" width="28" height="22" rx="3" fill="${C.red}"/><rect x="14" y="29" width="36" height="7" rx="2" fill="${C.wood}"/><rect x="16" y="36" width="4" height="20" fill="#a8703a"/><rect x="44" y="36" width="4" height="20" fill="#a8703a"/>`,
  rug:`<ellipse cx="32" cy="32" rx="31" ry="30" fill="${C.red}"/><ellipse cx="32" cy="32" rx="24" ry="23" fill="none" stroke="${C.yel}" stroke-width="4"/><ellipse cx="32" cy="32" rx="12" ry="11" fill="${C.yel}"/>`,
@@ -2881,6 +2893,7 @@ const RITEMS=[
  {id:'console',g:'s',en:'games console',pt:'consola de jogos',price:100,art:'console',box:[86,34,62,56],z:2,stretch:1},
  {id:'telescope',g:'s',en:'telescope',pt:'telescópio',price:120,art:'telescope',box:[206,112,66,66],z:25},
  {id:'piano',g:'s',en:'piano',pt:'piano',price:150,art:'piano',box:[0,166,88,88],z:65},
+ {id:'trophy',g:'w',earn:10,en:'writing trophy',pt:'troféu de escrita',price:0,art:'trophy',box:[140,113,30,30],z:33},
  {id:'xmastree',g:'x',xmas:1,en:'Christmas tree',pt:'árvore de Natal',price:25,art:'tree',box:[192,94,84,92],z:24},
  {id:'presents',g:'x',xmas:1,en:'presents',pt:'presentes',price:15,art:'presents',box:[236,196,48,48],z:61},
  {id:'stocking',g:'x',xmas:1,en:'stocking',pt:'meia de Natal',price:8,art:'stocking',box:[272,70,30,40],z:2},
@@ -2889,11 +2902,13 @@ const RITEMS=[
  {id:'snowman',g:'x',xmas:1,en:'snowman',pt:'boneco de neve',price:20,art:'snowman',box:[202,62,36,42],z:0,stretch:1},
 ];
 const RITEM=Object.fromEntries(RITEMS.map(i=>[i.id,i]));
-const RGROUPS=[['x','Natal'],['f','Mobília'],['d','Decoração'],['s','Especiais']];
+const RGROUPS=[['w','Prémios de escrita'],['x','Natal'],['f','Mobília'],['d','Decoração'],['s','Especiais']];
 let RM=store.get('room',null)||{own:[],hide:[]};RM.own=(RM.own||[]).filter(id=>RITEM[id]);RM.hide=RM.hide||[];
 const saveRM=()=>store.set('room',RM);
 function roomSvg(extra){
-  const show=RITEMS.filter(i=>(RM.own.includes(i.id)&&!RM.hide.includes(i.id))||i.id===extra).sort((a,b)=>a.z-b.z);
+  let show=RITEMS.filter(i=>(RM.own.includes(i.id)&&!RM.hide.includes(i.id))||i.id===extra);
+  if(!show.some(i=>i.id==='desk'))show=show.map(i=>i.id==='trophy'?{...i,box:[128,186,38,38],z:61}:i);
+  show.sort((a,b)=>a.z-b.z);
   const place=i=>{if(i.scene)return `<g class="${i.id===extra&&!RM.own.includes(i.id)?'rtry':''}">${xmasLights().replace('<svg class="xlights" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true">','<svg x="0" y="0" width="400" height="30" viewBox="0 0 400 30">')}</g>`;const [x,y,w,h]=i.box;return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 64 64" ${i.stretch?'preserveAspectRatio="none"':''} class="${i.id===extra&&!RM.own.includes(i.id)?'rtry':''}">${rart(i.art)}</svg>`};
   const back=show.filter(i=>i.z<45),front=show.filter(i=>i.z>=45);
   let p=pip('happy',82);const tall=p.includes('viewBox="0 -14');
@@ -2917,8 +2932,8 @@ function roomScreen(back=home,pre=null){
       <div class="wact" id="wact"></div>
     </div>
     <div class="shopR">
-    ${RGROUPS.filter(([g])=>RITEMS.some(i=>i.g===g&&(xmasOk(i)||RM.own.includes(i.id)))).map(([g,lab])=>`<p class="label">${lab}</p>
-    <div class="wgrid">${RITEMS.filter(i=>i.g===g&&(xmasOk(i)||RM.own.includes(i.id))).map(i=>`<button class="witem" data-i="${i.id}"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">${rart(i.art)}</svg>
+    ${RGROUPS.filter(([g])=>RITEMS.some(i=>i.g===g&&(xmasOk(i)||i.earn||RM.own.includes(i.id)))).map(([g,lab])=>`<p class="label">${lab}</p>
+    <div class="wgrid">${RITEMS.filter(i=>i.g===g&&(xmasOk(i)||i.earn||RM.own.includes(i.id))).map(i=>`<button class="witem" data-i="${i.id}"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">${rart(i.art)}</svg>
       <span class="nm">${i.en}</span><span class="pt">${i.pt}</span><span class="price"></span></button>`).join('')}</div>`).join('')}
     </div></div>`;
   const update=()=>{
@@ -2928,11 +2943,12 @@ function roomScreen(back=home,pre=null){
     $('#wact').innerHTML=!it?'<p class="sub" style="margin:0">Toca num objeto para ver como fica no quarto.</p>'
       :`<p class="pair"><b>${it.en}</b><span>${it.pt}</span></p>`+
        (own?`<button class="big" id="wa">${hid?'Pôr no quarto':'Tirar do quarto'}</button>`
+       :it.earn?prizeMsg(it)
        :coins>=it.price?`<button class="big" id="wa">Comprar por ${it.price} ${coinSvg(22)}</button>`
        :`<button class="big" disabled>Faltam ${it.price-coins} moedas</button><p class="sub" style="margin:0">Ganhas moedas nos jogos.</p>`);
     app.querySelectorAll('.witem').forEach(b=>{const id=b.dataset.i,o=RM.own.includes(id),h=RM.hide.includes(id);
       b.classList.toggle('on',o&&!h);b.classList.toggle('sel',sel===id);
-      b.querySelector('.price').innerHTML=o?(h?'Guardado':'No quarto'):`${coinSvg(18)} ${RITEM[id].price}`});
+      b.querySelector('.price').innerHTML=o?(h?'Guardado':'No quarto'):RITEM[id].earn?prizeTag(RITEM[id]):`${coinSvg(18)} ${RITEM[id].price}`});
     const wa=$('#wa');
     if(wa)wa.onclick=()=>{
       if(!own){addCoins(-it.price);RM.own.push(sel);chime(true);confetti();if(it.price>=80)binc('bigbuy')}
@@ -3102,7 +3118,30 @@ function bindSpend(back){
 
 /* ---------- Christmas season (1 December to 6 January) ---------- */
 const XMAS=(()=>{const d=new Date();return d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6)})();
-const xmasOk=i=>!i.xmas||XMAS;
+const xmasOk=i=>!i.earn&&(!i.xmas||XMAS);
+/* ---------- writing prizes: texts with every tick green earn coins, a game and items that can't be bought ---------- */
+const WRITE_COINS=15;
+let writeDone=store.get('writedone',[]);
+const prizeItems=()=>[...WITEMS.filter(i=>i.earn).map(i=>({...i,kind:'w'})),...RITEMS.filter(i=>i.earn).map(i=>({...i,kind:'r'}))].sort((a,b)=>a.earn-b.earn);
+const prizeOwned=i=>(i.kind==='r'||RITEM[i.id]&&!WITEM[i.id]?RM.own:WR.own).includes(i.id);
+prizeItems().filter(i=>i.earn<=writeDone.length&&!prizeOwned(i)).forEach(i=>{if(i.kind==='r'){RM.own.push(i.id);saveRM()}else{WR.own.push(i.id);saveWR()}});
+const nextPrize=()=>prizeItems().find(i=>!prizeOwned(i));
+const textsWord=n=>n===1?'texto':'textos';
+const prizeTag=it=>`${pic("pencil",18)}<span>${it.earn} ${textsWord(it.earn)}</span>`;
+const prizeMsg=it=>{const left=Math.max(it.earn-writeDone.length,1);
+  return `<button class="big" disabled>Prémio de escrita</button><p class="sub" style="margin:0">Não se compra: ganha-se a escrever. Faz ${left} ${left===1?'texto':'textos'} com todos os ✓ verdes.</p>`};
+/* called when a text is saved with every tick green; returns what was won */
+function writeWin(k){
+  const first=!writeDone.includes(k);let won=[];
+  if(first){
+    writeDone.push(k);store.set('writedone',writeDone);addCoins(WRITE_COINS);
+    prizeItems().filter(i=>i.earn<=writeDone.length&&!prizeOwned(i)).forEach(i=>{
+      if(i.kind==='r'){RM.own.push(i.id);saveRM()}else{WR.own.push(i.id);if(!WR.wear[i.slot])WR.wear[i.slot]=i.id;saveWR()}
+      won.push(i)});
+  }
+  return {first,won};
+}
+
 function xmasLights(){
   const cols=[C.red,C.yel,C.grn,C.blue,C.pink];
   return `<svg class="xlights" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q20 22 40 8T80 8T120 8T160 8T200 8T240 8T280 8T320 8T360 8T400 8" stroke="#2f7a4f" stroke-width="2" fill="none"/>${Array.from({length:19},(_,i)=>{const x=10+i*20.5,y=i%2?14:12;return `<g class="xb" style="animation-delay:${(i%5)*.4}s"><rect x="${x-1.5}" y="${y-3}" width="3" height="3" fill="#2f7a4f"/><ellipse cx="${x}" cy="${y+4}" rx="3.6" ry="5" fill="${cols[i%5]}"/></g>`}).join('')}</svg>`;
@@ -3177,13 +3216,38 @@ function writeTask(){
     $('#done').innerHTML=allOk?`<div class="fb good pop">${pip('happy',56)}<div><strong>Excellent writing!</strong><span>Lê o teu texto em voz alta, ou carrega no botão para o ouvir.</span><button class="helpbtn" id="rd" style="align-self:flex-start">${SPK} Ouvir o meu texto</button></div></div>`:'';
     const rd=$('#rd');if(rd)rd.onclick=()=>speak(ta.value);
   }
-  ta.oninput=update;update();
-  $('#sub').onclick=()=>{
+  let typed=false;
+  const saveTxt=()=>{
     if(n<3){$('#done').innerHTML=`<div class="fb again pop">${pip('think',56)}<div><strong>Ainda está vazio.</strong><span>Escreve o teu texto primeiro.</span></div></div>`;return}
     logSession({t:Date.now(),kind:'write',unit:S.unit.title,sec:s.en,text:ta.value,words:n,min:s.min,checks:res.map(r=>({l:r.l,ok:r.ok}))});
-    $('#done').innerHTML=`<div class="fb good pop">${pip('happy',56)}<div><strong>Guardado!</strong><span>Os teus pais podem ver o teu texto na Área dos pais.</span></div></div>`;
-    if(res.every(r=>r.ok))confetti();
+    const allOk=res.every(r=>r.ok),wk=S.unit.id+':'+s.id,gk='w:'+wk;
+    if(!allOk){const miss=res.filter(r=>!r.ok).length;
+      $('#done').innerHTML=`<div class="fb good pop">${pip('happy',56)}<div><strong>Guardado!</strong><span>Os teus pais podem ver o teu texto na Área dos pais.</span></div></div>
+      <div class="wprize"><p class="label" style="margin:0">Prémio de escrita</p><p>Põe todos os ✓ verdes para ganhar <b>${WRITE_COINS} moedas</b>, um jogo e prémios especiais. Falta${miss===1?'':'m'} <b>${miss}</b>.</p></div>`;
+    }else{
+      const w=writeWin(wk),game=(w.first||typed)&&!gameUsedToday(gk)?pickGame():null,nx=nextPrize();
+      $('#done').innerHTML=`<div class="wprize win pop">
+        <p class="label" style="margin:0;color:var(--ball)">Prémio de escrita</p>
+        <h2 style="margin:0">Excellent writing!</h2>
+        ${w.won.map(i=>`<p class="sub" style="margin:0">${i.kind==='r'?'Novo prémio para o quarto!':'Nova roupa especial!'}</p>
+          <div class="wprev">${i.kind==='r'?`<svg viewBox="0 0 64 64" width="110" height="110" aria-hidden="true">${rart(i.art)}</svg>`:pip('happy',120,{...WR.wear,[i.slot]:i.id})}</div>
+          <p class="pair"><b>${i.en}</b><span>${i.pt}</span></p>`).join('')}
+        ${w.first?`<p class="coinline">${coinSvg(34)}<b>+${WRITE_COINS}</b> moedas</p>`:`<p class="sub" style="margin:0">Já ganhaste as moedas deste texto.</p>`}
+        ${game?`<button class="gbtn gplay" data-g="${game}">${GAMES[game].ic}<span>${GAMES[game].name}</span><span class="ggo">Jogar!</span></button>`:''}
+        <p class="sub" style="margin:0">Textos perfeitos: <b>${writeDone.length}</b>${nx?` · Próximo prémio com ${nx.earn} ${textsWord(nx.earn)}: <b>${nx.en}</b>`:' · Já tens todos os prémios de escrita!'}</p>
+        ${w.won.length?`<button class="big alt" id="seeprize">${w.won.some(i=>i.kind==='r')?`Ver o quarto ${PG.da} Pip`:`Ver no guarda-roupa`}</button>`:''}
+      </div>`;
+      confetti();fanfare(w.first?3:2);setTimeout(checkBadges,900);
+      if(game){const ctx={unit:S.unit,sec:s};$('#done .gbtn').onclick=()=>{useGame(gk);store.set('lastgame',game);({mem:memoryGame,bal:balloonGame,whl:wheelGame})[game](ctx)}}
+      const sp=$('#seeprize');if(sp)sp.onclick=()=>{const back=()=>unitMenu(S.unit.id);w.won.some(i=>i.kind==='r')?roomScreen(back,w.won.find(i=>i.kind==='r').id):wardrobe(back,w.won[0].id)};
+      typed=false;
+    }
+    const sb=$('#sub');sb.textContent=`Voltar à ${S.unit.title}`;sb.onclick=()=>unitMenu(S.unit.id);sb.dataset.saved='1';
+    $('#done').scrollIntoView({behavior:'smooth',block:'center'});
   };
+  /* after saving, the button takes her back; if she changes the text again, it becomes "save" again */
+  ta.oninput=()=>{typed=true;update();const sb=$('#sub');if(sb.dataset.saved){delete sb.dataset.saved;sb.textContent='Guardar o texto novo';sb.onclick=saveTxt}};
+  update();$('#sub').onclick=saveTxt;
   $('#sp').onclick=()=>speak(s.task);
   $('#mdl').onclick=()=>{const m=$('#mdx');m.hidden=!m.hidden;$('#mdl').textContent=m.hidden?'Ver um exemplo':'Esconder o exemplo'};
   $('#clr').onclick=()=>{if($('#clr').dataset.sure){ta.value='';update();$('#clr').textContent='Apagar';delete $('#clr').dataset.sure}else{$('#clr').dataset.sure='1';$('#clr').textContent='Tens a certeza? Toca outra vez'}};

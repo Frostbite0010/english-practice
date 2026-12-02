@@ -17,7 +17,7 @@ Nasceu como um projeto de pai para filha. Foi pensada para crianças que precisa
 - **Unidades 1 a 10** do Shining Lights Level 1. Cada unidade tem:
   - **Workbook**: vocabulário, gramática e leitura;
   - **Student's Book**: textos e exercícios do manual;
-  - **Escrever**: textos curtos com dicas, banco de palavras, lista de verificação e um modelo;
+  - **Escrever**: textos curtos com dicas, banco de palavras, lista de verificação e um modelo. Um texto com todos os ✓ verdes dá 15 moedas, um jogo e conta para os **prémios de escrita** (boina, lápis de ouro, óculos dourados, cachecol ABC e troféu para o quarto), que não se compram;
   - **Final test**: 12 perguntas misturadas da unidade.
 - **Vocabulary** (em cada unidade): aprende 8 palavras (ouve, vê e lê em português) e depois pratica: ouvir e escolher, o que quer dizer, e formar a palavra com letras.
 - **Listening** (em cada unidade): uma conversa gravada entre a Pip e o Sam, uma raposa, sobre o tema da unidade, com perguntas como nos testes. Pode-se ouvir tudo ou só uma fala, ver o texto e a tradução, e ouvir outra vez a parte de cada pergunta. As vozes foram geradas com o modelo aberto Kokoro (inglês britânico) e estão na pasta `audio/`.
@@ -39,7 +39,7 @@ Nasceu como um projeto de pai para filha. Foi pensada para crianças que precisa
 - **Cartas**: pacotes de 3 cartas (15 moedas) com curiosidades sobre o Reino Unido e outros países de língua inglesa, em inglês com tradução e áudio. Há 29 cartas, algumas raras; uma repetida devolve 3 moedas.
 - **Natal** (de 1 de dezembro a 6 de janeiro): luzes e neve no ecrã inicial (a neve pode ser desligada), gorro de Pai Natal na Pip, roupas e objetos de Natal para comprar (só nessa época; o que for comprado fica para sempre) e três cartas de Natal.
 - **Sugestões**: com 50 moedas ou mais, o fim de cada atividade sugere coisas para comprar.
-- **Medalhas**: 22 medalhas por objetivos (estrelas, conversas para ouvir, listas de palavras, desafios, dias seguidos, textos, jogos, roupas, quarto e cartas).
+- **Medalhas**: 24 medalhas por objetivos (estrelas, conversas para ouvir, listas de palavras, desafios, dias seguidos, textos, jogos, roupas, quarto e cartas).
 - **Funciona sem internet** depois de aberta uma vez (PWA). Pode ser instalada no tablet como uma app.
 
 ### Privacidade
@@ -53,7 +53,7 @@ Não há contas, publicidade nem recolha de dados. O progresso, as estrelas, o h
 
 ### Atualizar
 1. Substitui o `index.html` no repositório.
-2. Muda o `VERSION` em `sw.js` (por exemplo, `ep-v32` → `ep-v33`).
+2. Muda o `VERSION` em `sw.js` (por exemplo, `ep-v34` → `ep-v35`).
 3. O tablet recebe a versão nova da próxima vez que abrir a app com internet. O progresso não se perde.
 
 ### Ficheiros
@@ -93,7 +93,7 @@ It started as a parent's project for his daughter. It is designed for children w
 - **Units 1 to 10** of Shining Lights Level 1. Each unit has:
   - **Workbook**: vocabulary, grammar and reading;
   - **Student's Book**: texts and exercises from the course book;
-  - **Writing**: short texts with sentence starters, a word bank, a checklist and a model answer;
+  - **Writing**: short texts with sentence starters, a word bank, a checklist and a model answer. A text with every tick green gives 15 coins, a game and counts towards the **writing prizes** (beret, golden pencil, golden glasses, ABC scarf and a trophy for the room), which can't be bought;
   - **Final test**: 12 mixed questions from the unit.
 - **Vocabulary** (in every unit): learn 8 words (hear, see and read the Portuguese), then practise: listen and choose, what does it mean, and build the word from letters.
 - **Listening** (in every unit): a recorded conversation between Pip and Sam, a fox, about the unit topic, with test-style questions. Play it all or one line at a time, show the text and translation, and replay the part each question is about. Voices were generated with the open Kokoro model (British English) and live in `audio/`.
@@ -115,7 +115,7 @@ It started as a parent's project for his daughter. It is designed for children w
 - **Cards**: packs of 3 cards (15 coins) with facts about the UK and other English-speaking countries, in English with translation and audio. 29 cards, some rare; a duplicate gives 3 coins back.
 - **Christmas** (1 December to 6 January): lights and snow on the home screen (snow can be switched off), a Santa hat on Pip, Christmas clothes and room items to buy (only in season; bought items stay forever) and three Christmas cards.
 - **Suggestions**: with 50 coins or more, the end of each activity suggests things to buy.
-- **Badges**: 22 badges for goals (stars, Listening, Vocabulary, challenges, streaks, writing, games, clothes, room and cards).
+- **Badges**: 24 badges for goals (stars, Listening, Vocabulary, challenges, streaks, writing, games, clothes, room and cards).
 - **Works offline** once opened (PWA). It can be installed on a tablet like an app.
 
 ### Privacy
@@ -129,7 +129,7 @@ There are no accounts, no ads and no tracking. Progress, stars, history and the 
 
 ### Updating
 1. Replace `index.html` in the repository.
-2. Change `VERSION` in `sw.js` (for example, `ep-v32` → `ep-v33`).
+2. Change `VERSION` in `sw.js` (for example, `ep-v34` → `ep-v35`).
 3. The tablet gets the new version the next time the app is opened online. Progress is kept.
 
 ### Files
