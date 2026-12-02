@@ -35,7 +35,11 @@ Nasceu como um projeto de pai para filha. Foi pensada para crianças que precisa
   - abrir e fechar unidades;
   - partilhar o relatório por WhatsApp ou email.
 - **Dias seguidos**: conta os dias de estudo. Um escudo protege a sequência se falhar um dia; a cada 7 dias ganha um escudo e 5 moedas.
-- **Medalhas**: 17 medalhas por objetivos (estrelas, Listening, Vocabulary, desafios, dias seguidos, textos, jogos e roupas).
+- **Quarto da Pip**: com as moedas compra-se mobília e decoração para o quarto (cama, estante, tapete, cortinas…), com o nome em inglês e em português, e quatro objetos especiais mais caros (aquário, consola, telescópio, piano).
+- **Cartas**: pacotes de 3 cartas (15 moedas) com curiosidades sobre o Reino Unido e outros países de língua inglesa, em inglês com tradução e áudio. Há 29 cartas, algumas raras; uma repetida devolve 3 moedas.
+- **Natal** (de 1 de dezembro a 6 de janeiro): luzes e neve no ecrã inicial (a neve pode ser desligada), gorro de Pai Natal na Pip, roupas e objetos de Natal para comprar (só nessa época; o que for comprado fica para sempre) e três cartas de Natal.
+- **Sugestões**: com 50 moedas ou mais, o fim de cada atividade sugere coisas para comprar.
+- **Medalhas**: 22 medalhas por objetivos (estrelas, conversas para ouvir, listas de palavras, desafios, dias seguidos, textos, jogos, roupas, quarto e cartas).
 - **Funciona sem internet** depois de aberta uma vez (PWA). Pode ser instalada no tablet como uma app.
 
 ### Privacidade
@@ -49,7 +53,7 @@ Não há contas, publicidade nem recolha de dados. O progresso, as estrelas, o h
 
 ### Atualizar
 1. Substitui o `index.html` no repositório.
-2. Muda o `VERSION` em `sw.js` (por exemplo, `ep-v26` → `ep-v27`).
+2. Muda o `VERSION` em `sw.js` (por exemplo, `ep-v28` → `ep-v29`).
 3. O tablet recebe a versão nova da próxima vez que abrir a app com internet. O progresso não se perde.
 
 ### Ficheiros
@@ -107,7 +111,11 @@ It started as a parent's project for his daughter. It is designed for children w
   - unlock and lock units;
   - share a report via WhatsApp or email.
 - **Streak**: counts study days in a row. A shield saves the streak if one day is missed; every 7 days gives a shield and 5 coins.
-- **Badges**: 17 badges for goals (stars, Listening, Vocabulary, challenges, streaks, writing, games and clothes).
+- **Pip's room**: coins buy furniture and decoration for Pip's room (bed, bookcase, rug, curtains…), named in English and Portuguese, plus four expensive special items (fish tank, games console, telescope, piano).
+- **Cards**: packs of 3 cards (15 coins) with facts about the UK and other English-speaking countries, in English with translation and audio. 29 cards, some rare; a duplicate gives 3 coins back.
+- **Christmas** (1 December to 6 January): lights and snow on the home screen (snow can be switched off), a Santa hat on Pip, Christmas clothes and room items to buy (only in season; bought items stay forever) and three Christmas cards.
+- **Suggestions**: with 50 coins or more, the end of each activity suggests things to buy.
+- **Badges**: 22 badges for goals (stars, Listening, Vocabulary, challenges, streaks, writing, games, clothes, room and cards).
 - **Works offline** once opened (PWA). It can be installed on a tablet like an app.
 
 ### Privacy
@@ -121,7 +129,7 @@ There are no accounts, no ads and no tracking. Progress, stars, history and the 
 
 ### Updating
 1. Replace `index.html` in the repository.
-2. Change `VERSION` in `sw.js` (for example, `ep-v26` → `ep-v27`).
+2. Change `VERSION` in `sw.js` (for example, `ep-v28` → `ep-v29`).
 3. The tablet gets the new version the next time the app is opened online. Progress is kept.
 
 ### Files
