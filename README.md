@@ -19,11 +19,13 @@ Nasceu como um projeto de pai para filha. Foi pensada para crianças que precisa
   - **Student's Book**: textos e exercícios do manual;
   - **Escrever**: textos curtos com dicas, banco de palavras, lista de verificação e um modelo;
   - **Final test**: 12 perguntas misturadas da unidade.
+- **Vocabulary** (em cada unidade): aprende 8 palavras (ouve, vê e lê em português) e depois pratica: ouvir e escolher, o que quer dizer, e formar a palavra com letras.
+- **Listening** (em cada unidade): uma conversa gravada entre a Pip e o Sam, uma raposa, sobre o tema da unidade, com perguntas como nos testes. Pode-se ouvir tudo ou só uma fala, ver o texto e a tradução, e ouvir outra vez a parte de cada pergunta. As vozes foram geradas com o modelo aberto Kokoro (inglês britânico) e estão na pasta `audio/`.
 - **Tipos de pergunta**: escolha múltipla, escrever a palavra e pôr as palavras por ordem.
 - **Ouvir**: o botão de altifalante lê as perguntas e os textos em inglês britânico.
 - **Estrelas** (1 a 3) por cada parte e por cada unidade.
 - **Desafios da Pip**: as perguntas que custaram voltam aqui até o aluno acertar duas vezes seguidas.
-- **Jogos de prémio**: ao acabar uma parte com 2 ou 3 estrelas, o aluno escolhe um jogo — **Jogo da memória** (inglês ↔ português), **Rebenta os balões** ou **Roda da sorte**. Sem tempo e sem perder. Um jogo por parte por dia.
+- **Jogos de prémio**: ao acabar uma parte com 2 ou 3 estrelas, a app sorteia um jogo — **Jogo da memória** (inglês ↔ português), **Rebenta os balões** ou **Roda da sorte**. Sem tempo e sem perder. Um jogo por parte por dia.
 - **Guarda-roupa da Pip**: os jogos dão moedas (e 3 estrelas dão +2). Com as moedas o aluno compra roupas para a coruja (chapéus, capacete viking, máscara de herói, capa, mochila a jato…), com o nome em inglês e em português.
 - **Unidades fechadas**: as unidades que a turma ainda não começou aparecem com um cadeado. Os pais abrem cada uma quando chegar a altura.
 - **Área dos pais** (protegida por um código de 4 números):
@@ -32,6 +34,8 @@ Nasceu como um projeto de pai para filha. Foi pensada para crianças que precisa
   - histórico e textos escritos;
   - abrir e fechar unidades;
   - partilhar o relatório por WhatsApp ou email.
+- **Dias seguidos**: conta os dias de estudo. Um escudo protege a sequência se falhar um dia; a cada 7 dias ganha um escudo e 5 moedas.
+- **Medalhas**: 17 medalhas por objetivos (estrelas, Listening, Vocabulary, desafios, dias seguidos, textos, jogos e roupas).
 - **Funciona sem internet** depois de aberta uma vez (PWA). Pode ser instalada no tablet como uma app.
 
 ### Privacidade
@@ -45,7 +49,7 @@ Não há contas, publicidade nem recolha de dados. O progresso, as estrelas, o h
 
 ### Atualizar
 1. Substitui o `index.html` no repositório.
-2. Muda o `VERSION` em `sw.js` (por exemplo, `ep-v20` → `ep-v21`).
+2. Muda o `VERSION` em `sw.js` (por exemplo, `ep-v22` → `ep-v23`).
 3. O tablet recebe a versão nova da próxima vez que abrir a app com internet. O progresso não se perde.
 
 ### Ficheiros
@@ -53,6 +57,7 @@ Não há contas, publicidade nem recolha de dados. O progresso, as estrelas, o h
 |---|---|
 | `index.html` | A app inteira: conteúdo, desenhos, estilos e código |
 | `sw.js` | Cache para funcionar sem internet |
+| `audio/` | Conversas do Listening (2 versões por unidade: `-g` Pip menina, `-b` Pip menino) |
 | `manifest.webmanifest` | Nome, ícones e cores da app instalada |
 | `icon-*.png`, `apple-touch-icon.png` | Ícones |
 | `LEIA-ME.txt` | Instruções rápidas de instalação |
@@ -87,11 +92,13 @@ It started as a parent's project for his daughter. It is designed for children w
   - **Student's Book**: texts and exercises from the course book;
   - **Writing**: short texts with sentence starters, a word bank, a checklist and a model answer;
   - **Final test**: 12 mixed questions from the unit.
+- **Vocabulary** (in every unit): learn 8 words (hear, see and read the Portuguese), then practise: listen and choose, what does it mean, and build the word from letters.
+- **Listening** (in every unit): a recorded conversation between Pip and Sam, a fox, about the unit topic, with test-style questions. Play it all or one line at a time, show the text and translation, and replay the part each question is about. Voices were generated with the open Kokoro model (British English) and live in `audio/`.
 - **Question types**: multiple choice, type the answer and put the words in order.
 - **Read aloud**: the speaker button reads questions and texts in British English.
 - **Stars** (1 to 3) for each section and each unit.
 - **Pip's Challenges** (*Desafios da Pip*): questions the student got wrong come back here until they are answered correctly twice in a row.
-- **Reward games**: finishing a section with 2 or 3 stars unlocks a game of the student's choice — **Memory match** (English ↔ Portuguese), **Balloon pop** or **Prize wheel**. No timers and no losing. One game per section per day.
+- **Reward games**: finishing a section with 2 or 3 stars unlocks a random game — **Memory match** (English ↔ Portuguese), **Balloon pop** or **Prize wheel**. No timers and no losing. One game per section per day.
 - **Pip's wardrobe**: games earn coins (3 stars give +2 more). Coins buy clothes for Pip (hats, viking helmet, superhero mask, cape, jetpack…), each named in English and Portuguese.
 - **Locked units**: units the class hasn't started yet show a padlock. Parents unlock each one when it's time.
 - **Parents' area** (protected by a 4-digit PIN):
@@ -100,6 +107,8 @@ It started as a parent's project for his daughter. It is designed for children w
   - history and written texts;
   - unlock and lock units;
   - share a report via WhatsApp or email.
+- **Streak**: counts study days in a row. A shield saves the streak if one day is missed; every 7 days gives a shield and 5 coins.
+- **Badges**: 17 badges for goals (stars, Listening, Vocabulary, challenges, streaks, writing, games and clothes).
 - **Works offline** once opened (PWA). It can be installed on a tablet like an app.
 
 ### Privacy
@@ -113,7 +122,7 @@ There are no accounts, no ads and no tracking. Progress, stars, history and the 
 
 ### Updating
 1. Replace `index.html` in the repository.
-2. Change `VERSION` in `sw.js` (for example, `ep-v20` → `ep-v21`).
+2. Change `VERSION` in `sw.js` (for example, `ep-v22` → `ep-v23`).
 3. The tablet gets the new version the next time the app is opened online. Progress is kept.
 
 ### Files
@@ -121,6 +130,7 @@ There are no accounts, no ads and no tracking. Progress, stars, history and the 
 |---|---|
 | `index.html` | The whole app: content, drawings, styles and code |
 | `sw.js` | Offline cache |
+| `audio/` | Listening conversations (2 versions per unit: `-g` Pip as a girl, `-b` Pip as a boy) |
 | `manifest.webmanifest` | Name, icons and colours of the installed app |
 | `icon-*.png`, `apple-touch-icon.png` | Icons |
 | `LEIA-ME.txt` | Quick install notes (Portuguese) |

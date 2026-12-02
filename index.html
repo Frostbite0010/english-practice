@@ -167,7 +167,8 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .build{min-height:70px;border:3px dashed var(--line);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .build.right{border-style:solid;border-color:var(--green);background:var(--green-soft)}
 .build.wrong{border-color:var(--try)}
-.build:empty::before{content:"Toca nas palavras pela ordem certa";color:var(--muted);font-size:1rem;padding:0 6px}
+.build:empty::before{content:"Toca nas palavras pela ordem certa";}
+.build.letters:empty::before{content:"Toca nas letras pela ordem certa";color:var(--muted);font-size:1rem;padding:0 6px}
 .tiles{display:flex;flex-wrap:wrap;gap:10px}
 .tile{background:var(--green-soft);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-size:1.2rem;font-weight:600}
 .tile:hover:not(:disabled){border-color:var(--green)}
@@ -282,6 +283,8 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .gbtn{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--display);font-weight:800;font-size:1rem;line-height:1.15;color:var(--fg)}
 .gbtn:hover{border-color:var(--ball)}
 .gbtn.on{border-color:var(--green);background:var(--green-soft)}
+.gplay{flex-direction:row;justify-content:flex-start;text-align:left;padding:14px 16px;font-size:1.15rem}
+.gplay .ggo{margin-left:auto;background:var(--green);color:#fff;border-radius:999px;padding:6px 16px;font-size:1rem}
 .gpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gpickcard{text-align:center}
 .mm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -322,6 +325,54 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .witem .pt{font-size:.8rem;color:var(--muted);line-height:1.2}
 .witem .price{display:inline-flex;gap:4px;align-items:center;font-weight:700;font-size:.9rem;margin-top:2px}
 @media (max-width:480px){.wstage{padding:12px 14px}.wprev{min-height:120px}.wprev .pip{width:100px;height:auto}}
+
+/* listening, vocabulary, streak, badges */
+.lhead{display:flex;align-items:center;gap:12px}
+.duo{display:flex;align-items:flex-end;gap:2px;flex:0 0 auto}
+.player{display:flex;align-items:center;gap:12px}
+.playbtn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-family:var(--display);font-weight:800;font-size:1.1rem;flex:0 0 auto;cursor:pointer}
+.pbar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.pbar span{display:block;height:100%;width:0;background:var(--green);transition:width .25s linear}
+.ltoggles{display:flex;gap:8px;flex-wrap:wrap}
+.chat{display:flex;flex-direction:column;gap:10px}
+.bub{display:flex;align-items:flex-end;gap:8px;max-width:90%;background:none;border:0;padding:0;text-align:left;color:var(--fg);font:inherit;cursor:pointer}
+.bub.s{align-self:flex-end;flex-direction:row-reverse;text-align:right}
+.bub svg{flex:0 0 auto}
+.bub .bt{display:flex;flex-direction:column;gap:2px;padding:9px 14px;border-radius:18px;border:2px solid;min-width:84px}
+.bub.p .bt{background:rgba(155,127,224,.14);border-color:rgba(155,127,224,.5);border-bottom-left-radius:6px}
+.bub.s .bt{background:rgba(245,154,60,.14);border-color:rgba(245,154,60,.55);border-bottom-right-radius:6px;align-items:flex-end}
+.bub b{font-size:.8rem;color:var(--muted)}
+.bub .len,.bub .lpt{display:none}
+.chat.showtext .bub .len{display:block;font-size:1.05rem;line-height:1.35}
+.chat.showtext .bub .dots3{display:none}
+.chat.showpt .bub .lpt{display:block;font-size:.9rem;color:var(--muted);line-height:1.3}
+.dots3{display:flex;gap:5px;padding:5px 0}
+.dots3 i{width:8px;height:8px;border-radius:50%;background:var(--fg);opacity:.3}
+.bub.now .bt{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.bub.now .dots3 i{animation:blink 1s infinite}
+.bub.now .dots3 i:nth-child(2){animation-delay:.2s}.bub.now .dots3 i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:1}}
+.lq{display:block;margin-top:4px;font-style:italic}
+.vcard{align-items:center;text-align:center}
+.vword{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,8vw,2.6rem);line-height:1.1;flex-wrap:wrap}
+.vpt{font-size:1.35rem;margin:0;color:var(--muted)}
+.tiles.letters .tile,.build.letters .tile{min-width:46px;font-size:1.5rem;justify-content:center;text-align:center}
+.build.letters{gap:6px}
+.streak{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px}
+.streak.on{border-color:var(--yellow);background:var(--yellow-soft)}
+.streak .stx{display:flex;flex-direction:column;flex:1;min-width:0}
+.streak .stx b{font-family:var(--display);font-size:1.2rem;line-height:1.2}
+.streak .stx span{font-size:.9rem;color:var(--muted);line-height:1.3}
+.shields{display:flex;gap:2px;flex:0 0 auto}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));pointer-events:none;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--fg);border:2px solid var(--yellow);border-radius:16px;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.2);width:max-content;max-width:min(92vw,420px);animation:tin .3s ease-out}
+.toast.out{opacity:0;transition:opacity .35s}
+@keyframes tin{from{transform:translate(-50%,20px);opacity:0}}
+.bdgcard .ic{background:var(--blue-soft)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.bdg{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.bdg.got{border-color:var(--yellow)}
+.bdg .nm{font-family:var(--display);font-weight:800;line-height:1.15}
+.bdg .pt{font-size:.82rem;color:var(--muted);line-height:1.25}
 </style>
 
 </head>
@@ -1831,25 +1882,25 @@ function saveStars(id,n){starsSaved[id]=Math.max(starsSaved[id]||0,n);store.set(
 /* ---------- Pip's wardrobe: items drawn in Pip's own 66×70 space (hats reach up to y=-14) ---------- */
 const starPath=(cx,cy,R,r)=>{let d='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?r:R;d+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+' '+(cy+q*Math.sin(a)).toFixed(1)}return d+'Z'};
 const WITEMS=[
- {id:'party',slot:'head',en:'party hat',pt:'chapéu de festa',price:8,svg:`<path d="M22 16L33-9L44 16Z" fill="${C.red}"/><path d="M26.5 6L39.5 6M24.5 11L41.5 11M29 0L37 0" stroke="${C.yel}" stroke-width="2.6"/><circle cx="33" cy="-10" r="3.6" fill="${C.yel}"/>`},
+ {id:'party',slot:'head',en:'party hat',pt:'chapéu de festa',price:6,svg:`<path d="M22 16L33-9L44 16Z" fill="${C.red}"/><path d="M26.5 6L39.5 6M24.5 11L41.5 11M29 0L37 0" stroke="${C.yel}" stroke-width="2.6"/><circle cx="33" cy="-10" r="3.6" fill="${C.yel}"/>`},
  {id:'beanie',slot:'head',en:'beanie',pt:'gorro',price:10,svg:`<path d="M13 20Q13-3 33-3Q53-3 53 20Z" fill="${C.blue}"/><rect x="11" y="14" width="44" height="8" rx="4" fill="#3d6fd1"/><circle cx="33" cy="-5" r="5.5" fill="${C.wh}" stroke="${C.gry}" stroke-width="1"/>`},
  {id:'cap',slot:'head',en:'cap',pt:'boné',price:10,svg:`<path d="M14 19Q14-1 33-1Q52-1 52 19Z" fill="${C.grn}"/><path d="M33 15H60Q64 19 58 20H33Z" fill="#2a8a5c"/><circle cx="33" cy="-1" r="2.4" fill="#2a8a5c"/>`},
  {id:'headphones',slot:'head',en:'headphones',pt:'auscultadores',price:12,svg:`<path d="M9 32Q9 1 33 1Q57 1 57 32" stroke="${C.dk}" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="2" y="25" width="11" height="17" rx="5" fill="${C.red}"/><rect x="53" y="25" width="11" height="17" rx="5" fill="${C.red}"/>`},
  {id:'tophat',slot:'head',en:'top hat',pt:'cartola',price:15,svg:`<rect x="22" y="-12" width="22" height="25" rx="2" fill="${C.dk}"/><rect x="22" y="5" width="22" height="5" fill="${C.red}"/><rect x="14" y="11" width="38" height="5" rx="2.5" fill="${C.dk}"/>`},
  {id:'flowers',slot:'head',en:'flower crown',pt:'coroa de flores',price:15,svg:`<path d="M13 17Q33 2 53 17" stroke="${C.grn}" stroke-width="3" fill="none"/>${[[14,16,C.pink],[23,10,C.yel],[33,7,C.wh],[43,10,C.pink],[52,16,C.yel]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="#e08aa8" stroke-width="1"/><circle cx="${x}" cy="${y}" r="1.8" fill="${C.org}"/>`).join('')}`},
  {id:'crown',slot:'head',en:'crown',pt:'coroa',price:20,svg:`<path d="M19 16V0L26 8L33-3L40 8L47 0V16Z" fill="${C.yel}" stroke="#c98a00" stroke-width="1.6" stroke-linejoin="round"/><circle cx="26" cy="12" r="2.2" fill="${C.red}"/><circle cx="33" cy="12" r="2.2" fill="${C.blue}"/><circle cx="40" cy="12" r="2.2" fill="${C.grn}"/>`},
- {id:'headband',slot:'head',en:'headband',pt:'fita desportiva',price:8,svg:`<path d="M10 25Q33 4 56 25L56 19Q33-2 10 19Z" fill="${C.red}"/><path d="M10 22Q33 1 56 22" stroke="${C.wh}" stroke-width="1.6" fill="none"/>`},
+ {id:'headband',slot:'head',en:'headband',pt:'fita desportiva',price:6,svg:`<path d="M10 25Q33 4 56 25L56 19Q33-2 10 19Z" fill="${C.red}"/><path d="M10 22Q33 1 56 22" stroke="${C.wh}" stroke-width="1.6" fill="none"/>`},
  {id:'pirate',slot:'head',en:'pirate hat',pt:'chapéu de pirata',price:15,svg:`<path d="M6 17Q12-6 33-7Q54-6 60 17Q33 9 6 17Z" fill="${C.dk}"/><circle cx="33" cy="3" r="4" fill="${C.wh}"/><circle cx="31.5" cy="2.5" r="1" fill="${C.dk}"/><circle cx="34.5" cy="2.5" r="1" fill="${C.dk}"/><path d="M27 7L39 12M39 7L27 12" stroke="${C.wh}" stroke-width="2" stroke-linecap="round"/>`},
  {id:'wizard',slot:'head',en:'wizard hat',pt:'chapéu de feiticeiro',price:15,svg:`<path d="M19 16L35-14L47 16Z" fill="#3d4fb8"/><ellipse cx="33" cy="16" rx="21" ry="4" fill="#2f3e96"/><path d="${starPath(31,5,3.4,1.4)}" fill="${C.yel}"/><path d="${starPath(39,11,2.6,1.1)}" fill="${C.yel}"/><path d="${starPath(36,-3,2.2,.9)}" fill="${C.yel}"/>`},
  {id:'viking',slot:'head',en:'viking helmet',pt:'capacete viking',price:20,svg:`<path d="M17 11Q5 7 6-9Q10 3 19 4Z" fill="#f3ead7" stroke="#c9b99a" stroke-width="1.2"/><path d="M49 11Q61 7 60-9Q56 3 47 4Z" fill="#f3ead7" stroke="#c9b99a" stroke-width="1.2"/><path d="M14 19Q14-3 33-3Q52-3 52 19Z" fill="#9aa7b2"/><rect x="13" y="13" width="40" height="6" rx="3" fill="#7b8794"/><circle cx="20" cy="16" r="1.3" fill="#d8dee3"/><circle cx="33" cy="16" r="1.3" fill="#d8dee3"/><circle cx="46" cy="16" r="1.3" fill="#d8dee3"/>`},
- {id:'glasses',slot:'face',en:'glasses',pt:'óculos',price:8,svg:`<circle cx="24" cy="30" r="10.5" fill="${C.sky}" fill-opacity=".25" stroke="${C.dk}" stroke-width="2.6"/><circle cx="42" cy="30" r="10.5" fill="${C.sky}" fill-opacity=".25" stroke="${C.dk}" stroke-width="2.6"/><path d="M13.5 29L8 27M52.5 29L58 27" stroke="${C.dk}" stroke-width="2.6" stroke-linecap="round"/>`},
+ {id:'glasses',slot:'face',en:'glasses',pt:'óculos',price:6,svg:`<circle cx="24" cy="30" r="10.5" fill="${C.sky}" fill-opacity=".25" stroke="${C.dk}" stroke-width="2.6"/><circle cx="42" cy="30" r="10.5" fill="${C.sky}" fill-opacity=".25" stroke="${C.dk}" stroke-width="2.6"/><path d="M13.5 29L8 27M52.5 29L58 27" stroke="${C.dk}" stroke-width="2.6" stroke-linecap="round"/>`},
  {id:'sunglasses',slot:'face',en:'sunglasses',pt:'óculos de sol',price:12,svg:`<rect x="12" y="23" width="21" height="14" rx="6" fill="${C.dk}"/><rect x="34" y="23" width="21" height="14" rx="6" fill="${C.dk}"/><path d="M31 27h4M12 27L7 25M55 27L60 25" stroke="${C.dk}" stroke-width="3" stroke-linecap="round"/><path d="M16 27l5-2M38 27l5-2" stroke="${C.wh}" stroke-width="2" stroke-linecap="round" opacity=".7"/>`},
  {id:'starglasses',slot:'face',en:'star glasses',pt:'óculos de estrela',price:15,svg:`<path d="${starPath(23,30,13,6.5)}" fill="${C.yel}" fill-opacity=".3" stroke="#d08a00" stroke-width="2.6" stroke-linejoin="round"/><path d="${starPath(43,30,13,6.5)}" fill="${C.yel}" fill-opacity=".3" stroke="#d08a00" stroke-width="2.6" stroke-linejoin="round"/>`},
  {id:'mask',slot:'face',en:'superhero mask',pt:'máscara de herói',price:12,svg:`<path fill-rule="evenodd" d="M7 30Q9 19 24 20Q33 23 42 20Q57 19 59 30Q57 39 44 38Q33 35 22 38Q9 39 7 30ZM30.5 30a6.5 6.5 0 1 0-13 0a6.5 6.5 0 1 0 13 0ZM48.5 30a6.5 6.5 0 1 0-13 0a6.5 6.5 0 1 0 13 0Z" fill="#2b3a8f"/>`},
- {id:'bowtie',slot:'neck',en:'bow tie',pt:'laço',price:8,svg:`<path d="M33 48L22 42V54Z" fill="${C.red}"/><path d="M33 48L44 42V54Z" fill="${C.red}"/><circle cx="33" cy="48" r="3.4" fill="#c94b48"/>`},
+ {id:'bowtie',slot:'neck',en:'bow tie',pt:'laço',price:6,svg:`<path d="M33 48L22 42V54Z" fill="${C.red}"/><path d="M33 48L44 42V54Z" fill="${C.red}"/><circle cx="33" cy="48" r="3.4" fill="#c94b48"/>`},
  {id:'scarf',slot:'neck',en:'scarf',pt:'cachecol',price:10,svg:`<path d="M10 44Q33 56 56 44L56 50Q33 62 10 50Z" fill="${C.org}"/><path d="M18 48.5L18 54M26 51L26 57M34 52L34 58M42 51L42 57M50 48.5L50 54" stroke="${C.yel}" stroke-width="2.2"/><rect x="38" y="52" width="9" height="17" rx="2" fill="${C.org}"/><path d="M38 64h9" stroke="${C.yel}" stroke-width="2.2"/>`},
  {id:'medal',slot:'neck',en:'medal',pt:'medalha',price:20,svg:`<path d="M23 42L33 55M43 42L33 55" stroke="${C.blue}" stroke-width="4" stroke-linecap="round"/><circle cx="33" cy="58" r="7" fill="${C.yel}" stroke="#c98a00" stroke-width="1.6"/><path d="${starPath(33,58,4,1.8)}" fill="#c98a00"/>`},
- {id:'tie',slot:'neck',en:'tie',pt:'gravata',price:8,svg:`<path d="M30 44h6l-1 4h-4z" fill="#2f5fbf"/><path d="M31 48h4l3 14-5 5-5-5z" fill="${C.blue}"/><path d="M30 53l6-3M29 58l8-4M30 63l7-4" stroke="${C.yel}" stroke-width="1.6"/>`},
+ {id:'tie',slot:'neck',en:'tie',pt:'gravata',price:6,svg:`<path d="M30 44h6l-1 4h-4z" fill="#2f5fbf"/><path d="M31 48h4l3 14-5 5-5-5z" fill="${C.blue}"/><path d="M30 53l6-3M29 58l8-4M30 63l7-4" stroke="${C.yel}" stroke-width="1.6"/>`},
  {id:'cape',slot:'back',en:'cape',pt:'capa',price:15,svg:`<path d="M15 28Q5 50 3 70H63Q61 50 51 28Z" fill="#d64545"/><path d="M3 70H63" stroke="#b53333" stroke-width="2"/>`},
  {id:'jetpack',slot:'back',en:'jetpack',pt:'mochila a jato',price:25,svg:`<path d="M3 58L7 69L11 58Z" fill="${C.org}"/><path d="M55 58L59 69L63 58Z" fill="${C.org}"/><path d="M5 58L7 64L9 58Z" fill="${C.yel}"/><path d="M57 58L59 64L61 58Z" fill="${C.yel}"/><rect x="1" y="27" width="12" height="31" rx="6" fill="#9aa7b2" stroke="#7b8794" stroke-width="1.5"/><rect x="53" y="27" width="12" height="31" rx="6" fill="#9aa7b2" stroke="#7b8794" stroke-width="1.5"/><rect x="1" y="35" width="12" height="4" fill="${C.red}"/><rect x="53" y="35" width="12" height="4" fill="${C.red}"/>`},
 ];
@@ -1924,7 +1975,7 @@ const unitStars=u=>u.sections.reduce((a,s)=>a+(starsSaved[u.id+':'+s.id]||0),0)+
 
 /* ---------- history (for the parents' area) ---------- */
 let history=store.get('quizhistory',[]);
-function logSession(entry){history.push(entry);if(history.length>400)history=history.slice(-400);store.set('quizhistory',history)}
+function logSession(entry){history.push(entry);if(history.length>400)history=history.slice(-400);store.set('quizhistory',history);if(entry.kind==='write')binc('writetotal');markPractice();setTimeout(checkBadges,700)}
 
 /* ---------- state ---------- */
 let S={unit:null,sec:null,list:[],i:0,tries:0,done:false,firsts:0,missed:[],marks:[],isRetry:false,log:[],given:[],mode:'unit',mastered:0};
@@ -1933,12 +1984,13 @@ let CH=store.get('challenges',null);const QINDEX={};
 const chCount=()=>Object.keys(CH||{}).filter(k=>QINDEX[k]).length;
 function chUpdate(q,first){if(!q._k)return null;const c=CH[q._k];let st=null;
   if(!first){CH[q._k]={streak:0,added:c?c.added:Date.now(),misses:(c?c.misses||0:0)+1};st='added'}
-  else if(c){c.streak=(c.streak||0)+1;if(c.streak>=2){delete CH[q._k];S.mastered++;st='mastered'}else st='half'}
+  else if(c){c.streak=(c.streak||0)+1;if(c.streak>=2){delete CH[q._k];S.mastered++;binc('mastertotal');st='mastered'}else st='half'}
   store.set('challenges',CH);return st}
 
 const top0=()=>window.scrollTo(0,0);
 
 function home(){
+  stopAudio();
   app.innerHTML=`
   <header class="hero">
     <div class="head" style="flex:1;min-width:0">
@@ -1948,6 +2000,7 @@ function home(){
     </div>
     ${pip('hi',92)}
   </header>
+  ${streakHtml()}
   ${pipBoy===null?`<div class="reward gpickcard pop"><p class="label" style="margin:0">Escolhe a tua coruja</p>${genderPick()}</div>`:''}
   <div class="list">
    ${UNITS.filter(isOpen).map((u,i)=>`<button class="sec unit" data-u="${u.id}">
@@ -1966,6 +2019,11 @@ function home(){
     <span class="tx"><span class="en">Guarda-roupa ${PG.da} Pip</span>
     <span class="pt">Ganha moedas nos jogos e veste ${PG.a} Pip.</span></span>
     ${coinChip()}
+  </button>
+  <button class="sec bdgcard" id="bdg">
+    <span class="ic big">${medal(BADGES[1],44)}</span>
+    <span class="tx"><span class="en">Medalhas</span>
+    <span class="pt">Tens ${BADGES.filter(b=>BG[b.id]).length} de ${BADGES.length}. Vê as que faltam!</span></span>
   </button>
   ${UNITS.some(u=>!isOpen(u))?`<p class="label">Próximas unidades</p>
   <div class="list">
@@ -1989,19 +2047,22 @@ function home(){
   $('#par').onclick=parentGate;
   $('#pipch').onclick=()=>{if(chCount())startChallenges()};
   $('#ward').onclick=()=>wardrobe(home);
+  $('#bdg').onclick=()=>badgesScreen(home);
   bindGenderPick(home);
   top0();
 }
 
 function unitMenu(uid){
   if(!isOpen(UNITS.find(x=>x.id===uid)))return home();
-  const u=S.unit=UNITS.find(x=>x.id===uid);S.mode='unit';
-  const q=u.sections.filter(s=>s.kind!=='write'&&!s.sb),sb=u.sections.filter(s=>s.kind!=='write'&&s.sb),w=u.sections.filter(s=>s.kind==='write');
+  const u=S.unit=UNITS.find(x=>x.id===uid);S.mode='unit';stopAudio();
+  const xv=u.sections.filter(s=>s.vocab||s.listen);
+  const q=u.sections.filter(s=>s.kind!=='write'&&!s.sb&&!s.vocab&&!s.listen),sb=u.sections.filter(s=>s.kind!=='write'&&s.sb),w=u.sections.filter(s=>s.kind==='write');
   let n=0;
   const item=s=>`<button class="sec ${s.kind==='write'?'write':''}" data-s="${s.id}"><span class="ic" style="background:${TINTS[(n++)%4]}">${secIcon(s)}</span><span class="tx"><span class="en">${s.en}</span><span class="pt">${s.pt}</span>${stars(starsSaved[u.id+':'+s.id]||0)}</span></button>`;
   app.innerHTML=`
   <button class="back" id="bk" style="align-self:flex-start">← Todas as unidades</button>
   <header class="hero"><div class="head" style="flex:1;min-width:0"><p class="sub">${u.title}</p><h1>${u.name}</h1></div><span class="unitpic">${pic(UNITICON[u.id],72)}</span></header>
+  <p class="label">Vocabulário e Listening</p><div class="list">${xv.map(item).join('')}</div>
   <p class="label">Workbook</p><div class="list">${q.map(item).join('')}</div>
   ${sb.length?`<p class="label">Student's Book</p><div class="list">${sb.map(item).join('')}</div>`:''}
   ${w.length?`<p class="label">Escrever</p><div class="list">${w.map(item).join('')}</div>`:''}
@@ -2015,12 +2076,14 @@ function start(id,onlyList){
   const u=S.unit;
   if(id==='mix'){
     S.sec={id:'mix',en:'Final test'};
-    S.list=onlyList||shuffle(u.sections.filter(s=>s.qs&&!s.story).flatMap(s=>s.qs.map(q=>({...q,from:s})))).slice(0,12);
+    S.list=onlyList||shuffle(u.sections.filter(s=>s.qs&&!s.story&&!s.listen&&!s.vocab).flatMap(s=>s.qs.map(q=>({...q,from:s})))).slice(0,12);
     return quizStart();
   }
   S.sec=u.sections.find(s=>s.id===id);
   if(S.sec.kind==='write')return writeTask();
   if(onlyList){S.list=onlyList;return quizStart()}
+  if(S.sec.vocab)return vocabStart();
+  if(S.sec.listen){S.list=S.sec.qs.map(q=>({...q,from:S.sec}));return listenIntro()}
   S.list=S.sec.qs.map(q=>({...q,from:S.sec}));
   intro();
 }
@@ -2058,11 +2121,11 @@ function quizStart(){
   question();
 }
 
-const rightAnswer=q=>q.type==='order'?q.a.join(' ').replace(/ ([?.!])$/,'$1'):q.o?q.o[q.a]:q.a[0];
+const rightAnswer=q=>q.type==='order'?q.sp?q.a.join(''):q.a.join(' ').replace(/ ([?.!])$/,'$1'):q.o?q.o[q.a]:q.a[0];
 const qLabel=q=>(q.img?`[imagem: ${q.img}] `:'')+(q.pic?`[desenho: bola ${q.pic}] `:'')+(q.pre?strip(q.pre)+' → ':'')+strip(q.q);
 
 function question(){
-  const q=S.list[S.i];S.tries=0;S.done=false;S.given=[];
+  const q=S.list[S.i];S.tries=0;S.done=false;S.given=[];stopAudio();
   const st=q.from&&q.from.story?q.from:null;
   const isType=q.type==='type';
   app.innerHTML=`
@@ -2074,9 +2137,10 @@ function question(){
     ${q.pic?`<div class="pic">${scene(q.pic)}</div>`:''}
     ${q.pre||''}
     <div class="qrow"><p class="q">${q.q}</p><button class="say" id="sp" aria-label="Ouvir a pergunta">${SPK}</button></div>
+    ${q.l&&q.from&&q.from.listen?`<div class="help"><button class="helpbtn" id="lp">${SPK} Ouvir esta parte da conversa</button></div>`:''}
     <div class="help"><button class="helpbtn" id="hp">Ajuda em português</button>
       <div class="helptx" id="hpt" hidden><span>${q.pt}</span><button class="helpbtn" id="hps" aria-label="Ouvir em português">${SPK}</button></div></div>
-    ${q.type==='order'?`<div class="build" id="bld"></div><div class="tiles" id="tls">${q.tiles.map((w,i)=>`<button class="tile" data-i="${i}">${w}</button>`).join('')}</div>
+    ${q.type==='order'?`<div class="build ${q.sp?'letters':''}" id="bld"></div><div class="tiles ${q.sp?'letters':''}" id="tls">${q.tiles.map((w,i)=>`<button class="tile" data-i="${i}">${w}</button>`).join('')}</div>
       <div class="row"><button class="big" id="chk">Verificar</button><button class="big alt" id="rst">Recomeçar</button></div>`
     :isType?`<input class="field" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escreve aqui">
       <div class="row"><button class="big" id="chk">Verificar</button><button class="big alt" id="hint">Dica: 1.ª letra</button></div>`
@@ -2084,7 +2148,9 @@ function question(){
     <div id="fb"></div>
   </div>`;
   $('#bk').onclick=()=>S.mode==='pip'?home():unitMenu(S.unit.id);
-  $('#sp').onclick=()=>speak((q.say||sayText(q.q))+(q.order?' ... '+q.order.map(k=>q.o[k]).join('. ... '):''));
+  const lp=$('#lp');if(lp)lp.onclick=()=>lplay(S.unit.id,Math.min(...q.l),Math.max(...q.l));
+  if(q.lw)setTimeout(()=>{if(S.list[S.i]===q&&!S.done)speak(q.lw)},350);
+  $('#sp').onclick=()=>q.lw?speak(q.lw):speak((q.say||sayText(q.q))+(q.order?' ... '+q.order.map(k=>q.o[k]).join('. ... '):''));
   $('#hp').onclick=()=>{$('#hpt').hidden=!$('#hpt').hidden};
   $('#hps').onclick=()=>speak(q.pt,'pt-PT');
   if(st)$('#st').onclick=()=>{const t=$('#stx');t.hidden=!t.hidden;$('#st').lastChild.textContent=t.hidden?' Ver o texto':' Esconder o texto'};
@@ -2150,13 +2216,13 @@ function typed(f){
 function ordered(bld){
   if(S.done)return;
   const q=S.list[S.i];const got=[...bld.children].map(c=>c.textContent);
-  if(got.length<q.a.length){$('#fb').innerHTML=`<div class="fb again pop">${pip('think',56)}<div><strong>Ainda faltam palavras.</strong><span>Usa todas as palavras.</span></div></div>`;return}
+  if(got.length<q.a.length){$('#fb').innerHTML=`<div class="fb again pop">${pip('think',56)}<div><strong>Ainda faltam ${q.sp?'letras':'palavras'}.</strong><span>Usa todas as ${q.sp?'letras':'palavras'}.</span></div></div>`;return}
   if(got.join('|')===q.a.join('|')){bld.classList.add('right');chime(true);speak(rightAnswer(q));$('#chk').disabled=true;$('#rst').disabled=true;app.querySelectorAll('.tile').forEach(t=>t.disabled=true);finish(q,true);return}
   S.tries++;S.given.push(got.join(' '));chime(false);bld.classList.remove('wrong');void bld.offsetWidth;bld.classList.add('wrong');
   if(S.tries>=2){bld.innerHTML=q.a.map(w=>`<span class="tile">${w}</span>`).join('');bld.classList.remove('wrong');bld.classList.add('right');$('#chk').disabled=true;$('#rst').disabled=true;app.querySelectorAll('#tls .tile').forEach(t=>t.disabled=true);finish(q,false)}
   else{const fb=got.findIndex((w,i)=>w!==q.a[i]);
-    const tip=fb===0?`A primeira palavra é <b>${q.a[0]}</b>.`:fb===1?`A primeira palavra está certa. A seguir vem <b>${q.a[1]}</b>.`:`As primeiras ${fb} palavras estão certas. A seguir vem <b>${q.a[fb]}</b>.`;
-    $('#fb').innerHTML=tryAgain(tip+' Toca nas palavras para as tirar.')}
+    const tip=q.sp?`${fb===0?'A primeira':`A ${fb+1}.ª`} letra é <b>${q.a[fb]}</b>.`:fb===0?`A primeira palavra é <b>${q.a[0]}</b>.`:fb===1?`A primeira palavra está certa. A seguir vem <b>${q.a[1]}</b>.`:`As primeiras ${fb} palavras estão certas. A seguir vem <b>${q.a[fb]}</b>.`;
+    $('#fb').innerHTML=tryAgain(tip+(q.sp?' Toca nas letras para as tirar.':' Toca nas palavras para as tirar.'))}
 }
 
 function next(){S.i++;if(S.i<S.list.length)question();else result()}
@@ -2217,22 +2283,27 @@ function pipResult(){
 const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let gameDays=store.get('gamedays',{});
 const gameUsedToday=k=>gameDays[k]===todayKey();
-const useGame=k=>{gameDays[k]=todayKey();store.set('gamedays',gameDays)};
+const useGame=k=>{gameDays[k]=todayKey();store.set('gamedays',gameDays);binc('gamestotal')};
 const GAMES={
  mem:{name:'Jogo da memória',ic:`<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect x="4" y="4" width="18" height="18" rx="4" fill="${C.pur}"/><rect x="26" y="4" width="18" height="18" rx="4" fill="#dcf1e4" stroke="${C.grn}" stroke-width="2"/><rect x="4" y="26" width="18" height="18" rx="4" fill="#fff4d1" stroke="${C.yel}" stroke-width="2"/><rect x="26" y="26" width="18" height="18" rx="4" fill="${C.pur}"/></svg>`},
  bal:{name:'Rebenta os balões',ic:`<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path d="M17 36Q19 42 15 46M33 32Q31 40 35 46" stroke="${C.gry}" stroke-width="1.6" fill="none"/><ellipse cx="17" cy="20" rx="11" ry="14" fill="${C.red}"/><ellipse cx="33" cy="17" rx="10" ry="13" fill="${C.blue}"/><ellipse cx="13" cy="15" rx="3" ry="4.5" fill="#fff" opacity=".5"/></svg>`},
  whl:{name:'Roda da sorte',ic:`<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">${[C.red,C.yel,C.blue,C.grn,C.pur,C.org].map((c,i)=>{const a=i*Math.PI/3-Math.PI/2,b=a+Math.PI/3;return `<path d="M24 26L${(24+19*Math.cos(a)).toFixed(1)} ${(26+19*Math.sin(a)).toFixed(1)}A19 19 0 0 1 ${(24+19*Math.cos(b)).toFixed(1)} ${(26+19*Math.sin(b)).toFixed(1)}Z" fill="${c}"/>`}).join('')}<circle cx="24" cy="26" r="4" fill="#fff"/><path d="M19 2h10l-5 8z" fill="${C.dk}"/></svg>`},
 };
+/* the game is picked at random (never the same one twice in a row) */
+let nextGame=null;
+const pickGame=()=>{const last=store.get('lastgame',null),ks=Object.keys(GAMES).filter(k=>k!==last);return pick(ks)};
 const rewardHtml=(st,key)=>{
+  nextGame=null;
   if(S.isRetry)return '';
   if(st<2)return `<p class="sub">Com 2 ou 3 estrelas ganhas um jogo!</p>`;
   if(gameUsedToday(key))return `<div class="reward"><p>Já jogaste hoje com esta parte.<br>Faz outra parte para ganhar mais um jogo!</p></div>`;
-  return `<div class="reward pop"><p class="label" style="margin:0;color:var(--ball)">Ganhaste um jogo! Escolhe um:</p>
-    <div class="gbtns">${Object.entries(GAMES).map(([k,g])=>`<button class="gbtn" data-g="${k}">${g.ic}<span>${g.name}</span></button>`).join('')}</div></div>`;
+  nextGame=pickGame();const g=GAMES[nextGame];
+  return `<div class="reward pop"><p class="label" style="margin:0;color:var(--ball)">Ganhaste um jogo!</p>
+    <button class="gbtn gplay" data-g="${nextGame}">${g.ic}<span>${g.name}</span><span class="ggo">Jogar!</span></button></div>`;
 };
 function bindReward(key){
   const ctx={unit:S.unit,sec:S.sec};
-  app.querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>{useGame(key);({mem:memoryGame,bal:balloonGame,whl:wheelGame})[b.dataset.g](ctx)});
+  app.querySelectorAll('.gbtn[data-g]').forEach(b=>b.onclick=()=>{useGame(key);store.set('lastgame',b.dataset.g);({mem:memoryGame,bal:balloonGame,whl:wheelGame})[b.dataset.g](ctx)});
 }
 
 /* word pairs (English ↔ Portuguese) from the lesson boxes: this section first, then the rest of the unit */
@@ -2249,7 +2320,7 @@ const gameTop=(ctx,title)=>`<div class="top"><button class="back" id="bk">← Sa
 const bindGameTop=ctx=>{$('#bk').onclick=()=>unitMenu(ctx.unit.id)};
 
 function gameDone(ctx,won,html){
-  addCoins(won);chime(true);confetti();
+  addCoins(won);chime(true);confetti();setTimeout(checkBadges,600);
   app.innerHTML=`
   <div class="card result pop">
     ${pip('happy',110)}
@@ -2404,7 +2475,7 @@ function wardrobe(back=home){
     if(wa)wa.onclick=()=>{
       if(!own){addCoins(-it.price);WR.own.push(sel);WR.wear[it.slot]=sel;chime(true);confetti()}
       else WR.wear[it.slot]=worn?null:sel;
-      saveWR();update();
+      saveWR();update();checkBadges();
     };
   };
   $('#bk').onclick=back;
@@ -2412,6 +2483,218 @@ function wardrobe(back=home){
   app.querySelectorAll('.witem').forEach(b=>b.onclick=()=>{sel=b.dataset.i;if(soundOn)speak(WITEM[sel].en);update()});
   update();top0();
 }
+
+/* ---------- Sam the fox (Pip's friend in the listening conversations) ---------- */
+function fox(mood='hi',size=72){
+  const eyes=mood==='happy'
+    ?`<path d="M21 26q4-4 8 0M37 26q4-4 8 0" stroke="${C.dk}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+    :`<circle cx="25" cy="25" r="3.8" fill="${C.dk}"/><circle cx="41" cy="25" r="3.8" fill="${C.dk}"/><circle cx="26.3" cy="23.6" r="1.3" fill="#fff"/><circle cx="42.3" cy="23.6" r="1.3" fill="#fff"/>`;
+  return `<svg class="fox" viewBox="0 0 66 70" width="${size}" height="${Math.round(size*70/66)}" aria-hidden="true">
+   <path d="M45 60Q66 58 61 36Q58 47 46 50Z" fill="${C.org}"/><path d="M61 36Q63 42 60 47Q57 44 58 39Z" fill="#fff"/>
+   <ellipse cx="33" cy="53" rx="16" ry="15" fill="${C.org}"/><ellipse cx="33" cy="56" rx="9.5" ry="10.5" fill="#fff3e6"/>
+   <path d="M10 22L15 3L27 14Q33 12 39 14L51 3L56 22Q56 39 33 45Q10 39 10 22Z" fill="${C.org}"/>
+   <path d="M15.5 8L18 17L23 13.5Z" fill="#ffd2b0"/><path d="M50.5 8L48 17L43 13.5Z" fill="#ffd2b0"/>
+   <path d="M15 29Q33 25 51 29Q46 43 33 45Q20 43 15 29Z" fill="#fff"/>
+   ${eyes}
+   <ellipse cx="33" cy="33" rx="3.4" ry="2.5" fill="${C.dk}"/>
+   <path d="M29.5 37.5q3.5 3.2 7 0" stroke="${C.dk}" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <ellipse cx="26" cy="68" rx="5" ry="2.5" fill="#8a4b22"/><ellipse cx="40" cy="68" rx="5" ry="2.5" fill="#8a4b22"/>
+  </svg>`;
+}
+
+/* ---------- Listening: Pip & Sam conversations (pre-recorded audio in audio/uN-g.mp3 and audio/uN-b.mp3) ---------- */
+const LISTEN={"u1":{"title":"Weekend plans","lines":[["s","Hi, Pip! What do you usually do on Saturdays?","Olá, Pip! O que fazes normalmente aos sábados?"],["p","I usually go cycling in the morning. I love it!","Normalmente ando de bicicleta de manhã. Adoro!"],["s","Cool! I don't like cycling. I prefer music.","Fixe! Não gosto de andar de bicicleta. Prefiro música."],["p","Do you play an instrument?","Tocas algum instrumento?"],["s","Yes, I play the guitar. I practise every day after school.","Sim, toco guitarra. Pratico todos os dias depois da escola."],["p","Every day? Wow! I only play video games on Sundays.","Todos os dias? Uau! Eu só jogo videojogos aos domingos."],["s","How do you feel after school?","Como te sentes depois da escola?"],["p","I'm often stressed, but cycling makes me relaxed.","Muitas vezes sinto-me em stress, mas andar de bicicleta acalma-me."],["s","Music makes me calm. Do you want to visit the museum with me tomorrow?","A música acalma-me. Queres visitar o museu comigo amanhã?"],["p","Yes, great idea! What time?","Sim, boa ideia! A que horas?"],["s","At ten o'clock. See you there!","Às dez horas. Até lá!"]],"qs":[{"q":"What does Pip usually do on Saturday mornings?","pt":"O que faz Pip normalmente ao sábado de manhã?","o":["goes cycling","plays video games","goes shopping"],"a":0,"l":[1]},{"q":"What instrument does Sam play?","pt":"Que instrumento toca Sam?","o":["the guitar","the piano","the drums"],"a":0,"l":[4]},{"q":"How often does Sam practise?","pt":"Com que frequência pratica Sam?","o":["every day","on Sundays","once a week"],"a":0,"l":[4]},{"q":"When does Pip play video games?","pt":"Quando joga Pip videojogos?","o":["on Sundays","every day","after school"],"a":0,"l":[5]},{"q":"Where do Pip and Sam want to go tomorrow?","pt":"Aonde querem ir Pip e Sam amanhã?","o":["to the museum","to the cinema","to the park"],"a":0,"l":[8]},{"q":"What time do they meet?","pt":"A que horas se encontram?","o":["at ten o'clock","at eleven o'clock","at half past ten"],"a":0,"l":[10]}],"times":{"g":[[0.35,3.59],[4.34,7.37],[8.12,11.56],[12.31,13.93],[14.68,19.03],[19.78,23.32],[24.07,26.35],[27.1,30.01],[30.76,35.47],[36.22,38.2],[38.95,41.39]],"b":[[0.35,2.95],[3.7,7.18],[7.93,10.81],[11.56,13.46],[14.21,17.94],[18.69,22.87],[23.62,25.39],[26.14,29.64],[30.39,34.42],[35.17,37.76],[38.51,40.4]]}},"u2":{"title":"A difficult exam","lines":[["s","Pip, what's your favourite subject?","Pip, qual é a tua disciplina preferida?"],["p","I love geography! We're doing a project about islands.","Adoro geografia! Estamos a fazer um projeto sobre ilhas."],["s","I like geography too, but I hate maths.","Também gosto de geografia, mas detesto matemática."],["p","Why?","Porquê?"],["s","Because we have an exam on Friday, and it's really difficult.","Porque temos um teste na sexta-feira, e é mesmo difícil."],["p","Do you have to study this weekend?","Tens de estudar este fim de semana?"],["s","Yes, I have to study on Saturday. I mustn't fail!","Sim, tenho de estudar no sábado. Não posso ter negativa!"],["p","I can help you. Maths is easy for me.","Eu posso ajudar-te. Matemática é fácil para mim."],["s","Really? That's great, Pip! What time?","A sério? Que bom, Pip! A que horas?"],["p","At half past ten, in the library.","Às dez e meia, na biblioteca."]],"qs":[{"q":"What's Pip's favourite subject?","pt":"Qual é a disciplina preferida de Pip?","o":["geography","maths","history"],"a":0,"l":[1]},{"q":"What is Pip's project about?","pt":"Sobre o que é o projeto de Pip?","o":["islands","rivers","mountains"],"a":0,"l":[1]},{"q":"Which subject does Sam hate?","pt":"Que disciplina detesta Sam?","o":["maths","geography","art"],"a":0,"l":[2]},{"q":"When is Sam's exam?","pt":"Quando é o teste de Sam?","o":["on Friday","on Saturday","on Monday"],"a":0,"l":[4]},{"q":"What time do they meet on Saturday?","pt":"A que horas se encontram no sábado?","o":["at half past ten","at half past two","at ten o'clock"],"a":0,"l":[9]},{"q":"Where do they meet?","pt":"Onde se encontram?","o":["in the library","in the classroom","in the park"],"a":0,"l":[9]}],"times":{"g":[[0.35,2.68],[3.43,6.77],[7.52,10.7],[11.45,12.33],[13.08,17.43],[18.18,20.23],[20.98,24.92],[25.67,28.02],[28.77,31.52],[32.27,34.45]],"b":[[0.35,2.53],[3.28,7.39],[8.14,10.75],[11.5,12.35],[13.1,16.62],[17.37,19.87],[20.62,23.86],[24.61,27.62],[28.37,30.54],[31.29,34.04]]}},"u3":{"title":"Pip's new flat","lines":[["s","Pip, I love your new flat! It's very modern.","Pip, adoro o teu apartamento novo! É muito moderno."],["p","Come and see my bedroom.","Anda ver o meu quarto."],["s","Wow, it's really tidy!","Uau, está mesmo arrumado!"],["p","Yes, and it's quiet. There's a big window next to my bed.","Sim, e é sossegado. Há uma janela grande ao lado da minha cama."],["s","Is there a desk?","Há uma secretária?"],["p","Yes, there's a desk between the bookcase and the lamp.","Sim, há uma secretária entre a estante e o candeeiro."],["s","And where's your cat?","E onde está o teu gato?"],["p","Under the bed! He likes it there.","Debaixo da cama! Ele gosta de estar ali."],["s","Oh no! Where's my phone?","Oh não! Onde está o meu telemóvel?"],["p","It's on the sofa, in the living room.","Está no sofá, na sala."]],"qs":[{"q":"What is Pip's new flat like?","pt":"Como é o apartamento novo de Pip?","o":["modern","old","noisy"],"a":0,"l":[0]},{"q":"What is Pip's bedroom like?","pt":"Como é o quarto de Pip?","o":["tidy and quiet","untidy and noisy","dirty and small"],"a":0,"l":[2,3]},{"q":"What is next to Pip's bed?","pt":"O que está ao lado da cama de Pip?","o":["a big window","a desk","a lamp"],"a":0,"l":[3]},{"q":"Where's the desk?","pt":"Onde está a secretária?","o":["between the bookcase and the lamp","under the window","next to the sofa"],"a":0,"l":[5]},{"q":"Where's the cat?","pt":"Onde está o gato?","o":["under the bed","on the sofa","in the kitchen"],"a":0,"l":[7]},{"q":"Where's Sam's phone?","pt":"Onde está o telemóvel de Sam?","o":["on the sofa","under the bed","in the bedroom"],"a":0,"l":[9]}],"times":{"g":[[0.35,3.68],[4.43,6.07],[6.82,8.8],[9.55,13.1],[13.85,15.36],[16.11,18.95],[19.7,21.7],[22.45,24.37],[25.12,27.17],[27.92,30.12]],"b":[[0.35,2.87],[3.62,5.64],[6.39,8.1],[8.85,12.9],[13.65,15.04],[15.79,19.42],[20.17,21.72],[22.47,24.86],[25.61,27.41],[28.16,30.84]]}},"u4":{"title":"Holiday stories","lines":[["s","Hi, Pip! How was your holiday?","Olá, Pip! Como foram as tuas férias?"],["p","It was great! I went to London with my family.","Foram ótimas! Fui a Londres com a minha família."],["s","Did you go by plane?","Foram de avião?"],["p","Yes, we did. The flight was only two hours.","Sim. O voo só demorou duas horas."],["s","What did you do there?","O que fizeste lá?"],["p","We visited an art gallery and we saw the sights.","Visitámos uma galeria de arte e vimos os monumentos."],["s","Did you travel on the underground?","Andaste de metro?"],["p","Yes, every day, because it's fast.","Sim, todos os dias, porque é rápido."],["s","I stayed at home, but I went camping with my cousins for two days.","Eu fiquei em casa, mas fui acampar com os meus primos durante dois dias."],["p","Camping? Did you sleep in a tent?","Acampar? Dormiste numa tenda?"],["s","Yes! It rained, so my sleeping bag was wet!","Sim! Choveu, por isso o meu saco-cama ficou molhado!"]],"qs":[{"q":"Where did Pip go on holiday?","pt":"Aonde foi Pip de férias?","o":["to London","to Paris","to Lisbon"],"a":0,"l":[1]},{"q":"How did Pip travel to London?","pt":"Como viajou Pip para Londres?","o":["by plane","by train","by car"],"a":0,"l":[2,3]},{"q":"How long was the flight?","pt":"Quanto tempo demorou o voo?","o":["two hours","five hours","ten hours"],"a":0,"l":[3]},{"q":"How did Pip travel around London?","pt":"Como andou Pip em Londres?","o":["on the underground","by bus","by taxi"],"a":0,"l":[6,7]},{"q":"Who did Sam go camping with?","pt":"Com quem foi Sam acampar?","o":["cousins","school friends","parents"],"a":0,"l":[8]},{"q":"Why was Sam's sleeping bag wet?","pt":"Porque é que o saco-cama de Sam estava molhado?","o":["because it rained","because it fell in a lake","because the tent was broken"],"a":0,"l":[10]}],"times":{"g":[[0.35,2.74],[3.49,6.16],[6.91,8.78],[9.53,12.18],[12.93,14.49],[15.24,17.97],[18.72,21.47],[22.22,24.5],[25.25,29.84],[30.59,32.61],[33.36,36.97]],"b":[[0.35,2.27],[3.02,6.35],[7.1,8.7],[9.45,12.86],[13.61,15.02],[15.77,19.1],[19.85,21.98],[22.73,25.53],[26.28,29.99],[30.74,33.19],[33.94,36.74]]}},"u5":{"title":"At the shops","lines":[["p","Look, Sam! These trainers are perfect for PE.","Olha, Sam! Estes ténis são perfeitos para educação física."],["s","How much are they?","Quanto custam?"],["p","Forty euros. That's a lot of money.","Quarenta euros. É muito dinheiro."],["s","Look at those trainers over there. They're only twenty euros.","Olha aqueles ténis ali. Só custam vinte euros."],["p","Good idea! And I need a new wallet too.","Boa ideia! E também preciso de uma carteira nova."],["s","Why do you need a wallet?","Para que precisas de uma carteira?"],["p","My old wallet is broken. And it's empty!","A minha carteira velha está estragada. E está vazia!"],["s","Ha ha! How much money have you got?","Ah ah! Quanto dinheiro tens?"],["p","I've got thirty euros.","Tenho trinta euros."],["s","The wallet is fifteen euros. You can't buy both.","A carteira custa quinze euros. Não podes comprar as duas coisas."],["p","OK. I'll buy the trainers today, and the wallet next month.","Está bem. Compro os ténis hoje e a carteira no próximo mês."]],"qs":[{"q":"How much are the first trainers?","pt":"Quanto custam os primeiros ténis?","o":["forty euros","twenty euros","thirty euros"],"a":0,"l":[2]},{"q":"How much are the trainers over there?","pt":"Quanto custam os ténis que estão ali?","o":["twenty euros","forty euros","fifteen euros"],"a":0,"l":[3]},{"q":"Why does Pip need a new wallet?","pt":"Porque precisa Pip de uma carteira nova?","o":["the old one is broken","the old one is lost","the old one is dirty"],"a":0,"l":[6]},{"q":"How much money has Pip got?","pt":"Quanto dinheiro tem Pip?","o":["thirty euros","twenty euros","forty euros"],"a":0,"l":[8]},{"q":"What does Pip buy today?","pt":"O que compra Pip hoje?","o":["the trainers","the wallet","the trainers and the wallet"],"a":0,"l":[10]}],"times":{"g":[[0.35,3.1],[3.85,5.41],[6.16,8.34],[9.09,13.35],[14.1,16.53],[17.28,18.97],[19.72,22.51],[23.26,25.87],[26.62,28.37],[29.12,32.87],[33.62,36.99]],"b":[[0.35,3.7],[4.45,5.86],[6.61,9.47],[10.22,13.78],[14.53,17.64],[18.39,19.99],[20.74,23.99],[24.74,27.02],[27.77,29.71],[30.46,33.6],[34.35,38.7]]}},"u6":{"title":"Let's go out!","lines":[["s","Pip, have you ever been to a concert?","Pip, já foste a um concerto?"],["p","No, I haven't. But I've been to the circus.","Não, nunca fui. Mas já fui ao circo."],["s","There's a pop concert in the park on Saturday. Do you want to come?","Há um concerto pop no parque no sábado. Queres vir?"],["p","I'm not sure. I don't really like pop. I prefer jazz.","Não sei. Não gosto muito de pop. Prefiro jazz."],["s","Jazz? Really? Have you ever seen a comedy show?","Jazz? A sério? Já viste algum espetáculo de comédia?"],["p","Yes, I have. I love comedy!","Sim, já vi. Adoro comédia!"],["s","There's a comedy festival in town next week. The tickets don't cost much.","Há um festival de comédia na cidade na próxima semana. Os bilhetes não custam muito."],["p","Great! Let's go. Can we eat something there?","Boa! Vamos. Podemos comer alguma coisa lá?"],["s","Yes, there's a food festival next to it, with a lot of different food.","Sim, há um festival de comida ao lado, com muita comida diferente."],["p","Perfect! I'll bring a few euros for snacks.","Perfeito! Levo alguns euros para os lanches."]],"qs":[{"q":"Has Pip ever been to a concert?","pt":"Pip já foi a algum concerto?","o":["No, never","Yes, once","Yes, many times"],"a":0,"l":[1]},{"q":"Where has Pip been?","pt":"Onde é que Pip já foi?","o":["to the circus","to the opera","to an exhibition"],"a":0,"l":[1]},{"q":"What kind of music does Pip prefer?","pt":"Que tipo de música prefere Pip?","o":["jazz","pop","rock"],"a":0,"l":[3]},{"q":"Where do Pip and Sam decide to go?","pt":"Aonde decidem ir Pip e Sam?","o":["to a comedy festival","to a pop concert","to the circus"],"a":0,"l":[6,7]},{"q":"What is next to the comedy festival?","pt":"O que há ao lado do festival de comédia?","o":["a food festival","a cinema","a park"],"a":0,"l":[8]}],"times":{"g":[[0.35,2.87],[3.62,6.22],[6.97,11.47],[12.22,15.46],[16.21,19.78],[20.53,22.57],[23.32,28.94],[29.69,32.18],[32.93,37.71],[38.46,40.98]],"b":[[0.35,2.57],[3.32,6.52],[7.27,11.02],[11.77,15.74],[16.49,19.29],[20.04,22.6],[23.35,27.95],[28.7,31.8],[32.55,36.52],[37.27,40.21]]}},"u7":{"title":"Tablet trouble","lines":[["p","Sam, can you help me? My tablet isn't working.","Sam, podes ajudar-me? O meu tablet não está a funcionar."],["s","What's wrong with it?","O que é que ele tem?"],["p","The screen is black. I tapped it, but nothing happened.","O ecrã está preto. Toquei no ecrã, mas não aconteceu nada."],["s","Maybe the battery is empty. Where's your charger?","Se calhar a bateria está vazia. Onde está o teu carregador?"],["p","It's in my backpack. Here it is.","Está na minha mochila. Aqui está."],["s","Let's wait a few minutes. Look! It's working now.","Vamos esperar uns minutos. Olha! Já está a funcionar."],["p","Great! Now I can download the new game.","Boa! Agora posso descarregar o jogo novo."],["s","First, you need to connect to the wi-fi. Do you remember the password?","Primeiro, tens de te ligar ao wi-fi. Lembras-te da palavra-passe?"],["p","Yes. It's written on a paper next to the printer.","Sim. Está escrita num papel ao lado da impressora."],["s","Wow, that was quick! You use technology really well.","Uau, foi rápido! Usas a tecnologia mesmo bem."]],"qs":[{"q":"What's the problem with Pip's tablet?","pt":"Qual é o problema do tablet de Pip?","o":["the screen is black","the speakers are broken","the keyboard doesn't work"],"a":0,"l":[2]},{"q":"What does Sam think?","pt":"O que pensa Sam?","o":["the battery is empty","the screen is broken","the wi-fi is slow"],"a":0,"l":[3]},{"q":"Where is the charger?","pt":"Onde está o carregador?","o":["in the backpack","on the desk","next to the printer"],"a":0,"l":[4]},{"q":"What does Pip want to do?","pt":"O que quer Pip fazer?","o":["download a new game","send a text","watch videos"],"a":0,"l":[6]},{"q":"Where is the wi-fi password written?","pt":"Onde está escrita a palavra-passe do wi-fi?","o":["on a paper next to the printer","on the tablet","in a book"],"a":0,"l":[8]}],"times":{"g":[[0.35,3.49],[4.24,5.75],[6.5,9.55],[10.3,13.95],[14.7,16.88],[17.63,21.1],[21.85,24.22],[24.97,29.62],[30.37,33.04],[33.79,37.48]],"b":[[0.35,3.87],[4.62,6.09],[6.84,10.66],[11.41,14.53],[15.28,17.92],[18.67,21.51],[22.26,25.01],[25.76,29.86],[30.61,34.13],[34.88,37.93]]}},"u8":{"title":"Feeling ill","lines":[["s","Hi, Pip. You don't look well. What's the matter?","Olá, Pip. Não tens bom aspeto. O que se passa?"],["p","I've got a sore throat and a headache.","Tenho dores de garganta e dores de cabeça."],["s","Oh no! Have you got a cold?","Oh não! Tens uma constipação?"],["p","I think so. And I've got a bit of a cough too.","Acho que sim. E também tenho um pouco de tosse."],["s","You should go home and rest.","Devias ir para casa descansar."],["p","But I have a football match this afternoon!","Mas tenho um jogo de futebol esta tarde!"],["s","You shouldn't play today. You're too ill.","Não devias jogar hoje. Estás demasiado doente."],["p","You're right. Can you come to the chemist with me?","Tens razão. Podes ir comigo à farmácia?"],["s","Of course. And you should drink a lot of water.","Claro. E devias beber muita água."],["p","Good idea. I hope I'm better tomorrow.","Boa ideia. Espero estar melhor amanhã."]],"qs":[{"q":"What's the matter with Pip?","pt":"O que tem Pip?","o":["a sore throat and a headache","a stomach ache and a toothache","a broken bone"],"a":0,"l":[1]},{"q":"What else has Pip got?","pt":"Que mais tem Pip?","o":["a bit of a cough","a sore knee","a backache"],"a":0,"l":[3]},{"q":"What should Pip do first?","pt":"O que deve Pip fazer primeiro?","o":["go home and rest","play football","go to school"],"a":0,"l":[4]},{"q":"What has Pip got this afternoon?","pt":"O que tem Pip esta tarde?","o":["a football match","a maths exam","a concert"],"a":0,"l":[5]},{"q":"Where do Pip and Sam go?","pt":"Aonde vão Pip e Sam?","o":["to the chemist","to the hospital","to the dentist"],"a":0,"l":[7,8]}],"times":{"g":[[0.35,3.57],[4.32,6.56],[7.31,9.57],[10.32,12.93],[13.68,16.0],[16.75,19.18],[19.93,22.75],[23.5,25.99],[26.74,30.01],[30.76,33.17]],"b":[[0.35,3.04],[3.79,6.54],[7.29,9.21],[9.96,13.18],[13.93,15.72],[16.47,19.55],[20.3,22.62],[23.37,26.27],[27.02,29.6],[30.35,33.36]]}},"u9":{"title":"Summer plans","lines":[["s","Pip, what are you going to do this summer?","Pip, o que vais fazer este verão?"],["p","I'm going to visit an island with my family.","Vou visitar uma ilha com a minha família."],["s","Wow! What's it like?","Uau! Como é?"],["p","There's a big mountain, a lake and a beautiful waterfall.","Há uma montanha grande, um lago e uma cascata linda."],["s","Can you swim in the lake?","Pode-se nadar no lago?"],["p","No, you aren't allowed to swim there. But you can swim in the ocean.","Não, não é permitido nadar lá. Mas pode-se nadar no oceano."],["s","I'm going to stay with my grandparents. They're farmers.","Eu vou ficar com os meus avós. Eles são agricultores."],["p","That sounds fun! What do they grow?","Parece divertido! O que é que eles cultivam?"],["s","Apples and potatoes. And there's a lot of wildlife in the woods near the farm.","Maçãs e batatas. E há muitos animais selvagens no bosque perto da quinta."],["p","I think you'll love it!","Acho que vais adorar!"]],"qs":[{"q":"Where is Pip going this summer?","pt":"Aonde vai Pip este verão?","o":["to an island","to a farm","to the desert"],"a":0,"l":[1]},{"q":"What is there on the island?","pt":"O que há na ilha?","o":["a mountain, a lake and a waterfall","a rainforest and a river","a desert and some hills"],"a":0,"l":[3]},{"q":"Can people swim in the lake?","pt":"Pode-se nadar no lago?","o":["No, they aren't allowed","Yes, every day","Only in the morning"],"a":0,"l":[5]},{"q":"Where is Sam going to stay?","pt":"Onde vai Sam ficar?","o":["with grandparents","at a hotel","in a tent"],"a":0,"l":[6]},{"q":"What do Sam's grandparents grow?","pt":"O que cultivam os avós de Sam?","o":["apples and potatoes","oranges and carrots","bananas and tomatoes"],"a":0,"l":[8]}],"times":{"g":[[0.35,2.7],[3.45,6.01],[6.76,8.34],[9.09,12.41],[13.16,15.08],[15.83,19.61],[20.36,24.16],[24.91,27.06],[27.81,33.76],[34.51,35.96]],"b":[[0.35,2.48],[3.23,6.56],[7.31,8.78],[9.53,13.65],[14.4,16.06],[16.81,21.08],[21.83,25.18],[25.93,28.53],[29.28,34.1],[34.85,36.54]]}},"u10":{"title":"Future jobs","lines":[["s","Pip, what do you want to be in the future?","Pip, o que queres ser no futuro?"],["p","I want to be a chef. I love cooking!","Quero ser chef. Adoro cozinhar!"],["s","You're very creative, so I think you'll be a great chef.","Tens muita imaginação, por isso acho que vais cozinhar muito bem."],["p","And you?","E tu?"],["s","I want to be a tour guide. A tour guide is a person who shows tourists a city.","Quero ser guia de turismo. Um guia é uma pessoa que mostra uma cidade aos turistas."],["p","Cool! You're good at languages.","Fixe! Tens jeito para línguas."],["s","Yes, I speak English, Portuguese and a bit of French.","Sim, falo inglês, português e um pouco de francês."],["p","If you study hard, you'll speak five languages!","Se estudares muito, vais falar cinco línguas!"],["s","Ha ha! And if you open a restaurant, I'll bring my tourists there!","Ah ah! E se abrires um restaurante, levo lá os meus turistas!"],["p","It's a deal!","Combinado!"]],"qs":[{"q":"What does Pip want to be?","pt":"O que quer Pip ser?","o":["a chef","a dentist","a writer"],"a":0,"l":[1]},{"q":"Why does Sam think Pip will be a great chef?","pt":"Porque acha Sam que Pip vai cozinhar muito bem?","o":["because Pip is creative","because Pip is polite","because Pip is hard-working"],"a":0,"l":[2]},{"q":"What does Sam want to be?","pt":"O que quer Sam ser?","o":["a tour guide","an actor","a receptionist"],"a":0,"l":[4]},{"q":"What languages does Sam speak?","pt":"Que línguas fala Sam?","o":["English, Portuguese and a bit of French","English and Spanish","only Portuguese"],"a":0,"l":[6]},{"q":"What will Sam do if Pip opens a restaurant?","pt":"O que fará Sam se Pip abrir um restaurante?","o":["bring tourists there","work there","cook there"],"a":0,"l":[8]}],"times":{"g":[[0.35,2.93],[3.68,5.99],[6.74,10.32],[11.07,12.39],[13.14,18.73],[19.48,21.44],[22.19,26.2],[26.95,29.75],[30.5,35.02],[35.77,36.9]],"b":[[0.35,2.55],[3.3,6.26],[7.01,10.02],[10.77,11.82],[12.57,17.3],[18.05,20.25],[21.0,24.09],[24.84,28.3],[29.05,32.65],[33.4,34.64]]}}};
+const LA=new Audio();LA.preload='auto';
+let LSTOP=null,LON=null;
+const stopAudio=()=>{try{LA.pause()}catch(e){}LSTOP=null;LON=null};
+const lver=()=>pipBoy?'b':'g';
+const ltimes=uid=>LISTEN[uid].times[lver()];
+/* play lines a..b of a conversation; onLine(i) is told which line is playing */
+/* the whole file is loaded into memory (blob URL) so jumping to any line works online and offline */
+const LBLOB={};let LERR=null;
+async function lsrc(src){
+  if(LBLOB[src])return LBLOB[src];
+  try{const r=await fetch(src);if(!r.ok)throw 0;return LBLOB[src]=URL.createObjectURL(await r.blob())}catch(e){return src}
+}
+async function lplay(uid,a,b,onLine,onEnd){
+  const t=ltimes(uid),src=`audio/${uid}-${lver()}.mp3`,url=await lsrc(src);
+  if(LA.dataset.src!==src){LA.dataset.src=src;LA.src=url}
+  const go=()=>{LA.currentTime=t[a][0];LSTOP=t[b][1]+.15;LON={uid,onLine,onEnd};LA.play().catch(()=>{})};
+  if(LA.readyState>=1)go();else LA.addEventListener('loadedmetadata',go,{once:true});
+}
+LA.addEventListener('error',()=>{if(LERR)LERR()});
+LA.addEventListener('timeupdate',()=>{
+  if(!LON)return;const t=ltimes(LON.uid),now=LA.currentTime;
+  const i=t.findIndex(([s,e])=>now>=s-.05&&now<=e+.6);if(LON.onLine)LON.onLine(i,now);
+  if(LSTOP!==null&&now>=LSTOP){LA.pause();const f=LON.onEnd;LSTOP=null;LON=null;if(f)f()}
+});
+LA.addEventListener('ended',()=>{if(LON){const f=LON.onEnd;LON=null;LSTOP=null;if(f)f()}});
+const ICPLAY=`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>`;
+const ICPAUSE=`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1.2" fill="currentColor"/><rect x="14" y="4.5" width="4.5" height="15" rx="1.2" fill="currentColor"/></svg>`;
+const who=w=>w==='p'?'Pip':'Sam';
+const avatar=(w,s=34,m='hi')=>w==='p'?pip(m,s):fox(m,s);
+
+function listenIntro(){
+  const s=S.sec,L=s.listen,uid=S.unit.id,lines=L.lines;
+  let showT=false,showP=false,heard=store.get('heard',{})[uid]||false,playing=false;
+  app.innerHTML=`
+  <button class="back" id="bk" style="align-self:flex-start">← Voltar</button>
+  <div class="card">
+    <div class="lhead"><span class="duo">${pip('hi',52)}${fox('hi',52)}</span><div class="head" style="flex:1;min-width:0"><p class="sub">Listening</p><h2>${L.title}</h2></div></div>
+    <p style="margin:0">Ouve a conversa entre <b>Pip</b> e <b>Sam</b>, ${pipBoy?'uma raposa':'um raposo'}. Depois respondes a <b>${s.qs.length} perguntas</b>.<br><span class="sub">Podes ouvir as vezes que quiseres.</span></p>
+    <div class="player"><button class="playbtn" id="pl">${ICPLAY}<span>Ouvir a conversa</span></button><div class="pbar"><span id="pbf"></span></div></div>
+    <div class="ltoggles"><button class="helpbtn" id="tt">Mostrar o texto</button><button class="helpbtn" id="tr">Mostrar a tradução</button></div>
+    <div class="chat" id="chat">${lines.map(([w,en,pt],i)=>`<button class="bub ${w}" data-i="${i}" aria-label="Ouvir ${who(w)}">${avatar(w)}<span class="bt"><b>${who(w)}</b><span class="len">${esc(en)}</span><span class="dots3" aria-hidden="true"><i></i><i></i><i></i></span><span class="lpt">${esc(pt)}</span></span></button>`).join('')}</div>
+    <p class="sub" style="margin:0;text-align:center">Toca numa fala para a ouvir outra vez.</p>
+    <button class="big" id="go">Responder às perguntas</button>
+    <p class="sub" id="gonote" style="margin:0;text-align:center">${heard?'':'Primeiro, ouve a conversa até ao fim.'}</p>
+  </div>`;
+  const chat=$('#chat'),bubs=[...chat.querySelectorAll('.bub')],pl=$('#pl'),T=ltimes(uid),total=T[T.length-1][1];
+  const setGo=()=>{$('#go').disabled=!heard;$('#gonote').textContent=heard?'':'Primeiro, ouve a conversa até ao fim.'};
+  const mark=i=>bubs.forEach((b,k)=>b.classList.toggle('now',k===i));
+  const setBtn=on=>{playing=on;pl.innerHTML=(on?ICPAUSE:ICPLAY)+`<span>${on?'Pausa':'Ouvir a conversa'}</span>`};
+  const onLine=(i,now)=>{mark(i);$('#pbf').style.width=Math.min(100,now/total*100)+'%';if(i>=0&&playing){const b=bubs[i];if(b&&!b.dataset.seen){b.dataset.seen=1;b.scrollIntoView({block:'nearest',behavior:'smooth'})}}};
+  setGo();
+  pl.onclick=()=>{
+    if(playing){LA.pause();setBtn(false);return}
+    setBtn(true);bubs.forEach(b=>delete b.dataset.seen);
+    lplay(uid,0,lines.length-1,onLine,()=>{setBtn(false);mark(-1);$('#pbf').style.width='100%';heard=true;const h=store.get('heard',{});h[uid]=true;store.set('heard',h);setGo()});
+  };
+  bubs.forEach((b,i)=>b.onclick=()=>{setBtn(false);playing=false;lplay(uid,i,i,j=>mark(j),()=>mark(-1))});
+  $('#tt').onclick=()=>{showT=!showT;chat.classList.toggle('showtext',showT);$('#tt').textContent=showT?'Esconder o texto':'Mostrar o texto'};
+  $('#tr').onclick=()=>{showP=!showP;chat.classList.toggle('showpt',showP);$('#tr').textContent=showP?'Esconder a tradução':'Mostrar a tradução'};
+  LERR=()=>{setBtn(false);$('#gonote').innerHTML='<span class="warn">Não foi possível tocar o áudio. Abre a app uma vez com internet para o descarregar.</span>';heard=true;$('#go').disabled=false};
+  $('#bk').onclick=()=>{stopAudio();unitMenu(S.unit.id)};
+  $('#go').onclick=()=>{stopAudio();quizStart()};
+  top0();
+}
+/* the explanation after a listening question shows the lines that answer it */
+const listenEx=(L,q)=>q.l.map(i=>`<span class="lq"><b>${who(L.lines[i][0])}:</b> “${esc(L.lines[i][1])}”</span>`).join('');
+
+/* ---------- Vocabulary: learn the words, then listen & choose, meaning, spelling ---------- */
+function vocabStart(){
+  const u=S.unit,pool=vocab(u,null,80),words=pool.slice(0,8);
+  let i=0;
+  const card=()=>{
+    const w=words[i],ic=ICONS[w.en.toLowerCase()];
+    app.innerHTML=`
+    <div class="top"><button class="back" id="bk">← Sair</button><div class="dots">${words.map((_,k)=>`<span class="dot ${k<i?'ok':''} ${k===i?'now':''}"></span>`).join('')}</div></div>
+    <div class="card pop vcard">
+      <p class="sub">Aprende as palavras · ${i+1} de ${words.length}</p>
+      ${ic?`<div class="bigpic">${pic(w.en.toLowerCase())}</div>`:''}
+      <div class="vword"><span>${esc(w.en)}</span><button class="say" id="sp" aria-label="Ouvir">${SPK}</button></div>
+      <p class="vpt">${esc(w.pt)}</p>
+      <div class="row" style="width:100%">
+        <button class="big" id="nx">${i<words.length-1?'Próxima palavra':'Vamos praticar!'}</button>
+        ${i===0?`<button class="big alt" id="skip">Já sei, quero praticar</button>`:''}
+      </div>
+    </div>`;
+    $('#bk').onclick=()=>unitMenu(u.id);
+    $('#sp').onclick=()=>speak(w.en);
+    setTimeout(()=>{if(app.querySelector('.vcard'))speak(w.en)},250);
+    const prac=()=>{S.list=vocabQs(words,pool);quizStart()};
+    $('#nx').onclick=()=>{i++;i<words.length?card():prac()};
+    const sk=$('#skip');if(sk)sk.onclick=prac;
+    top0();
+  };
+  card();
+}
+function vocabQs(words,pool){
+  return shuffle(words.map((w,i)=>{
+    const others=shuffle(pool.filter(p=>p!==w)).slice(0,2),ex=`<b>${esc(w.en)}</b> = ${esc(w.pt)}`,from=S.sec;
+    const canSpell=/^[a-z]{3,7}$/i.test(w.en),t=i%3;
+    if(t===2&&canSpell)return {type:'order',sp:1,lw:w.en,q:'Ouve e forma a palavra com as letras.',pt:`Quer dizer "${esc(w.pt)}". Toca nas letras pela ordem certa.`,a:w.en.split(''),ex,from};
+    if(t===1)return {q:`What does <b>${esc(w.en)}</b> mean?`,pt:`O que quer dizer "${esc(w.en)}" em português?`,o:[w.pt,...others.map(o=>o.pt)].map(esc),a:0,ex,from};
+    return {lw:w.en,q:'Ouve e escolhe a palavra certa.',pt:'Toca no altifalante para ouvir outra vez.',o:[w.en,...others.map(o=>o.en)].map(esc),a:0,ex,from};
+  }));
+}
+
+/* ---------- streak (with a shield so one missed day doesn't break it) ---------- */
+const dayNum=d=>Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(2020,0,1))/864e5);
+let STK=store.get('streak',null)||{last:null,count:0,best:0,shields:1};
+const saveStk=()=>store.set('streak',STK);
+function streakNow(){ // what the streak is worth today (before practising)
+  if(STK.last===null)return {count:0,today:false};
+  const gap=dayNum(new Date())-STK.last;
+  if(gap===0)return {count:STK.count,today:true};
+  if(gap===1||(gap===2&&STK.shields>0))return {count:STK.count,today:false,risk:gap===2};
+  return {count:0,today:false,lost:STK.count>1};
+}
+function markPractice(){
+  const d=dayNum(new Date()),gap=STK.last===null?99:d-STK.last;
+  if(gap===0)return;
+  if(gap===1)STK.count++;
+  else if(gap===2&&STK.shields>0){STK.shields--;STK.count++;toast(`${shieldSvg(26)}<span>Usaste um escudo! A tua sequência continua.</span>`)}
+  else STK.count=1;
+  STK.last=d;STK.best=Math.max(STK.best||0,STK.count);
+  if(STK.count%7===0){STK.shields=Math.min(2,STK.shields+1);addCoins(5);toast(`${flameSvg(26)}<span><b>${STK.count} dias seguidos!</b> Ganhaste 5 moedas e um escudo.</span>`)}
+  saveStk();
+}
+const flameSvg=(s=24,on=true)=>`<svg viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true" style="flex:0 0 auto"><path d="M16 2C17 9 25 12 25 20a9 9 0 0 1-18 0c0-5 3-7 4-11 2 3 2 5 4 6 1-4 0-9 1-13z" fill="${on?C.org:'#b8c2c9'}"/><path d="M16 15c1 3 5 4 5 8a5 5 0 0 1-10 0c0-3 2-4 2-6 1 1 2 2 3 2 0-1 0-3 0-4z" fill="${on?C.yel:'#dde3e7'}"/></svg>`;
+const shieldSvg=(s=20)=>`<svg viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true" style="flex:0 0 auto"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z" fill="${C.blue}"/><path d="M16 7l7 2.6V15c0 4.6-3 8-7 9.6z" fill="#8fb4f5"/></svg>`;
+function streakHtml(){
+  const s=streakNow();
+  const msg=s.today?'Já estudaste hoje. Volta amanhã!':s.count?(s.risk?'Ontem não estudaste, mas tens um escudo. Estuda hoje!':'Estuda hoje para continuar!'):'Faz uma atividade hoje para começar!';
+  return `<div class="streak ${s.today?'on':''}">${flameSvg(38,s.today||s.count>0)}
+    <div class="stx"><b>${s.count} ${s.count===1?'dia seguido':'dias seguidos'}</b><span>${msg}</span></div>
+    <span class="shields" aria-label="${STK.shields} escudos">${Array.from({length:STK.shields},()=>shieldSvg(22)).join('')}</span></div>`;
+}
+
+/* ---------- toasts (small messages at the top) ---------- */
+const TQ=[];let tBusy=false;
+function toast(html){TQ.push(html);if(!tBusy)nextToast()}
+function nextToast(){
+  const h=TQ.shift();if(!h){tBusy=false;return}tBusy=true;
+  const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=h;document.body.appendChild(t);
+  setTimeout(()=>t.classList.add('out'),3200);setTimeout(()=>{t.remove();nextToast()},3600);
+}
+
+/* ---------- badges ---------- */
+const bcount=k=>store.get(k,0);
+const binc=k=>store.set(k,bcount(k)+1);
+const sv=()=>Object.entries(starsSaved);
+const BADGES=[
+ {id:'first',n:'Primeiro passo',d:'Acaba a tua primeira atividade.',ic:'star',c:C.grn,ok:()=>sv().some(([,n])=>n>0)},
+ {id:'three',n:'Tudo à primeira',d:'Ganha 3 estrelas numa atividade.',ic:'star',c:C.yel,ok:()=>sv().some(([,n])=>n===3)},
+ {id:'three10',n:'Chuva de estrelas',d:'Ganha 3 estrelas em 10 atividades.',ic:'star',c:C.org,ok:()=>sv().filter(([,n])=>n===3).length>=10},
+ {id:'final',n:'Teste final',d:'Ganha 3 estrelas num Final test.',ic:'key',c:C.pur,ok:()=>sv().some(([k,n])=>k.endsWith(':mix')&&n===3)},
+ {id:'unit',n:'Unidade completa',d:'Faz todas as atividades de uma unidade.',ic:'book',c:C.blue,ok:()=>UNITS.some(u=>isOpen(u)&&u.sections.filter(s=>s.kind!=='write').every(s=>starsSaved[u.id+':'+s.id]>0))},
+ {id:'listen1',n:'Bons ouvidos',d:'Acaba um Listening.',ic:'headphones',c:'#4cc3c9',ok:()=>sv().some(([k,n])=>k.endsWith(':listen')&&n>0)},
+ {id:'listen5',n:'Ouvido de ouro',d:'Ganha 2 ou 3 estrelas em 5 Listenings.',ic:'headphones',c:C.yel,ok:()=>sv().filter(([k,n])=>k.endsWith(':listen')&&n>=2).length>=5},
+ {id:'vocab1',n:'Palavra a palavra',d:'Acaba um Vocabulary.',ic:'pencil',c:C.grn,ok:()=>sv().some(([k,n])=>k.endsWith(':vocab')&&n>0)},
+ {id:'ch5',n:'Desafios vencidos',d:`Domina 5 desafios.`,ic:'puzzle',c:C.pur,ok:()=>bcount('mastertotal')>=5},
+ {id:'ch25',n:'Sem medo de errar',d:'Domina 25 desafios.',ic:'puzzle',c:C.red,ok:()=>bcount('mastertotal')>=25},
+ {id:'write3',n:'Mãos à escrita',d:'Escreve 3 textos.',ic:'paper',c:C.blue,ok:()=>bcount('writetotal')>=3},
+ {id:'streak3',n:'3 dias seguidos',d:'Estuda 3 dias seguidos.',flame:1,c:C.org,ok:()=>(STK.best||0)>=3},
+ {id:'streak7',n:'Uma semana inteira',d:'Estuda 7 dias seguidos.',flame:1,c:C.red,ok:()=>(STK.best||0)>=7},
+ {id:'streak30',n:'Um mês de estudo',d:'Estuda 30 dias seguidos.',flame:1,c:C.pur,ok:()=>(STK.best||0)>=30},
+ {id:'games10',n:'Hora de jogar',d:'Joga 10 jogos de prémio.',ic:'gamepad',c:C.grn,ok:()=>bcount('gamestotal')>=10},
+ {id:'dress1',n:'Primeira roupa',d:`Compra uma roupa no guarda-roupa.`,ic:'bag',c:C.pink,ok:()=>WR.own.length>=1},
+ {id:'dress10',n:'Guarda-roupa cheio',d:'Tem 10 roupas.',ic:'bag',c:C.pur,ok:()=>WR.own.length>=10},
+];
+let BG=store.get('badges',{});
+function checkBadges(){
+  BADGES.forEach(b=>{if(!BG[b.id]&&b.ok()){BG[b.id]=Date.now();toast(`${medal(b,40)}<span><b>Nova medalha!</b> ${b.n}</span>`)}});
+  store.set('badges',BG);
+}
+function medal(b,s=64,got=true){
+  const c=got?b.c:'#c3ccd2',inner=b.flame?flameSvg(30,got):`<svg viewBox="0 0 64 64" width="30" height="30">${ICONS[b.ic]||''}</svg>`;
+  return `<svg viewBox="0 0 64 72" width="${s}" height="${Math.round(s*72/64)}" aria-hidden="true" style="flex:0 0 auto${got?'':';opacity:.55'}">
+   <path d="M18 2h11l5 22H23z" fill="${got?C.blue:'#d5dbe0'}"/><path d="M46 2H35l-5 22h11z" fill="${got?C.red:'#d5dbe0'}"/>
+   <circle cx="32" cy="44" r="25" fill="${c}"/><circle cx="32" cy="44" r="19" fill="#fff" opacity=".92"/>
+   <g transform="translate(17 29)">${inner}</g></svg>`;
+}
+function badgesScreen(back=home){
+  const got=BADGES.filter(b=>BG[b.id]).length;
+  app.innerHTML=`
+  <button class="back" id="bk" style="align-self:flex-start">← Voltar</button>
+  <header class="hero"><div class="head" style="flex:1"><h1>As tuas medalhas</h1><p>Tens <b>${got} de ${BADGES.length}</b> medalhas.</p></div>${pip('happy',80)}</header>
+  <div class="bgrid">${BADGES.map(b=>{const g=!!BG[b.id];return `<div class="bdg ${g?'got':''}">${medal(b,58,g)}<span class="nm">${b.n}</span><span class="pt">${g?'Conseguiste!':b.d}</span></div>`}).join('')}</div>`;
+  $('#bk').onclick=back;
+  top0();
+}
+
+Object.assign(SECICON,{listen:'headphones',vocab:'pencil'});
 
 /* ---------- writing tasks ---------- */
 function writeTask(){
@@ -2537,7 +2820,7 @@ function parentArea(){
     <div class="stat"><b>${tot?Math.round(fir/tot*100)+'%':'—'}</b><span>certas à primeira</span></div>
     <div class="stat"><b>${write.length}</b><span>textos escritos</span></div>
   </div>
-  <p class="sub">Última atividade: ${last} · Desafios ${PG.da} Pip por dominar: <b>${chCount()}</b> · Moedas: <b>${coins}</b> · Roupas ${PG.da} Pip: <b>${WR.own.length} de ${WITEMS.length}</b></p>
+  <p class="sub">Última atividade: ${last} · Desafios ${PG.da} Pip por dominar: <b>${chCount()}</b> · Moedas: <b>${coins}</b> · Roupas ${PG.da} Pip: <b>${WR.own.length} de ${WITEMS.length}</b> · Dias seguidos: <b>${streakNow().count}</b> (melhor: ${STK.best||0}) · Medalhas: <b>${BADGES.filter(b=>BG[b.id]).length} de ${BADGES.length}</b></p>
   <div class="row"><button class="big" id="shr">Partilhar relatório</button><button class="big alt" id="cpy">Copiar relatório</button></div>
   <div id="shmsg"></div>
 
@@ -2580,7 +2863,11 @@ function parentArea(){
   top0();
 }
 
-UNITS.forEach(u=>u.sections.forEach(s=>(s.qs||[]).forEach(q=>{q._k=u.id+'|'+s.id+'|'+qLabel(q);QINDEX[q._k]={q,s,u}})));
+UNITS.forEach(u=>{const L=LISTEN[u.id];
+  u.sections.unshift({id:'vocab',en:'Vocabulary',pt:'Aprende e pratica as palavras da unidade',vocab:true,qs:[]});
+  if(L)u.sections.splice(1,0,{id:'listen',en:'Listening: '+L.title,pt:'Ouve Pip e Sam e responde',listen:L,qs:L.qs.map(q=>({...q,ex:listenEx(L,q)}))});
+});
+UNITS.forEach(u=>u.sections.forEach(s=>(s.listen||s.vocab?[]:s.qs||[]).forEach(q=>{q._k=u.id+'|'+s.id+'|'+qLabel(q);QINDEX[q._k]={q,s,u}})));
 if(!CH){CH={};const byLabel={};Object.entries(QINDEX).forEach(([k,v])=>{byLabel[v.s.en+'§'+qLabel(v.q)]=k});
   history.filter(h=>h.kind==='quiz').forEach(h=>h.items.forEach(i=>{const k=byLabel[i.sec+'§'+i.q];if(!k)return;
     if(!i.first)CH[k]={streak:0,added:h.t,misses:((CH[k]&&CH[k].misses)||0)+1};else if(CH[k]){CH[k].streak++;if(CH[k].streak>=2)delete CH[k]}}));
