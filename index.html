@@ -486,6 +486,51 @@ html.spoton .hero,html.spoton .list{animation:none;transform:none}
 .snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.75;box-shadow:0 0 2px rgba(0,0,0,.15);animation:fall linear infinite}
 @keyframes fall{to{transform:translate(18px,105vh)}}
 @media (prefers-reduced-motion: reduce){.xlights .xb{animation:none}}
+.ltop{display:flex;justify-content:space-between;align-items:center}
+.lesson{gap:16px}
+.ldots{display:flex;gap:6px;justify-content:center;align-items:center}
+.ldots i{width:9px;height:9px;border-radius:5px;background:var(--line);transition:width .2s}
+.ldots i.done{background:var(--green);opacity:.5}
+.ldots i.on{width:26px;background:var(--green)}
+.lstep{display:flex;flex-direction:column;gap:14px;animation:rise .25s ease-out}
+.lstep h3{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0;line-height:1.2}
+.lwhat{margin:0;font-size:1.08rem;line-height:1.5}
+.lfig{display:flex;justify-content:center;color:var(--fg)}
+.lfig svg{width:min(260px,80%);height:auto}
+.lrows{display:flex;flex-direction:column;gap:10px}
+.lrow{display:flex;align-items:center;gap:12px;background:var(--green-soft);border-radius:14px;padding:10px 10px 10px 14px}
+.lrow .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lrow .en{font-size:1.08rem;line-height:1.35}
+.lrow .en b{color:var(--green)}
+.lrow .pt{color:var(--muted);font-size:.93rem;line-height:1.35}
+.lsym{flex:0 0 40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.35rem;color:var(--green)}
+.lmini{flex:0 0 64px;display:grid;place-items:center}
+.lmini svg{width:64px;height:auto}
+.lsay{flex:0 0 38px;height:38px;border-radius:50%;background:var(--green);color:var(--on-green);display:grid;place-items:center}
+.lsay svg{width:18px;height:18px}
+.lwords{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.lwords .w{text-align:left;cursor:pointer}
+.lbox{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:12px 14px;line-height:1.45}
+.lbox>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lbox .bt{font-family:var(--display);font-weight:800}
+.lbox .pip{flex:0 0 auto}
+.ltrick{background:var(--blue-soft)}
+.lwarn{background:var(--try-soft)}
+.lwarn s{opacity:.75}
+.lwi{flex:0 0 30px;height:30px;border-radius:50%;background:var(--try);color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--display)}
+.lform{display:flex;flex-direction:column;gap:8px;align-items:center}
+.formula{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.formula span{padding:7px 12px;border-radius:10px;font-weight:800;font-size:1.15rem;color:#1d2b24;background:#e3e8e5}
+.f-q{background:#d9c8ff!important}.f-did{background:#ffd66b!important}.f-s{background:#a8dcff!important}.f-v{background:#9ee6b8!important}
+.flegend{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:.85rem;color:var(--muted)}
+.flegend span{display:inline-flex;align-items:center;gap:5px}.flegend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.lq{display:flex;flex-direction:column;gap:4px}
+.lqq{margin:0;font-size:1.25rem;font-weight:600;line-height:1.5;font-style:normal}
+.lhow{margin:0}
+.lnav{display:flex;gap:12px;align-items:center}
+.lnav .big{flex:1}
+.lprev{flex:0 0 auto;color:var(--muted);font-weight:700;padding:14px 8px}
+@media (prefers-reduced-motion:reduce){.lstep{animation:none}}
 </style>
 
 </head>
@@ -2276,8 +2321,146 @@ function start(id,onlyList){
 
 const storyHtml=s=>s.story.map(l=>`<p>${l}</p>`).join('');
 
+/* ---------- step-by-step lessons (replace the one-page "Lembra-te" when LESSONS has the section) ---------- */
+const LF={ /* little pictures for the lessons, 120×70 */
+ across:`<rect x="0" y="0" width="48" height="70" rx="6" fill="#7cc47f"/><rect x="72" y="0" width="48" height="70" rx="6" fill="#7cc47f"/><rect x="48" y="0" width="24" height="70" fill="#4aa3df"/><path d="M10 35H98" stroke="#f5b70a" stroke-width="6" stroke-linecap="round"/><path d="M96 25l14 10-14 10z" fill="#f5b70a"/>`,
+ along:`<rect x="0" y="44" width="120" height="20" rx="4" fill="#4aa3df"/><rect x="0" y="62" width="120" height="8" fill="#7cc47f"/><path d="M8 28H98" stroke="#f5b70a" stroke-width="6" stroke-linecap="round"/><path d="M96 18l14 10-14 10z" fill="#f5b70a"/>`,
+ through:`<path d="M18 66Q60-8 102 66Z" fill="#5aa35d"/><path d="M44 66V50Q60 32 76 50V66Z" fill="#26302b"/><path d="M6 57H98" stroke="#f5b70a" stroke-width="6" stroke-linecap="round"/><path d="M96 47l14 10-14 10z" fill="#f5b70a"/>`,
+ around:`<circle cx="60" cy="35" r="15" fill="#7cc47f"/><path d="M60 9A26 26 0 1 1 35 29" stroke="#f5b70a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M26 32l11-13 5 15z" fill="#f5b70a"/>`,
+ fromto:`<circle cx="16" cy="46" r="9" fill="#e76f51"/><circle cx="104" cy="46" r="9" fill="#52a7e0"/><path d="M24 40Q60 4 92 38" stroke="#f5b70a" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M84 38l14 2-4-14z" fill="#f5b70a"/>`,
+ past:`<path d="M6 38H112" stroke="currentColor" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/><path d="M8 38H78" stroke="#f5b70a" stroke-width="8" stroke-linecap="round"/><circle cx="96" cy="38" r="8" fill="#52cc8a"/><text x="42" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">passado</text><text x="96" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">agora</text><text x="42" y="22" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity=".7">já acabou</text>`
+};
+const FKIND={q:'palavra de pergunta',did:'did',s:'quem',v:'verbo normal',r:'resto'};
+const LESSONS={
+'u4|travel':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'Pessoas e viagens',rows:[
+   ['There are lots of <b>passengers</b> waiting for a bus.','Há muitos passageiros à espera de um autocarro.'],
+   ['I would like to be a <b>pilot</b>.','Gostava de ser piloto.'],
+   ["Don't forget your <b>boarding pass</b> when you go to the airport.",'Não te esqueças do cartão de embarque quando fores ao aeroporto.']],
+  trick:'<b>passenger</b> e <b>pilot</b> parecem português: passageiro e piloto!',
+  warn:'<b>flight</b> é a viagem de avião (o voo).'},
+ {t:'Na estrada e na estação',rows:[
+   ['There is a lot of <b>traffic</b> on the <b>motorway</b> today.','Há muito trânsito na autoestrada hoje.'],
+   ['The next train leaves from <b>platform</b> 2.','O próximo comboio parte do cais 2.'],
+   ['A train that goes below the roads is the <b>underground</b>.','Um comboio que anda por baixo das ruas é o metro.']],
+  trick:'<b>underground</b> = <b>under</b> (debaixo) + <b>ground</b> (chão). O comboio anda debaixo do chão!',
+  warn:'<b>platform</b> é o cais onde esperas o comboio. <b>station</b> é a estação toda.'}],
+ check:{q:'You wait for the train on the <span class="gap"></span>.',pt:'Onde esperas pelo comboio?',o:['platform','motorway','flight'],a:0,
+  en:'You wait for the train on the <b>platform</b>.',ept:'Esperas pelo comboio no cais.'}},
+'u4|past':{steps:[
+ {t:'Quando usamos?',fig:'past',what:'O <b>past simple</b> serve para coisas que já <b>acabaram</b>.',rows:[
+   ['yesterday','ontem'],['last year','no ano passado'],['last weekend','no fim de semana passado'],['two hours ago','há duas horas']],
+  trick:'Se vires estas palavras, a frase está no passado!'},
+ {t:'Verbos regulares: + ed',what:'A maioria dos verbos junta <b>-ed</b>.',rows:[
+   ['play → <b>played</b>','jogar'],['visit → <b>visited</b>','visitar'],['arrive → <b>arrived</b>','chegar · acaba em -e: só junta -d'],
+   ['carry → <b>carried</b>','carregar · y passa a ied'],['stop → <b>stopped</b>','parar · dobra a última letra']],
+  trick:'O verbo é igual para todos: I <b>played</b>, she <b>played</b>, they <b>played</b>.',
+  warn:'travel → <b>travelled</b> (com dois l).'},
+ {t:'Verbos irregulares',what:'Estes <b>não</b> levam -ed. Têm de se decorar.',rows:[
+   ['go → <b>went</b>','ir'],['see → <b>saw</b>','ver'],['have → <b>had</b>','ter'],['eat → <b>ate</b>','comer'],
+   ['take → <b>took</b>','apanhar, levar'],['buy → <b>bought</b>','comprar'],['sleep → <b>slept</b>','dormir'],['fly → <b>flew</b>','voar']],
+  trick:'Aprende 3 de cada vez. Toca no altifalante e repete em voz alta.',
+  warn:'<b>be</b> tem duas formas: I / he / she / it <b>was</b> · you / we / they <b>were</b>.'},
+ {t:'Dizer que não',formula:[['We','s'],["didn't",'did'],['go','v'],['swimming.','r']],what:'<b>didn\'t</b> + verbo normal.',rows:[
+   ["We <b>didn't go</b> swimming.",'Não fomos nadar.'],["She <b>didn't like</b> the hotel.",'Ela não gostou do hotel.']],
+  warn:"Depois de <b>didn't</b> o verbo fica normal: <b>didn't go</b>, nunca <s>didn't went</s>."},
+ {t:'Fazer perguntas',formula:[['Did','did'],['you','s'],['go','v'],['on holiday?','r']],what:'<b>Did</b> + quem + verbo normal?',rows:[
+   ['<b>Did</b> you <b>go</b> on holiday in the summer?','Foste de férias no verão?'],['Yes, I <b>did</b>.','Sim, fui.'],["No, I <b>didn't</b>.",'Não, não fui.']],
+  trick:'O <b>did</b> já diz que é passado, por isso o verbo descansa: <b>Did</b> you <b>go</b>?'}],
+ check:{q:'I <span class="gap"></span> to the beach yesterday.',pt:'Escolhe o verbo no passado.',o:['went','goed','go'],a:0,
+  en:'I <b>went</b> to the beach yesterday.',ept:'Ontem fui à praia.'}},
+'u4|connect':{steps:[
+ {t:'As 5 palavras',what:'Servem para ligar duas ideias numa só frase.',rows:[
+   ['<b>and</b>','e · junta mais informação','+'],['<b>or</b>','ou · para escolher','/'],['<b>but</b>','mas · a seguir vem uma coisa diferente','≠'],
+   ['<b>because</b>','porque · diz a razão','←'],['<b>so</b>','por isso · diz o resultado','→']],nosay:0},
+ {t:'and · or · but',rows:[
+   ['I visited Canada with my brother <b>and</b> we stayed with my aunt.','Visitei o Canadá com o meu irmão e ficámos em casa da minha tia.'],
+   ['Did you take the bus <b>or</b> walk today?','Hoje apanhaste o autocarro ou vieste a pé?'],
+   ["I like pizza, <b>but</b> I don't like pasta.",'Gosto de piza, mas não gosto de massa.']],
+  trick:'<b>but</b> traz uma surpresa: a segunda parte é diferente da primeira.'},
+ {t:'because · so',rows:[
+   ["I was cold at night <b>because</b> I didn't bring a jumper.",'Tive frio à noite porque não levei uma camisola.'],
+   ['It was raining, <b>so</b> I took the bus home.','Estava a chover, por isso apanhei o autocarro para casa.']],
+  trick:'<b>because</b> olha para trás: diz <b>porquê</b>.<br><b>so</b> olha para a frente: diz <b>o que aconteceu a seguir</b>.',
+  warn:'<b>so</b> não quer dizer "porque". <b>so</b> = por isso.'}],
+ check:{q:"I didn't like the flight <span class=\"gap\"></span> it was very long.",pt:'Qual palavra dá a razão?',o:['because','so','or'],a:0,
+  en:"I didn't like the flight <b>because</b> it was very long.",ept:'Não gostei do voo porque foi muito longo.'}},
+'u4|hol':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'across · along',what:'<b>across</b> = de um lado para o outro.<br><b>along</b> = ao longo de, sempre ao lado.',rows:[
+   ['I used a boat to get <b>across</b> the river.','Usei um barco para atravessar o rio.','','across'],
+   ['I rode my bike <b>along</b> the road.','Andei de bicicleta ao longo da estrada.','','along']],
+  trick:'<b>across</b> → pensa numa ponte: passas de uma margem para a outra.'},
+ {t:'through · around',what:'<b>through</b> = por dentro: entras de um lado e sais do outro.<br><b>around</b> = à volta de, por vários sítios.',rows:[
+   ['I drive <b>through</b> the forest every day.','Atravesso a floresta de carro todos os dias.','','through'],
+   ['I like travelling <b>around</b> my country.','Gosto de viajar pelo meu país.','','around']],
+  trick:'<b>through</b> → pensa num túnel: entras por um lado e sais pelo outro.',
+  warn:'Ponte, por cima → <b>across</b>. Túnel ou floresta, por dentro → <b>through</b>.'},
+ {t:'from … to',what:'<b>from</b> = de (onde começas).<br><b>to</b> = para (onde chegas).',rows:[
+   ['We flew <b>from</b> Rio de Janeiro <b>to</b> Lima.','Voámos do Rio de Janeiro para Lima.','','fromto'],
+   ['Flying is a popular way to travel <b>from</b> one country <b>to</b> another.','Voar é uma forma popular de viajar de um país para outro.']]}],
+ check:{q:'They are going <span class="gap"></span> the tunnel.',pt:'Entram de um lado e saem do outro.',o:['through','across','along'],a:0,
+  en:'They are going <b>through</b> the tunnel.',ept:'Eles estão a passar pelo túnel.'}},
+'u4|sb-order4':{howto:'Nas perguntas, toca nas palavras pela ordem certa. Se te enganares, toca na palavra para a tirar.',steps:[
+ {t:'Perguntas com palavra de pergunta',formula:[['Where','q'],['did','did'],['you','s'],['go','v'],['?','r']],what:'Palavra de pergunta + <b>did</b> + quem + verbo normal?',rows:[
+   ['<b>Where</b> did you go?','Aonde foste?'],['<b>How</b> did you travel?','Como viajaste?'],
+   ['<b>What</b> food did you eat?','Que comida comeste?'],['<b>Which</b> places did you visit?','Que sítios visitaste?']],
+  trick:'Começa pela palavra de pergunta. O <b>did</b> vem logo a seguir.'},
+ {t:'Perguntas de sim ou não',formula:[['Did','did'],['you','s'],['like','v'],['the holiday?','r']],what:'Sem palavra de pergunta, começa logo com <b>Did</b>.',rows:[
+   ['<b>Did</b> you like the holiday?','Gostaste das férias?'],["Yes, I did. / No, I didn't.",'Sim, gostei. / Não, não gostei.']],
+  warn:'Na pergunta o verbo fica normal: Where did you <b>go</b>? Nunca <s>Where did you went?</s>'}],
+ check:{q:'Where <span class="gap"></span> you go last summer?',pt:'Que palavra vem a seguir a Where?',o:['did','went','were'],a:0,
+  en:'Where <b>did</b> you go last summer?',ept:'Aonde foste no verão passado?'}}
+};
+const plain=h=>h.replace(/<s>.*?<\/s>/g,'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+function lessonWords(s){return [...(s.intro.html||'').matchAll(/<div class="w"><b>(.*?)<\/b><i>(.*?)<\/i><\/div>/g)].map(m=>[m[1],m[2]])}
+function lessonStep(st,s,L){
+  if(st.check){const c=st.check;return `<div class="lstep"><h3>Vamos ver?</h3><p class="lwhat">Uma pergunta rápida. Não conta para as estrelas.</p>
+    <div class="lq"><p class="lqq">${c.q.replace(/(\S+ <span class="gap"><\/span>\S*|\S*<span class="gap"><\/span>\S*)/,'<span style="white-space:nowrap">$1</span>')}</p><p class="sub">${c.pt}</p></div>
+    <div class="opts">${c.o.map((o,k)=>`<button class="opt lopt" data-k="${k}">${o}</button>`).join('')}</div><div id="lfb"></div>
+    ${L.howto?`<p class="sub lhow">${L.howto}</p>`:''}</div>`}
+  const fig=st.fig?`<div class="lfig"><svg viewBox="0 0 120 70" aria-hidden="true">${LF[st.fig]}</svg></div>`:'';
+  const form=st.formula?`<div class="lform"><div class="formula">${st.formula.map(([w,k])=>`<span class="f-${k}">${w}</span>`).join('')}</div>
+    <div class="flegend">${[...new Set(st.formula.map(x=>x[1]))].filter(k=>k!=='r').map(k=>`<span><i class="f-${k}"></i>${FKIND[k]}</span>`).join('')}</div></div>`:'';
+  const words=st.words?`<div class="wgrid lwords">${lessonWords(s).map(([e,p])=>`<button class="w" data-say="${e.replace(/"/g,'&quot;')}"><b>${e}</b><i>${p}</i></button>`).join('')}</div>`:'';
+  const rows=st.rows?`<div class="lrows">${st.rows.map(([e,p,sym,f])=>`<div class="lrow">${f?`<span class="lmini"><svg viewBox="0 0 120 70" aria-hidden="true">${LF[f]}</svg></span>`:sym?`<span class="lsym">${sym}</span>`:''}
+    <span class="tx"><span class="en">${e}</span><span class="pt">${p}</span></span><button class="lsay" data-say="${plain(e).replace(/"/g,'&quot;')}" aria-label="Ouvir">${SPK}</button></div>`).join('')}</div>`:'';
+  return `<div class="lstep"><h3>${st.t}</h3>${fig}${st.what?`<p class="lwhat">${st.what}</p>`:''}${form}${words}${rows}
+    ${st.trick?`<div class="lbox ltrick">${pip('happy',40)}<div><b class="bt">Truque ${PG.da} Pip</b><span>${st.trick}</span></div></div>`:''}
+    ${st.warn?`<div class="lbox lwarn"><span class="lwi">!</span><div><b class="bt">Cuidado!</b><span>${st.warn}</span></div></div>`:''}</div>`;
+}
+function lessonIntro(L){
+  const s=S.sec,steps=[...L.steps,{check:L.check}];let i=0;
+  const draw=()=>{const st=steps[i];
+    app.innerHTML=`
+    <div class="ltop"><button class="back" id="bk">← Voltar</button><button class="back" id="skip">Saltar</button></div>
+    <div class="card lesson">
+      <div class="qrow"><span class="ic big" style="background:var(--yellow-soft)">${secIcon(s)}</span><div style="flex:1;min-width:0" class="head"><p class="sub">Lembra-te</p><h2>${s.en}</h2></div></div>
+      <div class="ldots" aria-label="Passo ${i+1} de ${steps.length}">${steps.map((_,k)=>`<i class="${k===i?'on':k<i?'done':''}"></i>`).join('')}</div>
+      ${lessonStep(st,s,L)}
+      <div class="lnav">${i?'<button class="lprev" id="pv">← Anterior</button>':''}${st.check?'':`<button class="big" id="nx">Seguinte</button>`}</div>
+    </div>`;
+    $('#bk').onclick=()=>unitMenu(S.unit.id);
+    $('#skip').onclick=quizStart;
+    app.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
+    const pv=$('#pv');if(pv)pv.onclick=()=>{i--;draw()};
+    const nx=$('#nx');if(nx)nx.onclick=()=>{i++;draw()};
+    if(st.check){const c=st.check;
+      app.querySelectorAll('.lopt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+        if(k===c.a){chime(true);b.classList.add('right');app.querySelectorAll('.lopt').forEach(x=>x.disabled=true);
+          speak(plain(c.en));
+          $('#lfb').innerHTML=`<div class="fb good pop">${pip('happy',56)}<div><strong>${pick(PRAISE)}</strong><span class="exen">${c.en}</span><span class="expt">(${c.ept})</span></div></div><button class="big" id="go" style="margin-top:14px">Começar</button>`;
+          $('#go').onclick=quizStart;$('#go').scrollIntoView({behavior:'smooth',block:'nearest'});
+        }else{chime(false);b.classList.add('wrong');b.disabled=true;
+          $('#lfb').innerHTML=`<div class="fb again pop">${pip('think',56)}<div><strong>${pick(AGAIN)}</strong></div></div>`}})}
+    top0()};
+  draw();
+}
+
 function intro(){
   const s=S.sec;
+  const L=LESSONS[S.unit.id+'|'+s.id];if(L)return lessonIntro(L);
   app.innerHTML=`
   <button class="back" id="bk" style="align-self:flex-start">← Voltar</button>
   <div class="card">
