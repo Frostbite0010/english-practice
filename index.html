@@ -192,6 +192,11 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .ic.big svg{width:46px;height:46px}
 .sec.unit{padding:18px}
 .sec.unit .en{font-size:1.5rem}
+.sec.unit.isnew{position:relative;overflow:visible;border:3px solid #f5b301;background:linear-gradient(135deg,#fff8dc,#fff);animation:newglow 1.8s ease-in-out infinite}
+.newtag{position:absolute;top:-12px;right:14px;background:#e63946;color:#fff;font-weight:800;font-size:.95rem;letter-spacing:.04em;padding:4px 12px;border-radius:999px;box-shadow:0 3px 8px rgba(230,57,70,.4);transform:rotate(4deg);animation:wiggle 2.4s ease-in-out infinite}
+.newnote{display:flex;align-items:center;gap:10px;font-weight:600;padding:2px 4px}
+@keyframes newglow{0%,100%{box-shadow:0 0 0 0 rgba(245,179,1,.55)}50%{box-shadow:0 0 0 9px rgba(245,179,1,0)}}
+@media (prefers-reduced-motion:reduce){.sec.unit.isnew,.newtag{animation:none}}
 .bigpic{display:flex;justify-content:center;background:var(--blue-soft);border-radius:18px;padding:14px}
 .bigpic svg{width:150px;height:150px}
 .fb{flex-direction:row!important;align-items:flex-start;gap:14px!important}
@@ -1079,7 +1084,7 @@ const UNITS=[
   {l:'5. Termina com o teu nome',fn:t=>/\n\s*[A-Z][a-z]+\s*$/.test(t)||/[.!,]\s+[A-Z][a-z]+\s*$/.test(t)}],
  model:'Hi Eric,\nWould you like to come to a picnic on Saturday in the park? It starts at 12 o\'clock. Can you bring some juice and a ball? Please let me know if you can come.\nThanks,\nMaria'}
 ]},
-{id:'u4',n:'4',title:'Unit 4',name:'Life\'s a journey',locked:true,sections:[
+{id:'u4',n:'4',title:'Unit 4',name:'Life\'s a journey',sections:[
 {id:'travel',ic:'1',en:'Travel and transport',pt:'Viagens e transportes',
  intro:{say:'Boarding pass. Bus stop. Flight. Motorway. Passenger. Petrol station. Pilot. Platform. Station. Traffic. Underground.',
   html:`${words([['boarding pass','cartão de embarque'],['bus stop','paragem de autocarro'],['flight','voo'],['motorway','autoestrada'],['passenger','passageiro'],['petrol station','bomba de gasolina'],['pilot','piloto'],['platform','plataforma / cais'],['station','estação'],['traffic','trânsito'],['underground','metro']])}
@@ -2045,6 +2050,10 @@ Object.assign(SECICON,{travel:'van',past:'calendar',connect:'puzzle',hol:'tent',
 /* ---------- locked units (parents unlock them in the parents' area) ---------- */
 let UNLOCKED=store.get('unlocked',[]);
 const isOpen=u=>!u.locked||UNLOCKED.includes(u.id);
+/* units just opened: shown first on the home screen with a NEW! tag until she opens them */
+const NEWUNITS=['u4'];
+const isNew=u=>NEWUNITS.includes(u.id)&&!store.get('seennew',[]).includes(u.id);
+function seeUnit(id){const s=store.get('seennew',[]);if(!s.includes(id)){s.push(id);store.set('seennew',s)}}
 function setUnlocked(id,on){UNLOCKED=UNLOCKED.filter(x=>x!==id);if(on)UNLOCKED.push(id);store.set('unlocked',UNLOCKED)}
 const TINTS=['var(--green-soft)','var(--yellow-soft)','var(--blue-soft)','var(--pink-soft)'];
 const secIcon=s=>pic(s.kind==='write'?'pencil':SECICON[s.id]||'star');
@@ -2145,10 +2154,11 @@ function home(){
   </div>
   ${pipBoy===null?`<div class="reward gpickcard pop"><p class="label" style="margin:0">Escolhe a tua coruja</p>${genderPick()}</div>`:''}
   <div class="list">
-   ${UNITS.filter(isOpen).map((u,i)=>`<button class="sec unit" data-u="${u.id}">
+   ${[...UNITS.filter(u=>isOpen(u)&&isNew(u)),...UNITS.filter(u=>isOpen(u)&&!isNew(u))].map(u=>{const i=UNITS.indexOf(u),nw=isNew(u);return `${nw?`<div class="newnote">${pip('happy',44)}<span>A <b>${u.title}</b> já está aberta! Vamos começar?</span></div>`:''}<button class="sec unit${nw?' isnew':''}" data-u="${u.id}">
+     ${nw?'<span class="newtag">NEW!</span>':''}
      <span class="ic big" style="background:${TINTS[i%4]}">${pic(UNITICON[u.id])}</span>
      <span class="tx"><span class="pt">${u.title}</span><span class="en">${u.name}</span>
-     ${stars(Math.round(unitStars(u)/(u.sections.length+1)))}</span></button>`).join('')}
+     ${stars(Math.round(unitStars(u)/(u.sections.length+1)))}</span></button>`}).join('')}
   </div>
   <p class="label">Mais</p>
   ${nch?`<button class="xrow" id="pipch">${pip('hi',40)}<span class="tx"><span class="en">Desafios ${PG.da} Pip</span><span class="pt">As perguntas que ainda te custam</span></span><span class="badge">${nch}</span></button>`:''}
@@ -2172,7 +2182,7 @@ function home(){
     <button class="parentbtn" id="par">${pic('lock',20)} Área dos pais</button>
   </div>
   <p class="about"><a href="https://github.com/Frostbite0010/english-practice#readme" target="_blank" rel="noopener">Sobre esta app</a></p>`;
-  app.querySelectorAll('.sec.unit[data-u]').forEach(b=>b.onclick=()=>unitMenu(b.dataset.u));
+  app.querySelectorAll('.sec.unit[data-u]').forEach(b=>b.onclick=()=>{seeUnit(b.dataset.u);unitMenu(b.dataset.u)});
   app.querySelectorAll('.sec.locked').forEach(b=>b.onclick=()=>{
     const u=UNITS.find(x=>x.id===b.dataset.lock);
     $('#lockmsg').innerHTML=`<div class="fb again pop">${pip('think',56)}<div><strong>A ${u.title} ainda está fechada.</strong><span>Ainda não iniciaram esta unidade nas aulas de Inglês. Será aberta assim que iniciarem.</span></div></div>`;
