@@ -495,6 +495,12 @@ html.spoton .hero,html.spoton .list{animation:none;transform:none}
 .lstep{display:flex;flex-direction:column;gap:14px;animation:rise .25s ease-out}
 .lstep h3{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0;line-height:1.2}
 .lwhat{margin:0;font-size:1.08rem;line-height:1.5}
+.lst{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.lst li{position:relative;padding-left:18px;line-height:1.4}
+.lst li::before{content:'';position:absolute;left:3px;top:.62em;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.45}
+.lst b{font-weight:800}
+.lwhat .lst b{color:var(--green)}.ltrick .lst b{color:var(--ball)}.lwarn .lst b{color:var(--try)}
+.lrow .pt br+*{display:block}
 .lfig{display:flex;justify-content:center;color:var(--fg)}
 .lfig svg{width:min(260px,80%);height:auto}
 .lrows{display:flex;flex-direction:column;gap:10px}
@@ -2332,6 +2338,7 @@ const LF={ /* little pictures for the lessons, 120×70 */
  fromto:`<circle cx="16" cy="46" r="9" fill="#e76f51"/><circle cx="104" cy="46" r="9" fill="#52a7e0"/><path d="M24 40Q60 4 92 38" stroke="#f5b70a" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M84 38l14 2-4-14z" fill="#f5b70a"/>`,
  past:`<path d="M6 38H112" stroke="currentColor" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/><path d="M8 38H78" stroke="#f5b70a" stroke-width="8" stroke-linecap="round"/><circle cx="96" cy="38" r="8" fill="#52cc8a"/><text x="42" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">passado</text><text x="96" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">agora</text><text x="42" y="22" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity=".7">já acabou</text>`
 };
+const LI=(...a)=>'<ul class="lst">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 const FKIND={q:'palavra de pergunta',did:'did',s:'quem',v:'verbo normal',r:'resto'};
 const LESSONS={
 'u4|travel':{steps:[
@@ -2347,7 +2354,7 @@ const LESSONS={
    ['The next train leaves from <b>platform</b> 2.','O próximo comboio parte do cais 2.'],
    ['A train that goes below the roads is the <b>underground</b>.','Um comboio que anda por baixo das ruas é o metro.']],
   trick:'<b>underground</b> = <b>under</b> (debaixo) + <b>ground</b> (chão). O comboio anda debaixo do chão!',
-  warn:'<b>platform</b> é o cais onde esperas o comboio. <b>station</b> é a estação toda.'}],
+  warn:LI('<b>platform</b> = o cais onde esperas o comboio','<b>station</b> = a estação toda')}],
  check:{q:'You wait for the train on the <span class="gap"></span>.',pt:'Onde esperas pelo comboio?',o:['platform','motorway','flight'],a:0,
   en:'You wait for the train on the <b>platform</b>.',ept:'Esperas pelo comboio no cais.'}},
 'u4|past':{steps:[
@@ -2355,15 +2362,15 @@ const LESSONS={
    ['yesterday','ontem'],['last year','no ano passado'],['last weekend','no fim de semana passado'],['two hours ago','há duas horas']],
   trick:'Se vires estas palavras, a frase está no passado!'},
  {t:'Verbos regulares: + ed',what:'A maioria dos verbos junta <b>-ed</b>.',rows:[
-   ['play → <b>played</b>','jogar'],['visit → <b>visited</b>','visitar'],['arrive → <b>arrived</b>','chegar · acaba em -e: só junta -d'],
-   ['carry → <b>carried</b>','carregar · y passa a ied'],['stop → <b>stopped</b>','parar · dobra a última letra']],
-  trick:'O verbo é igual para todos: I <b>played</b>, she <b>played</b>, they <b>played</b>.',
+   ['play → <b>played</b>','jogar'],['visit → <b>visited</b>','visitar'],['arrive → <b>arrived</b>','chegar<br>acaba em -e: só junta -d'],
+   ['carry → <b>carried</b>','carregar<br>y passa a ied'],['stop → <b>stopped</b>','parar<br>dobra a última letra']],
+  trick:'O verbo é igual para todos:'+LI('I <b>played</b>','she <b>played</b>','they <b>played</b>'),
   warn:'travel → <b>travelled</b> (com dois l).'},
  {t:'Verbos irregulares',what:'Estes <b>não</b> levam -ed. Têm de se decorar.',rows:[
    ['go → <b>went</b>','ir'],['see → <b>saw</b>','ver'],['have → <b>had</b>','ter'],['eat → <b>ate</b>','comer'],
    ['take → <b>took</b>','apanhar, levar'],['buy → <b>bought</b>','comprar'],['sleep → <b>slept</b>','dormir'],['fly → <b>flew</b>','voar']],
   trick:'Aprende 3 de cada vez. Toca no altifalante e repete em voz alta.',
-  warn:'<b>be</b> tem duas formas: I / he / she / it <b>was</b> · you / we / they <b>were</b>.'},
+  warn:'<b>be</b> tem duas formas:'+LI('I / he / she / it <b>was</b>','you / we / they <b>were</b>')},
  {t:'Dizer que não',formula:[['We','s'],["didn't",'did'],['go','v'],['swimming.','r']],what:'<b>didn\'t</b> + verbo normal.',rows:[
    ["We <b>didn't go</b> swimming.",'Não fomos nadar.'],["She <b>didn't like</b> the hotel.",'Ela não gostou do hotel.']],
   warn:"Depois de <b>didn't</b> o verbo fica normal: <b>didn't go</b>, nunca <s>didn't went</s>."},
@@ -2374,8 +2381,8 @@ const LESSONS={
   en:'I <b>went</b> to the beach yesterday.',ept:'Ontem fui à praia.'}},
 'u4|connect':{steps:[
  {t:'As 5 palavras',what:'Servem para ligar duas ideias numa só frase.',rows:[
-   ['<b>and</b>','e · junta mais informação','+'],['<b>or</b>','ou · para escolher','/'],['<b>but</b>','mas · a seguir vem uma coisa diferente','≠'],
-   ['<b>because</b>','porque · diz a razão','←'],['<b>so</b>','por isso · diz o resultado','→']],nosay:0},
+   ['<b>and</b>','e<br>junta mais informação','+'],['<b>or</b>','ou<br>para escolher','/'],['<b>but</b>','mas<br>a seguir vem uma coisa diferente','≠'],
+   ['<b>because</b>','porque<br>diz a razão','←'],['<b>so</b>','por isso<br>diz o resultado','→']],nosay:0},
  {t:'and · or · but',rows:[
    ['I visited Canada with my brother <b>and</b> we stayed with my aunt.','Visitei o Canadá com o meu irmão e ficámos em casa da minha tia.'],
    ['Did you take the bus <b>or</b> walk today?','Hoje apanhaste o autocarro ou vieste a pé?'],
@@ -2384,22 +2391,22 @@ const LESSONS={
  {t:'because · so',rows:[
    ["I was cold at night <b>because</b> I didn't bring a jumper.",'Tive frio à noite porque não levei uma camisola.'],
    ['It was raining, <b>so</b> I took the bus home.','Estava a chover, por isso apanhei o autocarro para casa.']],
-  trick:'<b>because</b> olha para trás: diz <b>porquê</b>.<br><b>so</b> olha para a frente: diz <b>o que aconteceu a seguir</b>.',
+  trick:LI('<b>because</b> olha para trás: diz porquê','<b>so</b> olha para a frente: diz o que aconteceu a seguir'),
   warn:'<b>so</b> não quer dizer "porque". <b>so</b> = por isso.'}],
  check:{q:"I didn't like the flight <span class=\"gap\"></span> it was very long.",pt:'Qual palavra dá a razão?',o:['because','so','or'],a:0,
   en:"I didn't like the flight <b>because</b> it was very long.",ept:'Não gostei do voo porque foi muito longo.'}},
 'u4|hol':{steps:[
  {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
- {t:'across · along',what:'<b>across</b> = de um lado para o outro.<br><b>along</b> = ao longo de, sempre ao lado.',rows:[
+ {t:'across · along',what:LI('<b>across</b> = de um lado para o outro','<b>along</b> = ao longo de, sempre ao lado'),rows:[
    ['I used a boat to get <b>across</b> the river.','Usei um barco para atravessar o rio.','','across'],
    ['I rode my bike <b>along</b> the road.','Andei de bicicleta ao longo da estrada.','','along']],
   trick:'<b>across</b> → pensa numa ponte: passas de uma margem para a outra.'},
- {t:'through · around',what:'<b>through</b> = por dentro: entras de um lado e sais do outro.<br><b>around</b> = à volta de, por vários sítios.',rows:[
+ {t:'through · around',what:LI('<b>through</b> = por dentro: entras de um lado e sais do outro','<b>around</b> = à volta de, por vários sítios'),rows:[
    ['I drive <b>through</b> the forest every day.','Atravesso a floresta de carro todos os dias.','','through'],
    ['I like travelling <b>around</b> my country.','Gosto de viajar pelo meu país.','','around']],
   trick:'<b>through</b> → pensa num túnel: entras por um lado e sais pelo outro.',
-  warn:'Ponte, por cima → <b>across</b>. Túnel ou floresta, por dentro → <b>through</b>.'},
- {t:'from … to',what:'<b>from</b> = de (onde começas).<br><b>to</b> = para (onde chegas).',rows:[
+  warn:LI('Ponte, por cima → <b>across</b>','Túnel ou floresta, por dentro → <b>through</b>')},
+ {t:'from … to',what:LI('<b>from</b> = de (onde começas)','<b>to</b> = para (onde chegas)'),rows:[
    ['We flew <b>from</b> Rio de Janeiro <b>to</b> Lima.','Voámos do Rio de Janeiro para Lima.','','fromto'],
    ['Flying is a popular way to travel <b>from</b> one country <b>to</b> another.','Voar é uma forma popular de viajar de um país para outro.']]}],
  check:{q:'They are going <span class="gap"></span> the tunnel.',pt:'Entram de um lado e saem do outro.',o:['through','across','along'],a:0,
@@ -2439,7 +2446,7 @@ Object.assign(LESSONS,{
  {t:'go + -ing',what:'Algumas atividades usam <b>go</b> + uma palavra com <b>-ing</b>.',rows:[
    ['I often <b>go camping</b> in the summer.','Vou muitas vezes acampar no verão.'],['Ben <b>goes shopping</b> every Saturday.','O Ben vai às compras todos os sábados.'],
    ["Lucy doesn't have a bike, so she never <b>goes cycling</b>.",'A Lucy não tem bicicleta, por isso nunca anda de bicicleta.']],
-  trick:'Passeios e desportos com <b>-ing</b> usam <b>go</b>: go camping, go shopping, go cycling.'},
+  trick:'Passeios e desportos com <b>-ing</b> usam <b>go</b>:'+LI('go <b>camping</b>','go <b>shopping</b>','go <b>cycling</b>')},
  {t:'Cada atividade tem o seu verbo',rows:[
    ['<b>bake</b> a cake','fazer um bolo'],['<b>draw</b> pictures','fazer desenhos'],['<b>listen to</b> music','ouvir música'],
    ['<b>play</b> video games','jogar videojogos'],['<b>spend</b> time with friends','passar tempo com amigos'],['<b>visit</b> museums','visitar museus']],
@@ -2453,8 +2460,8 @@ Object.assign(LESSONS,{
    ['I always <b>play</b> video games at the weekend.','Jogo sempre videojogos ao fim de semana.'],['She <b>lives</b> with her family on their farm.','Ela vive com a família na quinta deles.']],
   trick:'<b>he, she, it</b> → pensa numa cobra: sss! O verbo leva <b>s</b>.'},
  {t:'Cuidado com estas',what:'Alguns verbos mudam um bocadinho.',rows:[
-   ['go → <b>goes</b> · watch → <b>watches</b>','acabam em -o, -s, -ch, -x: juntam -es'],['study → <b>studies</b> · carry → <b>carries</b>','y passa a ies'],['have → <b>has</b>','muda tudo']],
-  warn:'O verbo <b>be</b> também é diferente: I <b>am</b> · you / we / they <b>are</b> · he / she / it <b>is</b>.'},
+   ['go → <b>goes</b>','acaba em -o: junta -es'],['watch → <b>watches</b>','acaba em -ch: junta -es'],['study → <b>studies</b>','y passa a ies'],['carry → <b>carries</b>','y passa a ies'],['have → <b>has</b>','muda tudo']],
+  warn:'O verbo <b>be</b> também é diferente:'+LI('I <b>am</b>','you / we / they <b>are</b>','he / she / it <b>is</b>')},
  {t:'Dizer que não',formula:[['Julia','s'],["doesn't",'aux'],['do','v'],['homework.','r']],what:"<b>don't</b> ou <b>doesn't</b> + verbo normal.",rows:[
    ["I <b>don't get up</b> early!",'Não me levanto cedo!'],["Julia <b>doesn't do</b> homework on Saturday.",'A Julia não faz os trabalhos de casa ao sábado.']],
   warn:"Depois de <b>doesn't</b> o verbo não leva s: doesn't <b>do</b>, nunca <s>doesn't does</s>."},
@@ -2465,7 +2472,7 @@ Object.assign(LESSONS,{
   en:'Tom <b>goes</b> to school by bike.',ept:'O Tom vai para a escola de bicicleta.'}},
 'u1|questions':{steps:[
  {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.',
-  trick:'Há 7 palavras principais: <b>What, Who, Why, Where, When, Which</b> e <b>How</b>.'},
+  trick:'Quase todas começam por <b>Wh</b>. A única diferente é <b>How</b>.'},
  {t:'A ordem da pergunta',formula:[['Where','q'],['do','aux'],['you','s'],['live?','v']],what:'Palavra de pergunta + <b>do / does</b> + quem + verbo.',rows:[
    ['<b>Where</b> do you live?','Onde vives?'],['<b>What</b> does she want?','O que quer ela?'],['<b>How often</b> do you study for tests?','Quantas vezes estudas para os testes?']],
   warn:'Com <b>be</b> não há do / does: <b>Who are</b> you? <b>Where is</b> he from?'},
@@ -2501,7 +2508,7 @@ Object.assign(LESSONS,{
  {t:'O que se faz em cada uma?',rows:[
    ['In <b>art</b> you paint and draw.','Em educação visual pintas e desenhas.'],['In <b>music</b> you sing and play instruments.','Em música cantas e tocas instrumentos.'],
    ['In <b>ICT</b> you use computers.','Em TIC usas computadores.']],
-  trick:'Duas são siglas: <b>PE</b> = Physical Education e <b>ICT</b> = Information and Communication Technology.'}],
+  trick:'Duas são siglas:'+LI('<b>PE</b> = Physical Education','<b>ICT</b> = Information and Communication Technology')}],
  check:{q:`You study plants and animals in ${G}.`,pt:'Plantas e animais.',o:['biology','physics','history'],a:0,
   en:'You study plants and animals in <b>biology</b>.',ept:'Estudas plantas e animais em biologia.'}},
 'u2|must':{steps:[
@@ -2513,7 +2520,7 @@ Object.assign(LESSONS,{
  {t:'Não é preciso',what:"<b>don't have to</b> = não precisas, mas podes se quiseres.",rows:[
    ["I <b>don't have to</b> wear glasses.",'Não tenho de usar óculos.'],["Alex <b>doesn't have to</b> get up early.",'O Alex não tem de se levantar cedo.']],
   trick:"<b>don't have to</b> → podes escolher.",
-  warn:"<b>mustn't</b> = é proibido. <b>don't have to</b> = não é preciso. São muito diferentes!"}],
+  warn:'São muito diferentes:'+LI("<b>mustn't</b> = é proibido","<b>don't have to</b> = não é preciso")}],
  check:{q:`It's Sunday. You ${G} get up early.`,pt:'Não é preciso, podes dormir.',o:["don't have to","mustn't",'must'],a:0,
   en:"It's Sunday. You <b>don't have to</b> get up early.",ept:'É domingo. Não tens de te levantar cedo.'}},
 'u2|like':{steps:[
@@ -2523,7 +2530,7 @@ Object.assign(LESSONS,{
    ['I hate <b>PE</b>.','Detesto educação física.'],["Daniel doesn't like <b>cold weather</b>.",'O Daniel não gosta de frio.'],
    ['They love <b>playing</b> video games.','Eles adoram jogar videojogos.'],["I don't mind <b>doing</b> homework.",'Não me importo de fazer os trabalhos de casa.']],
   trick:'Em português dizes "adoro jogar". Em inglês é "I love play<b>ing</b>".',
-  warn:"Com he / she / it: She <b>likes</b>, he <b>loves</b>, she <b>doesn't mind</b>."}],
+  warn:'Com he / she / it:'+LI('she <b>likes</b>','he <b>loves</b>',"she <b>doesn't mind</b>")}],
  check:{q:`My dad hates ${G} the car.`,pt:'hate + -ing',o:['washing','wash','washes'],a:0,
   en:'My dad hates <b>washing</b> the car.',ept:'O meu pai detesta lavar o carro.'}},
 'u2|school':{steps:[
@@ -2536,18 +2543,18 @@ Object.assign(LESSONS,{
   en:'Anna studied a lot. She <b>passed</b> the exam!',ept:'A Anna estudou muito. Passou no exame!'}},
 'u2|sb-facts':{steps:[
  {t:'Disciplinas',words:1,what:'Toca numa palavra para a ouvir.',
-  trick:'Procura uma palavra-chave na curiosidade: números → matemática, corpo → biologia, o passado → história.'}],
+  trick:'Procura uma palavra-chave na curiosidade:'+LI('números → <b>matemática</b>','corpo → <b>biologia</b>','o passado → <b>história</b>')}],
  check:{q:`You learn about forces and energy in ${G}.`,pt:'Forças e energia.',o:['physics','history','art'],a:0,
   en:'You learn about forces and energy in <b>physics</b>.',ept:'Aprendes sobre forças e energia em física.'}},
 'u2|sb-pool':{steps:[
- {t:'Os sinais',what:'Num sinal, <b>NO…</b> quer dizer que é proibido. <b>OPTIONAL</b> quer dizer que não é preciso.',rows:[
+ {t:'Os sinais',what:'Num sinal:'+LI('<b>NO…</b> = é proibido','<b>OPTIONAL</b> = não é preciso'),rows:[
    ['You <b>must</b> have a shower.','Tens de tomar duche.','✔'],["You <b>mustn't</b> run.",'Não podes correr.','✗'],["You <b>don't have to</b> wear a swimming hat.",'Não tens de usar touca.','~']],
   trick:"NO RUNNING → You <b>mustn't</b> run."}],
  check:{q:`NO DIVING. You ${G} dive.`,pt:'NO = proibido',o:["mustn't",'must',"don't have to"],a:0,
   en:"NO DIVING. You <b>mustn't</b> dive.",ept:'Proibido mergulhar. Não podes mergulhar.'}},
 'u2|sb-time':{steps:[
  {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
- {t:'past · to',fig:'clock',what:'<b>past</b> = depois da hora (minutos 1 a 30).<br><b>to</b> = falta para a hora seguinte (minutos 31 a 59).',rows:[
+ {t:'past · to',fig:'clock',what:LI('<b>past</b> = depois da hora (minutos 1 a 30)','<b>to</b> = falta para a hora seguinte (minutos 31 a 59)'),rows:[
    ["It's <b>ten past</b> six.",'São seis e dez. (6:10)'],["It's <b>half past</b> eight.",'São oito e meia. (8:30)'],
    ["It's <b>twenty to</b> five.",'São vinte para as cinco. (4:40)'],["It's <b>quarter to</b> nine.",'É um quarto para as nove. (8:45)']],
   trick:'Primeiro os minutos, depois a hora: <b>ten past</b> six.',
@@ -2559,7 +2566,7 @@ Object.assign(LESSONS,{
  {t:'Em que divisão?',rows:[
    ["You don't need a <b>sink</b> in the living room. It needs to be in the <b>kitchen</b>.",'Não precisas de um lava-loiça na sala. Tem de ficar na cozinha.'],
    ['We watch TV on the <b>sofa</b> in the <b>living room</b>.','Vemos televisão no sofá, na sala.'],['The plates are in the <b>cupboard</b>.','Os pratos estão no armário.']],
-  trick:'<b>bed</b> + <b>room</b> = bedroom (quarto). <b>bath</b> + <b>room</b> = bathroom (casa de banho).',
+  trick:LI('<b>bed</b> + <b>room</b> = bedroom (quarto)','<b>bath</b> + <b>room</b> = bathroom (casa de banho)'),
   warn:'<b>sink</b> é o lava-loiça na cozinha ou o lavatório na casa de banho.'}],
  check:{q:`You put rubbish in the ${G}.`,pt:'Onde pões o lixo?',o:['bin','bath','lamp'],a:0,
   en:'You put rubbish in the <b>bin</b>.',ept:'Pões o lixo no caixote do lixo.'}},
@@ -2568,7 +2575,7 @@ Object.assign(LESSONS,{
  {t:'on · under · above · below',rows:[
    ['The ball is <b>on</b> the box.','A bola está em cima da caixa.','','on'],['The ball is <b>under</b> the table.','A bola está debaixo da mesa.','','under'],
    ['The ball is <b>above</b> the box.','A bola está por cima da caixa.','','above'],['The ball is <b>below</b> the box.','A bola está por baixo da caixa.','','below']],
-  trick:'<b>on</b>: está a tocar. <b>above</b>: está no ar, por cima. <b>below</b>: está por baixo.'},
+  trick:LI('<b>on</b> = está a tocar','<b>above</b> = está no ar, por cima','<b>below</b> = está por baixo')},
  {t:'next to · in front of · between',rows:[
    ['The ball is <b>next to</b> the box.','A bola está ao lado da caixa.','','nextto'],['The ball is <b>in front of</b> the box.','A bola está à frente da caixa.','','infront'],
    ['The ball is <b>between</b> the boxes.','A bola está entre as caixas.','','between']],
@@ -2580,9 +2587,9 @@ Object.assign(LESSONS,{
  check:{q:`The ball is in the air over the table. It is ${G} the table.`,pt:'Não está a tocar na mesa.',o:['above','on','under'],a:0,
   en:'It is <b>above</b> the table.',ept:'Está por cima da mesa.'}},
 'u3|some':{steps:[
- {t:'There is · There are',what:'<b>There is</b> + uma coisa.<br><b>There are</b> + várias coisas.',rows:[
+ {t:'There is · There are',what:LI('<b>There is</b> + uma coisa','<b>There are</b> + várias coisas'),rows:[
    ['<b>There is</b> a sofa in the living room.','Há um sofá na sala.'],['<b>There are</b> two beds in my room.','Há duas camas no meu quarto.']],
-  trick:'Em português dizes sempre "há". Em inglês, conta: 1 → <b>is</b>, 2 ou mais → <b>are</b>.'},
+  trick:'Em português dizes sempre "há". Em inglês, conta:'+LI('1 coisa → <b>is</b>','2 ou mais → <b>are</b>')},
  {t:'some',what:'Usamos <b>some</b> em frases normais (+), quando não dizemos quantos.',rows:[
    ["Let's buy <b>some</b> paint later.",'Vamos comprar tinta mais logo.'],['I saw <b>some</b> nice trainers at the market.','Vi umas sapatilhas giras no mercado.']]},
  {t:'any',what:'Usamos <b>any</b> em frases com <b>not</b> (−) e em perguntas (?).',rows:[
@@ -2605,7 +2612,7 @@ Object.assign(LESSONS,{
 'u3|email':{steps:[
  {t:'Como começar',what:'O começo do email depende de para quem escreves.',rows:[
    ['<b>Hi</b> Bella! / <b>Hello!</b>','Para amigos e família'],['<b>Dear</b> Miss Harper,','Para professores'],['<b>Good morning</b>,','Para uma loja']],
-  trick:'Amigos → <b>Hi</b>. Professores → <b>Dear</b>.'},
+  trick:LI('Amigos → <b>Hi</b>','Professores → <b>Dear</b>')},
  {t:'No exame',what:'No fim do email escreves o teu nome.',
   trick:'Escreve <b>25 palavras ou mais</b> e responde às <b>3 perguntas</b> do enunciado.'}],
  check:{q:`You write to your teacher: ${G} Miss Harper,`,pt:'É um email formal.',o:['Dear','Hi','Hey'],a:0,
@@ -2622,7 +2629,7 @@ Object.assign(LESSONS,{
  {t:'Onde está a bola?',rows:[
    ['The ball is <b>in</b> the box.','A bola está dentro da caixa.','','inside'],['The ball is <b>behind</b> the box.','A bola está atrás da caixa.','','behind'],
    ['The ball is <b>on</b> the box.','A bola está em cima da caixa.','','on'],['The ball is <b>under</b> the table.','A bola está debaixo da mesa.','','under']],
-  trick:'<b>in</b> = dentro. <b>behind</b> = escondida atrás, só vês um bocadinho.'}],
+  trick:LI('<b>in</b> = dentro','<b>behind</b> = escondida atrás, só vês um bocadinho')}],
  check:{q:`I can only see a bit of the ball. It is ${G} the box.`,pt:'Está escondida.',o:['behind','in','on'],a:0,
   en:'It is <b>behind</b> the box.',ept:'Está atrás da caixa.'}}
 });
@@ -2640,19 +2647,19 @@ Object.assign(LESSONS,{
   en:"I've got a <b>perfect red plastic</b> chair.",ept:'Tenho uma cadeira de plástico vermelha perfeita.'}},
 'u5|count':{steps:[
  {t:'Contáveis',what:'Dá para contar: 1, 2, 3…',rows:[
-   ['a book · two <b>books</b>','um livro · dois livros'],['<b>How many</b> brothers have you got?','Quantos irmãos tens?']]},
+   ['a <b>book</b>','um livro'],['two <b>books</b>','dois livros'],['<b>How many</b> brothers have you got?','Quantos irmãos tens?']]},
  {t:'Incontáveis',what:'Não dá para contar.',rows:[
-   ['water · money · time · food · music','água · dinheiro · tempo · comida · música'],['<b>How much</b> time do you have?','Quanto tempo tens?'],['I need some <b>information</b>.','Preciso de informações.']],
-  trick:'Consegues contar? → <b>How many</b>. Não consegues? → <b>How much</b>.',
+   ['<b>water</b>','água'],['<b>money</b>','dinheiro'],['<b>time</b>','tempo'],['<b>music</b>','música'],['<b>How much</b> time do you have?','Quanto tempo tens?'],['I need some <b>information</b>.','Preciso de informações.']],
+  trick:LI('Consegues contar? → <b>How many</b>','Não consegues? → <b>How much</b>'),
   warn:'Incontáveis não levam <b>a</b> nem <b>-s</b>: some money, nunca <s>a money</s>.'}],
  check:{q:`${G} milk is there?`,pt:'Leite não se conta.',o:['How much','How many','How'],a:0,
   en:'<b>How much</b> milk is there?',ept:'Quanto leite há?'}},
 'u5|this':{steps:[
  {t:'Perto de mim',what:'Coisas aqui, ao pé de ti (here).',rows:[
-   ['<b>this</b> book','este livro · 1 coisa'],['<b>these</b> books','estes livros · 2 ou mais']]},
+   ['<b>this</b> book','este livro<br>1 coisa'],['<b>these</b> books','estes livros<br>2 ou mais']]},
  {t:'Longe de mim',what:'Coisas ali, longe de ti (there).',rows:[
-   ['<b>that</b> book','aquele livro · 1 coisa'],['<b>those</b> books','aqueles livros · 2 ou mais']],
-  trick:'<b>this / these</b> → aqui. <b>that / those</b> → ali.'},
+   ['<b>that</b> book','aquele livro<br>1 coisa'],['<b>those</b> books','aqueles livros<br>2 ou mais']],
+  trick:LI('<b>this / these</b> → aqui','<b>that / those</b> → ali')},
  {t:'Na loja',rows:[
    ['Do you like <b>this</b> notebook or <b>that</b> one over there?','Gostas deste caderno ou daquele ali?'],
    ['Are you going to buy <b>these</b> trainers or <b>those</b> ones?','Vais comprar estas sapatilhas ou aquelas?']],
@@ -2664,7 +2671,7 @@ Object.assign(LESSONS,{
    ['I <b>can</b> swim.','Eu sei nadar.'],["I <b>can't</b> sing.",'Eu não sei cantar.'],['<b>Can</b> you swim? Yes, I <b>can</b>.','Sabes nadar? Sim, sei.']]},
  {t:'No passado',formula:[['I','s'],['could','aux'],['ride','v'],['a bike.','r']],what:'<b>could</b> = o que sabias ou conseguias fazer antes.',rows:[
    ['I <b>could</b> ride a bike when I was five.','Eu sabia andar de bicicleta quando tinha cinco anos.'],["I <b>couldn't</b> find my keys yesterday.",'Ontem não consegui encontrar as chaves.']],
-  trick:'<b>can</b> = agora. <b>could</b> = antes.',
+  trick:LI('<b>can</b> = agora','<b>could</b> = antes'),
   warn:'Depois de can / could o verbo fica normal: can <b>swim</b>, nunca <s>can swims</s>.'}],
  check:{q:`When I was six, I ${G} read.`,pt:'No passado.',o:['could','can','cans'],a:0,
   en:'When I was six, I <b>could</b> read.',ept:'Quando tinha seis anos, já sabia ler.'}},
@@ -2681,7 +2688,7 @@ Object.assign(LESSONS,{
  {t:'Do que gostas?',rows:[
    ['I like going to <b>concerts</b>.','Gosto de ir a concertos.'],["I don't like watching <b>soap operas</b>.",'Não gosto de ver novelas.'],
    ['We saw paintings at an <b>exhibition</b>.','Vimos quadros numa exposição.']],
-  trick:'<b>going to</b> → sítios: concerts, the circus. <b>watching</b> → coisas num ecrã: cartoons, soap operas.',
+  trick:LI('<b>going to</b> → sítios: concerts, the circus','<b>watching</b> → coisas num ecrã: cartoons, soap operas'),
   warn:'Aqui <b>play</b> é uma peça de teatro, não é "jogar".'}],
  check:{q:`It has robots and spaceships: a ${G}.`,pt:'Vês no cinema.',o:['science fiction film','soap opera','food festival'],a:0,
   en:'It has robots and spaceships: a <b>science fiction film</b>.',ept:'Tem robôs e naves espaciais: um filme de ficção científica.'}},
@@ -2702,17 +2709,17 @@ Object.assign(LESSONS,{
  {t:'Particípios a decorar',rows:[
    ['see → <b>seen</b>','ver'],['eat → <b>eaten</b>','comer'],['swim → <b>swum</b>','nadar'],['meet → <b>met</b>','conhecer'],
    ['be → <b>been</b>','ser, estar'],['do → <b>done</b>','fazer'],['make → <b>made</b>','fazer'],['read → <b>read</b>','ler']],
-  warn:'Os verbos regulares ficam iguais ao passado: visit → <b>visited</b>, play → <b>played</b>.'}],
+  warn:'Os verbos regulares ficam iguais ao passado:'+LI('visit → <b>visited</b>','play → <b>played</b>')}],
  check:{q:`Have you ever ${G} sushi?`,pt:'Particípio de eat.',o:['eaten','ate','eat'],a:0,
   en:'Have you ever <b>eaten</b> sushi?',ept:'Já comeste sushi?'}},
 'u6|quant':{steps:[
- {t:'Muito',what:'<b>many</b> + coisas que se contam (friends, cars).<br><b>much</b> + coisas que não se contam (time, money).<br><b>a lot of</b> serve para as duas.',rows:[
+ {t:'Muito',what:LI('<b>many</b> + coisas que se contam (friends, cars)','<b>much</b> + coisas que não se contam (time, money)','<b>a lot of</b> serve para as duas'),rows:[
    ['There are <b>a lot of</b> instruments in here.','Há muitos instrumentos aqui.'],['They have <b>many</b> trumpets.','Eles têm muitos trompetes.'],["There's not <b>much</b> space.",'Não há muito espaço.']],
   trick:'Na dúvida, em frases normais (+), usa <b>a lot of</b>.'},
- {t:'Pouco',what:'<b>a few</b> + coisas que se contam.<br><b>a little</b> + coisas que não se contam.',rows:[
+ {t:'Pouco',what:LI('<b>a few</b> + coisas que se contam','<b>a little</b> + coisas que não se contam'),rows:[
    ["They've got <b>a few</b> guitars.",'Eles têm algumas guitarras.'],['We have <b>a little</b> time.','Temos um bocadinho de tempo.'],
    ['<b>Few</b> people can answer that question!','Poucas pessoas sabem responder a essa pergunta!']],
-  warn:'Sem "a" a ideia é negativa: <b>few</b> = quase nenhuns, <b>little</b> = quase nenhum.'}],
+  warn:'Sem "a" a ideia é negativa:'+LI('<b>few</b> = quase nenhuns','<b>little</b> = quase nenhum')}],
  check:{q:`I don't have ${G} money.`,pt:'Dinheiro não se conta.',o:['much','many','a few'],a:0,
   en:"I don't have <b>much</b> money.",ept:'Não tenho muito dinheiro.'}},
 'u6|sb-opinion':{steps:[
@@ -2731,8 +2738,8 @@ Object.assign(LESSONS,{
  {t:'Para que serve?',rows:[
    ['My <b>battery</b> is low. Where is my <b>charger</b>?','A minha bateria está fraca. Onde está o meu carregador?'],['A <b>drone</b> flies and takes photos.','Um drone voa e tira fotografias.'],
    ['I type on the <b>keyboard</b>.','Escrevo no teclado.'],['The music is loud on the <b>speakers</b>.','A música está alta nas colunas.']],
-  trick:'Muitas são quase iguais em português: robot → robô, tablet → tablet.',
-  warn:'<b>headphones</b> → só tu ouves. <b>speakers</b> → todos ouvem.'}],
+  trick:'Muitas são quase iguais em português:'+LI('robot → <b>robô</b>','tablet → <b>tablet</b>'),
+  warn:LI('<b>headphones</b> → só tu ouves','<b>speakers</b> → todos ouvem')}],
  check:{q:`You look at the ${G} of your phone.`,pt:'A parte que vês.',o:['screen','printer','battery'],a:0,
   en:'You look at the <b>screen</b> of your phone.',ept:'Olhas para o ecrã do telemóvel.'}},
 'u7|phrases':{steps:[
@@ -2740,7 +2747,7 @@ Object.assign(LESSONS,{
  {t:'No dia a dia',rows:[
    ['Please <b>send a text</b> to Sam.','Por favor, manda uma mensagem ao Sam.'],['<b>Tap the screen</b> to start.','Toca no ecrã para começar.'],
    ['I <b>watch videos</b> to learn to cook.','Vejo vídeos para aprender a cozinhar.'],['My parents <b>use an app</b> to do the shopping.','Os meus pais usam uma aplicação para fazer as compras.']],
-  trick:'Aprende os pares: <b>send</b> a text, <b>tap</b> the screen, <b>download</b> a game.'}],
+  trick:'Aprende os pares:'+LI('<b>send</b> a text','<b>tap</b> the screen','<b>download</b> a game')}],
  check:{q:`I want a new game. I'm going to ${G} it.`,pt:'Pôr um jogo no telemóvel.',o:['download','tap','connect'],a:0,
   en:"I want a new game. I'm going to <b>download</b> it.",ept:'Quero um jogo novo. Vou descarregá-lo.'}},
 'u7|passive':{steps:[
@@ -2749,7 +2756,7 @@ Object.assign(LESSONS,{
  {t:'Presente e passado',rows:[
    ['It <b>is made</b> in China.','É feito na China.'],['Cars <b>are built</b> in that factory.','Os carros são construídos naquela fábrica.'],
    ['Our sofa <b>was delivered</b> last Thursday.','O nosso sofá foi entregue na quinta-feira passada.'],["Plastic things <b>weren't recycled</b> until the 1980s.",'As coisas de plástico não eram recicladas até aos anos 80.']],
-  trick:'<b>is / are</b> → agora. <b>was / were</b> → no passado.',warn:'1 coisa → is / was. Várias → are / were.'},
+  trick:LI('<b>is / are</b> → agora','<b>was / were</b> → no passado'),warn:LI('1 coisa → <b>is / was</b>','Várias → <b>are / were</b>')},
  {t:'Quem fez?',what:'Para dizer quem fez, usa <b>by</b>.',rows:[
    ['Romeo and Juliet <b>was written by</b> Shakespeare.','Romeu e Julieta foi escrito por Shakespeare.']]}],
  check:{q:`The batteries ${G} using lithium.`,pt:'Várias coisas, agora.',o:['are made','is made','make'],a:0,
@@ -2757,13 +2764,13 @@ Object.assign(LESSONS,{
 'u7|adverb':{steps:[
  {t:'Dizem como se faz',what:'adjetivo + <b>-ly</b>',rows:[
    ['quick → <b>quickly</b>','rápido → rapidamente'],['slow → <b>slowly</b>','lento → lentamente'],['quiet → <b>quietly</b>','silencioso → silenciosamente']],
-  trick:'Em português juntas <b>-mente</b>. Em inglês juntas <b>-ly</b>.'},
+  trick:LI('Em português juntas <b>-mente</b>','Em inglês juntas <b>-ly</b>')},
  {t:'Cuidado com estes',rows:[
-   ['happy → <b>happily</b>','y passa a ily'],['comfortable → <b>comfortably</b>','le passa a ly'],['good → <b>well</b>','bom → bem'],['fast → <b>fast</b> · hard → <b>hard</b>','não mudam']],
+   ['happy → <b>happily</b>','y passa a ily'],['comfortable → <b>comfortably</b>','le passa a ly'],['good → <b>well</b>','bom → bem'],['fast → <b>fast</b>','não muda'],['hard → <b>hard</b>','não muda']],
   warn:'good → <b>well</b>! Nunca <s>goodly</s>.'},
  {t:'Adjetivo ou advérbio?',rows:[
    ['The test was <b>easy</b>.','O teste foi fácil.'],['I did it <b>easily</b>.','Fi-lo facilmente.'],['My drone flies <b>perfectly</b>.','O meu drone voa perfeitamente.']],
-  trick:'Depois de <b>is / was / looks</b> → adjetivo. A seguir a uma ação → advérbio.'}],
+  trick:LI('Depois de is / was / looks → <b>adjetivo</b>','A seguir a uma ação → <b>advérbio</b>')}],
  check:{q:`She sings ${G}.`,pt:'Como canta ela?',o:['beautifully','beautiful','beautifuly'],a:0,
   en:'She sings <b>beautifully</b>.',ept:'Ela canta lindamente.'}},
 'u8|body':{steps:[
@@ -2771,7 +2778,7 @@ Object.assign(LESSONS,{
  {t:'Quantos temos?',rows:[
    ['We have one <b>heart</b> and one <b>brain</b>.','Temos um coração e um cérebro.'],['We have two <b>knees</b> and two <b>elbows</b>.','Temos dois joelhos e dois cotovelos.'],
    ['My <b>shoulders</b> are at the top of my arms.','Os meus ombros estão no cimo dos braços.']],
-  warn:'<b>finger</b> é o dedo da mão. <b>toe</b> é o dedo do pé.'}],
+  warn:LI('<b>finger</b> = dedo da mão','<b>toe</b> = dedo do pé')}],
  check:{q:`Your head is on your ${G}.`,pt:'Entre a cabeça e os ombros.',o:['neck','back','toe'],a:0,
   en:'Your head is on your <b>neck</b>.',ept:'A tua cabeça está em cima do pescoço.'}},
 'u8|health':{steps:[
@@ -2799,10 +2806,10 @@ Object.assign(LESSONS,{
    ['You <b>should</b> eat lots of green vegetables.','Deves comer muitos legumes verdes.'],["You <b>shouldn't</b> eat too much junk food.",'Não deves comer demasiada comida de plástico.']]},
  {t:'Muito importante',rows:[
    ['You <b>must</b> listen to the doctor!','Tens de ouvir o médico!'],['You <b>have to</b> get enough sleep.','Tens de dormir o suficiente.']],
-  trick:'<b>should</b> = é boa ideia. <b>must / have to</b> = é mesmo importante.'},
+  trick:LI('<b>should</b> = é boa ideia','<b>must / have to</b> = é mesmo importante')},
  {t:'Muito diferentes',rows:[
    ["You <b>mustn't</b> swim in dirty water.",'Não podes nadar em água suja.'],["You <b>don't have to</b> play the whole match.",'Não tens de jogar o jogo todo.']],
-  trick:"<b>mustn't</b> = é proibido. <b>don't have to</b> = não é preciso.",
+  trick:LI("<b>mustn't</b> = é proibido","<b>don't have to</b> = não é preciso"),
   warn:'Depois de should / must vem o verbo sem <b>to</b>: You should <b>eat</b>, nunca <s>should to eat</s>.'}],
  check:{q:`You look tired. You ${G} go to bed earlier.`,pt:'É um conselho.',o:['should',"mustn't","don't have to"],a:0,
   en:'You look tired. You <b>should</b> go to bed earlier.',ept:'Estás com ar cansado. Devias ir para a cama mais cedo.'}},
@@ -2819,7 +2826,7 @@ Object.assign(LESSONS,{
  {t:'Como é cada sítio?',rows:[
    ['The Sahara is a <b>desert</b>. It is dry and sandy.','O Sara é um deserto. É seco e tem muita areia.'],['A <b>rainforest</b> is hot, rainy and humid.','Uma floresta tropical é quente, chuvosa e húmida.'],
    ['A <b>hill</b> is smaller than a <b>mountain</b>.','Uma colina é mais pequena do que uma montanha.'],['A <b>lake</b> is smaller than an <b>ocean</b>.','Um lago é mais pequeno do que um oceano.']],
-  warn:'<b>woods</b> = bosque. <b>wood</b> sem s é madeira.'}],
+  warn:LI('<b>woods</b> = bosque','<b>wood</b> = madeira')}],
  check:{q:`Water falls from a high place: a ${G}.`,pt:'A água cai.',o:['waterfall','lake','field'],a:0,
   en:'Water falls from a high place: a <b>waterfall</b>.',ept:'A água cai de um sítio alto: uma cascata.'}},
 'u9|nature':{steps:[
@@ -2847,14 +2854,14 @@ Object.assign(LESSONS,{
  {t:"will · won't",what:'Quando decides <b>agora</b>, ou para dar a tua opinião (I think…).',rows:[
    ["It's so hot! I think I<b>'ll</b> go to the beach.",'Está tanto calor! Acho que vou à praia.'],['I think everyone <b>will</b> have a robot in the future.','Acho que no futuro toda a gente vai ter um robô.'],
    ["Mum <b>won't</b> get home until 6 o'clock.",'A mãe só chega a casa às 6.']],
-  trick:'Já estava combinado? → <b>going to</b>. Decidiste agora? → <b>will</b>.'}],
+  trick:LI('Já estava combinado? → <b>going to</b>','Decidiste agora? → <b>will</b>')}],
  check:{q:`Look at those dark clouds! It is ${G} rain.`,pt:'Estás a ver as nuvens.',o:['going to','will',"won't"],a:0,
   en:'Look at those dark clouds! It is <b>going to</b> rain.',ept:'Olha aquelas nuvens escuras! Vai chover.'}},
 'u10|jobs':{steps:[
  {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
  {t:'Como acabam',what:'Muitas profissões acabam em <b>-er</b>, <b>-or</b> ou <b>-ist</b>.',rows:[
    ['build → <b>builder</b>','construir → construtor'],['sing → <b>singer</b>','cantar → cantor'],['write → <b>writer</b>','escrever → escritor'],
-   ['act → <b>actor</b>','representar → ator'],['<b>dentist</b> · <b>receptionist</b>','dentista · rececionista']],
+   ['act → <b>actor</b>','representar → ator'],['<b>dentist</b>','dentista'],['<b>receptionist</b>','rececionista']],
   trick:'verbo + <b>-er</b> = a pessoa que faz: sing → sing<b>er</b>.'},
  {t:'O que fazem?',rows:[
    ['A <b>chef</b> cooks in a restaurant.','Um cozinheiro cozinha num restaurante.'],['A <b>tour guide</b> knows the history of the town.','Um guia turístico conhece a história da cidade.'],
@@ -2866,14 +2873,14 @@ Object.assign(LESSONS,{
  {t:'Como são?',rows:[
    ['Nurses and teachers need to be <b>helpful</b>.','Os enfermeiros e os professores têm de ser prestáveis.'],['A <b>reliable</b> friend is never late.','Um amigo de confiança nunca chega atrasado.'],
    ['Artists are very <b>creative</b>.','Os artistas são muito criativos.'],['A <b>hard-working</b> person works a lot.','Uma pessoa trabalhadora trabalha muito.']],
-  trick:'<b>-ful</b> = cheio de: <b>care</b>ful = cheio de cuidado, <b>help</b>ful = cheio de ajuda.'}],
+  trick:'<b>-ful</b> = cheio de:'+LI('<b>care</b>ful = cheio de cuidado','<b>help</b>ful = cheio de ajuda')}],
  check:{q:`He always says please and thank you. He is ${G}.`,pt:'Bem-educado.',o:['polite','reliable','careful'],a:0,
   en:'He always says please and thank you. He is <b>polite</b>.',ept:'Ele diz sempre por favor e obrigado. É bem-educado.'}},
 'u10|rel':{steps:[
  {t:'who · which · where',what:'Servem para dizer mais sobre uma pessoa, uma coisa ou um sítio.',rows:[
    ['a person <b>who</b> makes cakes','uma pessoa que faz bolos',pic('smile',26)],['something <b>which</b> you need for work','uma coisa de que precisas para trabalhar',pic('box',26)],
    ['a place <b>where</b> you buy food','um sítio onde compras comida',pic('house',26)]],
-  trick:'Pessoa → <b>who</b>. Coisa → <b>which</b>. Sítio → <b>where</b>.',warn:'<b>that</b> também pode substituir who e which.'},
+  trick:LI('Pessoa → <b>who</b>','Coisa → <b>which</b>','Sítio → <b>where</b>'),warn:'<b>that</b> também pode substituir who e which.'},
  {t:'Exemplos',rows:[
    ['The woman <b>who</b> called me was a nurse.','A senhora que me telefonou era enfermeira.'],['These are the jeans <b>which</b> I wore to the party.','Estas são as calças de ganga que levei à festa.'],
    ['Is that the shop <b>where</b> your cousin works?','É aquela a loja onde o teu primo trabalha?']]}],
@@ -2902,9 +2909,9 @@ function lessonStep(st,s,L){
   const words=st.words?`<div class="wgrid lwords">${lessonWords(s).map(([e,p])=>`<button class="w" data-say="${e.replace(/"/g,'&quot;')}"><b>${e}</b><i>${p}</i></button>`).join('')}</div>`:'';
   const rows=st.rows?`<div class="lrows">${st.rows.map(([e,p,sym,f])=>`<div class="lrow">${f?`<span class="lmini"><svg viewBox="0 0 120 70" aria-hidden="true">${LF[f]}</svg></span>`:sym?`<span class="lsym${sym.length>2&&sym[0]!=='<'?' sm':''}">${sym}</span>`:''}
     <span class="tx"><span class="en">${e}</span><span class="pt">${p}</span></span><button class="lsay" data-say="${plain(e).replace(/"/g,'&quot;')}" aria-label="Ouvir">${SPK}</button></div>`).join('')}</div>`:'';
-  return `<div class="lstep"><h3>${st.t}</h3>${fig}${st.what?`<p class="lwhat">${st.what}</p>`:''}${form}${words}${rows}
-    ${st.trick?`<div class="lbox ltrick">${pip('happy',40)}<div><b class="bt">Truque ${PG.da} Pip</b><span>${st.trick}</span></div></div>`:''}
-    ${st.warn?`<div class="lbox lwarn"><span class="lwi">!</span><div><b class="bt">Cuidado!</b><span>${st.warn}</span></div></div>`:''}</div>`;
+  return `<div class="lstep"><h3>${st.t}</h3>${fig}${st.what?`<div class="lwhat">${st.what}</div>`:''}${form}${words}${rows}
+    ${st.trick?`<div class="lbox ltrick">${pip('happy',40)}<div><b class="bt">Truque ${PG.da} Pip</b><div>${st.trick}</div></div></div>`:''}
+    ${st.warn?`<div class="lbox lwarn"><span class="lwi">!</span><div><b class="bt">Cuidado!</b><div>${st.warn}</div></div></div>`:''}</div>`;
 }
 function lessonIntro(L){
   const s=S.sec,steps=[...L.steps,{check:L.check}];let i=0;
