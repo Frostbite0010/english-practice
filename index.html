@@ -521,6 +521,8 @@ html.spoton .hero,html.spoton .list{animation:none;transform:none}
 .lform{display:flex;flex-direction:column;gap:8px;align-items:center}
 .formula{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .formula span{padding:7px 12px;border-radius:10px;font-weight:800;font-size:1.15rem;color:#1d2b24;background:#e3e8e5}
+.lsym.sm{font-size:.72rem;letter-spacing:1px}.lsym svg{width:26px;height:26px}
+.f-aux{background:#ffd66b!important}.f-p{background:#ffc2d6!important}.f-qa{background:#ffd0a8!important}.f-col{background:#a8dcff!important}.f-mat{background:#c8e6a0!important}.f-n{background:#e3d9ff!important}.f-ifp{background:#d9c8ff!important}.f-wv{background:#ffd66b!important}
 .f-q{background:#d9c8ff!important}.f-did{background:#ffd66b!important}.f-s{background:#a8dcff!important}.f-v{background:#9ee6b8!important}
 .flegend{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:.85rem;color:var(--muted)}
 .flegend span{display:inline-flex;align-items:center;gap:5px}.flegend i{width:12px;height:12px;border-radius:4px;display:inline-block}
@@ -2413,6 +2415,480 @@ const LESSONS={
  check:{q:'Where <span class="gap"></span> you go last summer?',pt:'Que palavra vem a seguir a Where?',o:['did','went','were'],a:0,
   en:'Where <b>did</b> you go last summer?',ept:'Aonde foste no verão passado?'}}
 };
+/* ---------- lessons: Units 1–3 ---------- */
+Object.assign(LF,{
+ on:`<rect x="38" y="38" width="44" height="30" rx="3" fill="#a0612e"/><circle cx="60" cy="28" r="10" fill="#e76f51"/>`,
+ under:`<rect x="22" y="16" width="76" height="7" rx="2" fill="#a0612e"/><rect x="26" y="23" width="6" height="45" fill="#a0612e"/><rect x="88" y="23" width="6" height="45" fill="#a0612e"/><circle cx="60" cy="57" r="10" fill="#e76f51"/>`,
+ above:`<rect x="38" y="42" width="44" height="26" rx="3" fill="#a0612e"/><circle cx="60" cy="13" r="10" fill="#e76f51"/><path d="M60 26v12" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 3"/>`,
+ below:`<rect x="36" y="8" width="48" height="24" rx="3" fill="#a0612e"/><path d="M60 34v8" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 3"/><circle cx="60" cy="55" r="10" fill="#e76f51"/>`,
+ nextto:`<rect x="26" y="34" width="40" height="34" rx="3" fill="#a0612e"/><circle cx="88" cy="58" r="10" fill="#e76f51"/>`,
+ infront:`<rect x="36" y="18" width="48" height="38" rx="3" fill="#a0612e"/><circle cx="60" cy="56" r="12" fill="#e76f51"/>`,
+ between:`<rect x="8" y="36" width="32" height="32" rx="3" fill="#a0612e"/><rect x="80" y="36" width="32" height="32" rx="3" fill="#a0612e"/><circle cx="60" cy="58" r="10" fill="#e76f51"/>`,
+ inside:`<rect x="34" y="22" width="52" height="46" rx="3" fill="#c98a55"/><circle cx="60" cy="44" r="10" fill="#e76f51"/><rect x="34" y="50" width="52" height="18" rx="2" fill="#a0612e"/>`,
+ behind:`<circle cx="60" cy="30" r="11" fill="#e76f51"/><rect x="36" y="34" width="48" height="34" rx="3" fill="#a0612e"/>`,
+ left:`<rect x="8" y="40" width="104" height="6" rx="2" fill="#a0612e"/><rect x="14" y="46" width="5" height="22" fill="#a0612e"/><rect x="101" y="46" width="5" height="22" fill="#a0612e"/><circle cx="24" cy="31" r="9" fill="#e76f51"/>`,
+ middle:`<rect x="8" y="40" width="104" height="6" rx="2" fill="#a0612e"/><rect x="14" y="46" width="5" height="22" fill="#a0612e"/><rect x="101" y="46" width="5" height="22" fill="#a0612e"/><circle cx="60" cy="31" r="9" fill="#e76f51"/>`,
+ right:`<rect x="8" y="40" width="104" height="6" rx="2" fill="#a0612e"/><rect x="14" y="46" width="5" height="22" fill="#a0612e"/><rect x="101" y="46" width="5" height="22" fill="#a0612e"/><circle cx="96" cy="31" r="9" fill="#e76f51"/>`,
+ clock:`<circle cx="60" cy="35" r="31" fill="#ffffff" stroke="#26302b" stroke-width="3"/><path d="M60 35V6A29 29 0 0 1 60 64Z" fill="#9ee6b8"/><path d="M60 35V6A29 29 0 0 0 60 64Z" fill="#ffd66b"/><path d="M60 35V12" stroke="#26302b" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="35" r="3" fill="#26302b"/><text x="75" y="43" text-anchor="middle" font-size="10" font-weight="800" fill="#1d2b24">past</text><text x="45" y="43" text-anchor="middle" font-size="10" font-weight="800" fill="#1d2b24">to</text>`
+});
+Object.assign(FKIND,{qa:'como é',col:'cor',mat:'material',n:'coisa',p:'particípio',ifp:'if + presente',wv:"will / won't + verbo"});
+const G='<span class="gap"></span>';
+Object.assign(LESSONS,{
+'u1|free':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'go + -ing',what:'Algumas atividades usam <b>go</b> + uma palavra com <b>-ing</b>.',rows:[
+   ['I often <b>go camping</b> in the summer.','Vou muitas vezes acampar no verão.'],['Ben <b>goes shopping</b> every Saturday.','O Ben vai às compras todos os sábados.'],
+   ["Lucy doesn't have a bike, so she never <b>goes cycling</b>.",'A Lucy não tem bicicleta, por isso nunca anda de bicicleta.']],
+  trick:'Passeios e desportos com <b>-ing</b> usam <b>go</b>: go camping, go shopping, go cycling.'},
+ {t:'Cada atividade tem o seu verbo',rows:[
+   ['<b>bake</b> a cake','fazer um bolo'],['<b>draw</b> pictures','fazer desenhos'],['<b>listen to</b> music','ouvir música'],
+   ['<b>play</b> video games','jogar videojogos'],['<b>spend</b> time with friends','passar tempo com amigos'],['<b>visit</b> museums','visitar museus']],
+  warn:'<b>listen</b> leva sempre <b>to</b>: My sister loves songs, so she <b>listens to</b> music every day.'}],
+ check:{q:`We go ${G} in the summer.`,pt:'go + palavra com -ing',o:['camping','a cake','museums'],a:0,
+  en:'We go <b>camping</b> in the summer.',ept:'Vamos acampar no verão.'}},
+'u1|present':{steps:[
+ {t:'Quando usamos?',what:'Para o que fazes <b>sempre</b> ou <b>muitas vezes</b>, e para dizer do que gostas.',rows:[
+   ['I <b>go</b> swimming every Wednesday.','Vou nadar todas as quartas-feiras.'],['I <b>like</b> chocolate.','Gosto de chocolate.']]},
+ {t:'Frases normais',formula:[['She','s'],['lives','v'],['on a farm.','r']],what:'Com <b>he / she / it</b>, o verbo leva <b>-s</b>.',rows:[
+   ['I always <b>play</b> video games at the weekend.','Jogo sempre videojogos ao fim de semana.'],['She <b>lives</b> with her family on their farm.','Ela vive com a família na quinta deles.']],
+  trick:'<b>he, she, it</b> → pensa numa cobra: sss! O verbo leva <b>s</b>.'},
+ {t:'Cuidado com estas',what:'Alguns verbos mudam um bocadinho.',rows:[
+   ['go → <b>goes</b> · watch → <b>watches</b>','acabam em -o, -s, -ch, -x: juntam -es'],['study → <b>studies</b> · carry → <b>carries</b>','y passa a ies'],['have → <b>has</b>','muda tudo']],
+  warn:'O verbo <b>be</b> também é diferente: I <b>am</b> · you / we / they <b>are</b> · he / she / it <b>is</b>.'},
+ {t:'Dizer que não',formula:[['Julia','s'],["doesn't",'aux'],['do','v'],['homework.','r']],what:"<b>don't</b> ou <b>doesn't</b> + verbo normal.",rows:[
+   ["I <b>don't get up</b> early!",'Não me levanto cedo!'],["Julia <b>doesn't do</b> homework on Saturday.",'A Julia não faz os trabalhos de casa ao sábado.']],
+  warn:"Depois de <b>doesn't</b> o verbo não leva s: doesn't <b>do</b>, nunca <s>doesn't does</s>."},
+ {t:'Fazer perguntas',formula:[['Does','aux'],['he','s'],['like','v'],['coffee?','r']],what:'<b>Do</b> ou <b>Does</b> + quem + verbo normal?',rows:[
+   ['<b>Do</b> you come from Spain? Yes, I <b>do</b>. / No, I <b>don\'t</b>.','És de Espanha? Sim. / Não.'],["<b>Does</b> he like coffee? Yes, he <b>does</b>. / No, he <b>doesn't</b>.",'Ele gosta de café? Sim, gosta. / Não, não gosta.']],
+  trick:'O s passa para o <b>Does</b>: He like<b>s</b> → <b>Does</b> he like?'}],
+ check:{q:`Tom ${G} to school by bike.`,pt:'Tom = he',o:['goes','go','gos'],a:0,
+  en:'Tom <b>goes</b> to school by bike.',ept:'O Tom vai para a escola de bicicleta.'}},
+'u1|questions':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.',
+  trick:'Há 7 palavras principais: <b>What, Who, Why, Where, When, Which</b> e <b>How</b>.'},
+ {t:'A ordem da pergunta',formula:[['Where','q'],['do','aux'],['you','s'],['live?','v']],what:'Palavra de pergunta + <b>do / does</b> + quem + verbo.',rows:[
+   ['<b>Where</b> do you live?','Onde vives?'],['<b>What</b> does she want?','O que quer ela?'],['<b>How often</b> do you study for tests?','Quantas vezes estudas para os testes?']],
+  warn:'Com <b>be</b> não há do / does: <b>Who are</b> you? <b>Where is</b> he from?'},
+ {t:'Com How',what:'<b>How</b> junta-se a outras palavras:',rows:[
+   ['<b>How old</b> are you?','Que idade tens?'],['<b>How often</b> do you go swimming?','Quantas vezes vais nadar?'],['<b>How much</b> is it?','Quanto custa?']]},
+ {t:'Quantas vezes?',what:'Do mais para o menos:',rows:[
+   ['<b>always</b>','sempre','●●●●'],['<b>usually</b>','normalmente','●●●○'],['<b>often</b>','muitas vezes','●●○○'],['<b>sometimes</b>','às vezes','●○○○'],['<b>never</b>','nunca','○○○○']],
+  trick:'Vêm antes do verbo: I <b>often</b> go camping.',warn:"Com <b>am / is / are</b> vêm depois: I'm <b>never</b> bored!"}],
+ check:{q:`${G} do you live? In Porto.`,pt:'A resposta é um sítio.',o:['Where','When','Who'],a:0,
+  en:'<b>Where</b> do you live? In Porto.',ept:'Onde vives? No Porto.'}},
+'u1|feel':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'Como te sentes?',rows:[
+   ["I've got lots of hobbies and too much homework. I'm always <b>busy</b>!",'Tenho muitos passatempos e trabalhos de casa a mais. Estou sempre ocupada!'],
+   ["I'm never <b>bored</b>!",'Nunca estou aborrecida!'],
+   ['Doing nothing helps us to be more <b>creative</b> and <b>relaxed</b>.','Não fazer nada ajuda-nos a ser mais criativos e relaxados.']],
+  trick:"Os sentimentos vêm depois de <b>I'm</b>, <b>he's</b>, <b>she's</b>: I'm bored, she's busy.",
+  warn:'<b>bored</b> é quando não tens nada para fazer.'}],
+ check:{q:`I have nothing to do. I'm ${G}.`,pt:'Não tenho nada para fazer.',o:['bored','busy','surprised'],a:0,
+  en:"I have nothing to do. I'm <b>bored</b>.",ept:'Não tenho nada para fazer. Estou aborrecida.'}},
+'u1|sb-order':{howto:'Nas perguntas, toca nas palavras pela ordem certa. Se te enganares, toca na palavra para a tirar.',steps:[
+ {t:'Frases normais',formula:[['He','s'],['brings','v'],['cakes home.','r']],what:'Quem + verbo + o resto.',rows:[
+   ['I bake cakes.','Faço bolos.'],['He brings some cakes home every Saturday.','Ele traz bolos para casa todos os sábados.']]},
+ {t:'Perguntas de sim ou não',formula:[['Do','aux'],['you','s'],['bake','v'],['cakes?','r']],what:'<b>Do / Does</b> + quem + verbo…?',rows:[
+   ['<b>Do</b> you bake cakes?','Fazes bolos?'],['<b>Does</b> he bake cakes?','Ele faz bolos?']]},
+ {t:'Perguntas com palavra de pergunta',formula:[['Where','q'],['does','aux'],['she','s'],['live?','v']],what:'Palavra de pergunta + <b>do / does</b> + quem + verbo?',rows:[
+   ['<b>Where</b> does she live?','Onde vive ela?'],['<b>What</b> does my sister always say?','O que diz sempre a minha irmã?']],
+  warn:'Na pergunta o s fica no <b>does</b>: Where <b>does</b> she <b>live</b>? Nunca <s>Where does she lives?</s>'}],
+ check:{q:`What time ${G} he get up?`,pt:'he → does',o:['does','do','is'],a:0,
+  en:'What time <b>does</b> he get up?',ept:'A que horas se levanta ele?'}},
+'u2|subjects':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'O que se faz em cada uma?',rows:[
+   ['In <b>art</b> you paint and draw.','Em educação visual pintas e desenhas.'],['In <b>music</b> you sing and play instruments.','Em música cantas e tocas instrumentos.'],
+   ['In <b>ICT</b> you use computers.','Em TIC usas computadores.']],
+  trick:'Duas são siglas: <b>PE</b> = Physical Education e <b>ICT</b> = Information and Communication Technology.'}],
+ check:{q:`You study plants and animals in ${G}.`,pt:'Plantas e animais.',o:['biology','physics','history'],a:0,
+  en:'You study plants and animals in <b>biology</b>.',ept:'Estudas plantas e animais em biologia.'}},
+'u2|must':{steps:[
+ {t:'Tens de fazer',what:'<b>must</b> e <b>have to</b> querem dizer quase o mesmo: tens de.',rows:[
+   ['I <b>have to</b> do my homework.','Tenho de fazer os trabalhos de casa.'],['I <b>must</b> do my homework.','Tenho de fazer os trabalhos de casa.'],['She <b>has to</b> get up early.','Ela tem de se levantar cedo.']],
+  warn:'Com he / she / it: <b>has to</b>.'},
+ {t:'Não podes fazer',what:"<b>mustn't</b> = não faças isso!",rows:[
+   ["You <b>mustn't</b> talk in the library.",'Não podes falar na biblioteca.'],["You <b>mustn't</b> eat in class.",'Não podes comer na aula.']]},
+ {t:'Não é preciso',what:"<b>don't have to</b> = não precisas, mas podes se quiseres.",rows:[
+   ["I <b>don't have to</b> wear glasses.",'Não tenho de usar óculos.'],["Alex <b>doesn't have to</b> get up early.",'O Alex não tem de se levantar cedo.']],
+  trick:"<b>don't have to</b> → podes escolher.",
+  warn:"<b>mustn't</b> = é proibido. <b>don't have to</b> = não é preciso. São muito diferentes!"}],
+ check:{q:`It's Sunday. You ${G} get up early.`,pt:'Não é preciso, podes dormir.',o:["don't have to","mustn't",'must'],a:0,
+  en:"It's Sunday. You <b>don't have to</b> get up early.",ept:'É domingo. Não tens de te levantar cedo.'}},
+'u2|like':{steps:[
+ {t:'Do melhor para o pior',what:'Para dizer o que sentes sobre uma coisa.',rows:[
+   ['I <b>love</b> it.','Adoro.','♥♥'],['I <b>like</b> it.','Gosto.','♥'],["I <b>don't mind</b> it.",'Não me importo.','~'],["I <b>don't like</b> it.",'Não gosto.','✗'],['I <b>hate</b> it.','Detesto.','✗✗']]},
+ {t:'O que vem a seguir?',what:'Depois destes verbos vem uma <b>coisa</b> ou um <b>verbo com -ing</b>.',rows:[
+   ['I hate <b>PE</b>.','Detesto educação física.'],["Daniel doesn't like <b>cold weather</b>.",'O Daniel não gosta de frio.'],
+   ['They love <b>playing</b> video games.','Eles adoram jogar videojogos.'],["I don't mind <b>doing</b> homework.",'Não me importo de fazer os trabalhos de casa.']],
+  trick:'Em português dizes "adoro jogar". Em inglês é "I love play<b>ing</b>".',
+  warn:"Com he / she / it: She <b>likes</b>, he <b>loves</b>, she <b>doesn't mind</b>."}],
+ check:{q:`My dad hates ${G} the car.`,pt:'hate + -ing',o:['washing','wash','washes'],a:0,
+  en:'My dad hates <b>washing</b> the car.',ept:'O meu pai detesta lavar o carro.'}},
+'u2|school':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'Na escola',rows:[
+   ['I studied a lot and I <b>passed</b> the exam!','Estudei muito e passei no exame!'],["I didn't study and I <b>failed</b>.",'Não estudei e chumbei.'],
+   ['I got a good <b>mark</b> in English.','Tive uma boa nota a inglês.'],['We are doing a <b>project</b> about animals.','Estamos a fazer um projeto sobre animais.']],
+  trick:'<b>pass</b> e <b>fail</b> são contrários: passar e chumbar.'}],
+ check:{q:`Anna studied a lot. She ${G} the exam!`,pt:'A Anna estudou muito.',o:['passed','failed','marked'],a:0,
+  en:'Anna studied a lot. She <b>passed</b> the exam!',ept:'A Anna estudou muito. Passou no exame!'}},
+'u2|sb-facts':{steps:[
+ {t:'Disciplinas',words:1,what:'Toca numa palavra para a ouvir.',
+  trick:'Procura uma palavra-chave na curiosidade: números → matemática, corpo → biologia, o passado → história.'}],
+ check:{q:`You learn about forces and energy in ${G}.`,pt:'Forças e energia.',o:['physics','history','art'],a:0,
+  en:'You learn about forces and energy in <b>physics</b>.',ept:'Aprendes sobre forças e energia em física.'}},
+'u2|sb-pool':{steps:[
+ {t:'Os sinais',what:'Num sinal, <b>NO…</b> quer dizer que é proibido. <b>OPTIONAL</b> quer dizer que não é preciso.',rows:[
+   ['You <b>must</b> have a shower.','Tens de tomar duche.','✔'],["You <b>mustn't</b> run.",'Não podes correr.','✗'],["You <b>don't have to</b> wear a swimming hat.",'Não tens de usar touca.','~']],
+  trick:"NO RUNNING → You <b>mustn't</b> run."}],
+ check:{q:`NO DIVING. You ${G} dive.`,pt:'NO = proibido',o:["mustn't",'must',"don't have to"],a:0,
+  en:"NO DIVING. You <b>mustn't</b> dive.",ept:'Proibido mergulhar. Não podes mergulhar.'}},
+'u2|sb-time':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'past · to',fig:'clock',what:'<b>past</b> = depois da hora (minutos 1 a 30).<br><b>to</b> = falta para a hora seguinte (minutos 31 a 59).',rows:[
+   ["It's <b>ten past</b> six.",'São seis e dez. (6:10)'],["It's <b>half past</b> eight.",'São oito e meia. (8:30)'],
+   ["It's <b>twenty to</b> five.",'São vinte para as cinco. (4:40)'],["It's <b>quarter to</b> nine.",'É um quarto para as nove. (8:45)']],
+  trick:'Primeiro os minutos, depois a hora: <b>ten past</b> six.',
+  warn:'<b>to</b> usa a hora <b>seguinte</b>: 4:40 → twenty to <b>five</b>.'}],
+ check:{q:`11:15 — It's ${G} eleven.`,pt:'Onze e um quarto.',o:['quarter past','quarter to','half past'],a:0,
+  en:"It's <b>quarter past</b> eleven.",ept:'São onze e um quarto.'}},
+'u3|things':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'Em que divisão?',rows:[
+   ["You don't need a <b>sink</b> in the living room. It needs to be in the <b>kitchen</b>.",'Não precisas de um lava-loiça na sala. Tem de ficar na cozinha.'],
+   ['We watch TV on the <b>sofa</b> in the <b>living room</b>.','Vemos televisão no sofá, na sala.'],['The plates are in the <b>cupboard</b>.','Os pratos estão no armário.']],
+  trick:'<b>bed</b> + <b>room</b> = bedroom (quarto). <b>bath</b> + <b>room</b> = bathroom (casa de banho).',
+  warn:'<b>sink</b> é o lava-loiça na cozinha ou o lavatório na casa de banho.'}],
+ check:{q:`You put rubbish in the ${G}.`,pt:'Onde pões o lixo?',o:['bin','bath','lamp'],a:0,
+  en:'You put rubbish in the <b>bin</b>.',ept:'Pões o lixo no caixote do lixo.'}},
+'u3|where':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'on · under · above · below',rows:[
+   ['The ball is <b>on</b> the box.','A bola está em cima da caixa.','','on'],['The ball is <b>under</b> the table.','A bola está debaixo da mesa.','','under'],
+   ['The ball is <b>above</b> the box.','A bola está por cima da caixa.','','above'],['The ball is <b>below</b> the box.','A bola está por baixo da caixa.','','below']],
+  trick:'<b>on</b>: está a tocar. <b>above</b>: está no ar, por cima. <b>below</b>: está por baixo.'},
+ {t:'next to · in front of · between',rows:[
+   ['The ball is <b>next to</b> the box.','A bola está ao lado da caixa.','','nextto'],['The ball is <b>in front of</b> the box.','A bola está à frente da caixa.','','infront'],
+   ['The ball is <b>between</b> the boxes.','A bola está entre as caixas.','','between']],
+  warn:'<b>between</b> precisa de duas coisas: The sofa is between the chair <b>and</b> the bookcase.'},
+ {t:'left · middle · right',rows:[
+   ["It's <b>on the left</b>.",'Está à esquerda.','','left'],["It's <b>in the middle</b>.",'Está no meio.','','middle'],["It's <b>on the right</b>.",'Está à direita.','','right']],
+  trick:'Estas podem ficar sozinhas: It\'s on the left.',
+  warn:'As outras precisam de uma coisa a seguir: It\'s under <b>the table</b>. Nunca só <s>It\'s under.</s>'}],
+ check:{q:`The ball is in the air over the table. It is ${G} the table.`,pt:'Não está a tocar na mesa.',o:['above','on','under'],a:0,
+  en:'It is <b>above</b> the table.',ept:'Está por cima da mesa.'}},
+'u3|some':{steps:[
+ {t:'There is · There are',what:'<b>There is</b> + uma coisa.<br><b>There are</b> + várias coisas.',rows:[
+   ['<b>There is</b> a sofa in the living room.','Há um sofá na sala.'],['<b>There are</b> two beds in my room.','Há duas camas no meu quarto.']],
+  trick:'Em português dizes sempre "há". Em inglês, conta: 1 → <b>is</b>, 2 ou mais → <b>are</b>.'},
+ {t:'some',what:'Usamos <b>some</b> em frases normais (+), quando não dizemos quantos.',rows:[
+   ["Let's buy <b>some</b> paint later.",'Vamos comprar tinta mais logo.'],['I saw <b>some</b> nice trainers at the market.','Vi umas sapatilhas giras no mercado.']]},
+ {t:'any',what:'Usamos <b>any</b> em frases com <b>not</b> (−) e em perguntas (?).',rows:[
+   ["There isn't <b>any</b> paint in this shop.",'Não há tinta nesta loja.'],["They haven't got <b>any</b> pets.",'Eles não têm animais de estimação.'],
+   ['Is there <b>any</b> ice cream in the fridge?','Há gelado no frigorífico?']]},
+ {t:'Oferecer e pedir',what:'Quando ofereces ou pedes alguma coisa, usa <b>some</b>, mesmo numa pergunta.',rows:[
+   ['Do you want <b>some</b> water?','Queres água?'],['Could you send me <b>some</b> photos, please?','Podes mandar-me umas fotografias, por favor?']]}],
+ check:{q:`Are there ${G} cups in the kitchen?`,pt:'É uma pergunta.',o:['any','some','a'],a:0,
+  en:'Are there <b>any</b> cups in the kitchen?',ept:'Há chávenas na cozinha?'}},
+'u3|adj':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'O contrário',rows:[
+   ['tidy → <b>un</b>tidy','arrumada → desarrumada'],['comfortable → <b>un</b>comfortable','confortável → desconfortável'],
+   ['quiet ↔ noisy','silenciosa ↔ barulhenta'],['safe ↔ dangerous','segura ↔ perigosa'],['modern ↔ traditional','moderna ↔ tradicional']],
+  trick:'<b>un</b> no início faz o contrário: tidy → <b>un</b>tidy.',warn:'Nem todos usam un: o contrário de <b>safe</b> é <b>dangerous</b>.'},
+ {t:'Exemplos',rows:[
+   ['Vans are tiny and quickly get <b>untidy</b>.','As carrinhas são pequeninas e ficam desarrumadas depressa.'],['Is a campsite in the forest too <b>quiet</b> for you?','Um parque de campismo na floresta é sossegado demais para ti?']]}],
+ check:{q:`My room is a mess. It is ${G}.`,pt:'O meu quarto está uma confusão.',o:['untidy','tidy','safe'],a:0,
+  en:'My room is a mess. It is <b>untidy</b>.',ept:'O meu quarto está uma confusão. Está desarrumado.'}},
+'u3|email':{steps:[
+ {t:'Como começar',what:'O começo do email depende de para quem escreves.',rows:[
+   ['<b>Hi</b> Bella! / <b>Hello!</b>','Para amigos e família'],['<b>Dear</b> Miss Harper,','Para professores'],['<b>Good morning</b>,','Para uma loja']],
+  trick:'Amigos → <b>Hi</b>. Professores → <b>Dear</b>.'},
+ {t:'No exame',what:'No fim do email escreves o teu nome.',
+  trick:'Escreve <b>25 palavras ou mais</b> e responde às <b>3 perguntas</b> do enunciado.'}],
+ check:{q:`You write to your teacher: ${G} Miss Harper,`,pt:'É um email formal.',o:['Dear','Hi','Hey'],a:0,
+  en:'<b>Dear</b> Miss Harper,',ept:'Cara Miss Harper,'}},
+'u3|sb-flat':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'O que se faz em cada divisão?',rows:[
+   ['We cook in the <b>kitchen</b>.','Cozinhamos na cozinha.'],['We have dinner in the <b>dining room</b>.','Jantamos na sala de jantar.'],
+   ['We sit outside on the <b>balcony</b>.','Sentamo-nos lá fora, na varanda.'],['I have a bath in the <b>bathroom</b>.','Tomo banho na casa de banho.']]}],
+ check:{q:`The bath must be in the ${G}.`,pt:'Onde fica a banheira?',o:['bathroom','kitchen','balcony'],a:0,
+  en:'The bath must be in the <b>bathroom</b>.',ept:'A banheira tem de ficar na casa de banho.'}},
+'u3|sb-cat':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'Onde está a bola?',rows:[
+   ['The ball is <b>in</b> the box.','A bola está dentro da caixa.','','inside'],['The ball is <b>behind</b> the box.','A bola está atrás da caixa.','','behind'],
+   ['The ball is <b>on</b> the box.','A bola está em cima da caixa.','','on'],['The ball is <b>under</b> the table.','A bola está debaixo da mesa.','','under']],
+  trick:'<b>in</b> = dentro. <b>behind</b> = escondida atrás, só vês um bocadinho.'}],
+ check:{q:`I can only see a bit of the ball. It is ${G} the box.`,pt:'Está escondida.',o:['behind','in','on'],a:0,
+  en:'It is <b>behind</b> the box.',ept:'Está atrás da caixa.'}}
+});
+
+/* ---------- lessons: Units 5–10 ---------- */
+Object.assign(LESSONS,{
+'u5|describe':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'A ordem dos adjetivos',formula:[['an','r'],['empty','qa'],['green','col'],['plastic','mat'],['bottle','n']],what:'Como é → cor → material → coisa.',rows:[
+   ['a <b>broken black</b> phone','um telemóvel preto estragado'],['an <b>empty plastic</b> bottle','uma garrafa de plástico vazia'],
+   ['a <b>soft blue</b> sofa','um sofá azul macio'],['a <b>beautiful silver</b> ring','um anel de prata bonito']],
+  trick:'Pergunta por esta ordem: Como é? De que cor? De quê?',
+  warn:'Em português o adjetivo vem depois da coisa. Em inglês vem <b>antes</b>: a <b>red</b> chair.'}],
+ check:{q:`I've got a ${G} chair.`,pt:'Como é → cor → material',o:['perfect red plastic','plastic red perfect','red plastic perfect'],a:0,
+  en:"I've got a <b>perfect red plastic</b> chair.",ept:'Tenho uma cadeira de plástico vermelha perfeita.'}},
+'u5|count':{steps:[
+ {t:'Contáveis',what:'Dá para contar: 1, 2, 3…',rows:[
+   ['a book · two <b>books</b>','um livro · dois livros'],['<b>How many</b> brothers have you got?','Quantos irmãos tens?']]},
+ {t:'Incontáveis',what:'Não dá para contar.',rows:[
+   ['water · money · time · food · music','água · dinheiro · tempo · comida · música'],['<b>How much</b> time do you have?','Quanto tempo tens?'],['I need some <b>information</b>.','Preciso de informações.']],
+  trick:'Consegues contar? → <b>How many</b>. Não consegues? → <b>How much</b>.',
+  warn:'Incontáveis não levam <b>a</b> nem <b>-s</b>: some money, nunca <s>a money</s>.'}],
+ check:{q:`${G} milk is there?`,pt:'Leite não se conta.',o:['How much','How many','How'],a:0,
+  en:'<b>How much</b> milk is there?',ept:'Quanto leite há?'}},
+'u5|this':{steps:[
+ {t:'Perto de mim',what:'Coisas aqui, ao pé de ti (here).',rows:[
+   ['<b>this</b> book','este livro · 1 coisa'],['<b>these</b> books','estes livros · 2 ou mais']]},
+ {t:'Longe de mim',what:'Coisas ali, longe de ti (there).',rows:[
+   ['<b>that</b> book','aquele livro · 1 coisa'],['<b>those</b> books','aqueles livros · 2 ou mais']],
+  trick:'<b>this / these</b> → aqui. <b>that / those</b> → ali.'},
+ {t:'Na loja',rows:[
+   ['Do you like <b>this</b> notebook or <b>that</b> one over there?','Gostas deste caderno ou daquele ali?'],
+   ['Are you going to buy <b>these</b> trainers or <b>those</b> ones?','Vais comprar estas sapatilhas ou aquelas?']],
+  warn:'<b>these</b> e <b>those</b> são para 2 ou mais coisas.'}],
+ check:{q:`Look at ${G} birds up in the sky!`,pt:'Muitos pássaros, lá longe.',o:['those','these','that'],a:0,
+  en:'Look at <b>those</b> birds up in the sky!',ept:'Olha aqueles pássaros lá no céu!'}},
+'u5|can':{steps:[
+ {t:'Agora',formula:[['I','s'],['can','aux'],['swim.','v']],what:'<b>can</b> = o que sabes ou consegues fazer agora.',rows:[
+   ['I <b>can</b> swim.','Eu sei nadar.'],["I <b>can't</b> sing.",'Eu não sei cantar.'],['<b>Can</b> you swim? Yes, I <b>can</b>.','Sabes nadar? Sim, sei.']]},
+ {t:'No passado',formula:[['I','s'],['could','aux'],['ride','v'],['a bike.','r']],what:'<b>could</b> = o que sabias ou conseguias fazer antes.',rows:[
+   ['I <b>could</b> ride a bike when I was five.','Eu sabia andar de bicicleta quando tinha cinco anos.'],["I <b>couldn't</b> find my keys yesterday.",'Ontem não consegui encontrar as chaves.']],
+  trick:'<b>can</b> = agora. <b>could</b> = antes.',
+  warn:'Depois de can / could o verbo fica normal: can <b>swim</b>, nunca <s>can swims</s>.'}],
+ check:{q:`When I was six, I ${G} read.`,pt:'No passado.',o:['could','can','cans'],a:0,
+  en:'When I was six, I <b>could</b> read.',ept:'Quando tinha seis anos, já sabia ler.'}},
+'u5|clothes':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'Para que serve?',rows:[
+   ['I keep my money in my <b>wallet</b>.','Guardo o dinheiro na carteira.'],['I wear <b>earrings</b> in my ears.','Uso brincos nas orelhas.'],
+   ['I wear a <b>tracksuit</b> to do sport.','Uso fato de treino para fazer desporto.'],['Necklaces, bracelets and earrings are all <b>jewellery</b>.','Colares, pulseiras e brincos são todos joias.']],
+  warn:'<b>trainers</b> são sapatilhas, não treinadores!'}],
+ check:{q:`You wear it around your neck: a ${G}.`,pt:'À volta do pescoço.',o:['necklace','bracelet','wallet'],a:0,
+  en:'You wear it around your neck: a <b>necklace</b>.',ept:'Usas à volta do pescoço: um colar.'}},
+'u6|ent':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'Do que gostas?',rows:[
+   ['I like going to <b>concerts</b>.','Gosto de ir a concertos.'],["I don't like watching <b>soap operas</b>.",'Não gosto de ver novelas.'],
+   ['We saw paintings at an <b>exhibition</b>.','Vimos quadros numa exposição.']],
+  trick:'<b>going to</b> → sítios: concerts, the circus. <b>watching</b> → coisas num ecrã: cartoons, soap operas.',
+  warn:'Aqui <b>play</b> é uma peça de teatro, não é "jogar".'}],
+ check:{q:`It has robots and spaceships: a ${G}.`,pt:'Vês no cinema.',o:['science fiction film','soap opera','food festival'],a:0,
+  en:'It has robots and spaceships: a <b>science fiction film</b>.',ept:'Tem robôs e naves espaciais: um filme de ficção científica.'}},
+'u6|music':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'Como é cada uma?',rows:[
+   ['Mozart wrote <b>classical</b> music.','Mozart escreveu música clássica.'],['<b>Rock</b> music has electric guitars and drums.','A música rock tem guitarras elétricas e bateria.'],
+   ['In <b>hip hop</b>, the singer says the words fast.','No hip hop, o cantor diz as palavras depressa.'],['<b>Jazz</b> often has trumpets and pianos.','O jazz tem muitas vezes trompetes e pianos.']],
+  trick:'<b>opera</b> = uma peça de teatro toda cantada.'}],
+ check:{q:`Loud music with electric guitars: ${G}.`,pt:'Guitarras elétricas.',o:['rock','jazz','classical'],a:0,
+  en:'Loud music with electric guitars: <b>rock</b>.',ept:'Música alta com guitarras elétricas: rock.'}},
+'u6|ever':{steps:[
+ {t:'A pergunta',formula:[['Have','aux'],['you','s'],['ever','r'],['seen','p'],['a lion?','r']],what:'<b>Have you ever</b> + particípio? = Já alguma vez…?',rows:[
+   ['Have you ever <b>been</b> to Paris?','Já foste a Paris?'],['Have you ever <b>seen</b> a lion?','Já viste um leão?']]},
+ {t:'A resposta',rows:[
+   ['Yes, I <b>have</b>.','Sim, já.'],["No, I <b>haven't</b>.",'Não, nunca.'],['Yes, I have. I <b>went</b> there two years ago.','Sim, já. Fui lá há dois anos.']],
+  trick:'Depois do Yes, contas a história no passado: I <b>went</b> there…'},
+ {t:'Particípios a decorar',rows:[
+   ['see → <b>seen</b>','ver'],['eat → <b>eaten</b>','comer'],['swim → <b>swum</b>','nadar'],['meet → <b>met</b>','conhecer'],
+   ['be → <b>been</b>','ser, estar'],['do → <b>done</b>','fazer'],['make → <b>made</b>','fazer'],['read → <b>read</b>','ler']],
+  warn:'Os verbos regulares ficam iguais ao passado: visit → <b>visited</b>, play → <b>played</b>.'}],
+ check:{q:`Have you ever ${G} sushi?`,pt:'Particípio de eat.',o:['eaten','ate','eat'],a:0,
+  en:'Have you ever <b>eaten</b> sushi?',ept:'Já comeste sushi?'}},
+'u6|quant':{steps:[
+ {t:'Muito',what:'<b>many</b> + coisas que se contam (friends, cars).<br><b>much</b> + coisas que não se contam (time, money).<br><b>a lot of</b> serve para as duas.',rows:[
+   ['There are <b>a lot of</b> instruments in here.','Há muitos instrumentos aqui.'],['They have <b>many</b> trumpets.','Eles têm muitos trompetes.'],["There's not <b>much</b> space.",'Não há muito espaço.']],
+  trick:'Na dúvida, em frases normais (+), usa <b>a lot of</b>.'},
+ {t:'Pouco',what:'<b>a few</b> + coisas que se contam.<br><b>a little</b> + coisas que não se contam.',rows:[
+   ["They've got <b>a few</b> guitars.",'Eles têm algumas guitarras.'],['We have <b>a little</b> time.','Temos um bocadinho de tempo.'],
+   ['<b>Few</b> people can answer that question!','Poucas pessoas sabem responder a essa pergunta!']],
+  warn:'Sem "a" a ideia é negativa: <b>few</b> = quase nenhuns, <b>little</b> = quase nenhum.'}],
+ check:{q:`I don't have ${G} money.`,pt:'Dinheiro não se conta.',o:['much','many','a few'],a:0,
+  en:"I don't have <b>much</b> money.",ept:'Não tenho muito dinheiro.'}},
+'u6|sb-opinion':{steps:[
+ {t:'Dar a opinião',rows:[
+   ['<b>I think</b> cartoons are great.','Acho que os desenhos animados são ótimos.'],['<b>In my opinion</b>, old cartoons are better.','Na minha opinião, os desenhos animados antigos são melhores.']]},
+ {t:'Concordar e discordar',rows:[
+   ['<b>I agree</b> because they are funny.','Concordo porque são engraçados.'],['<b>Yes, but</b> they are for children.','Sim, mas são para crianças.'],['<b>Well, I disagree</b> because they are boring.','Bem, eu discordo porque são aborrecidos.']],
+  trick:'Para discordar com educação, começa com <b>Yes, but…</b> ou <b>Well…</b>'},
+ {t:'Responder bem',rows:[
+   ['<b>Good idea!</b>','Boa ideia!'],["<b>That's interesting.</b>",'Isso é interessante.'],["<b>Yes, that's true!</b>",'Sim, é verdade!']],
+  trick:'Sorri e olha para quem fala. Assim a pessoa vê que estás a ouvir.'}],
+ check:{q:`"Cartoons are great." — You agree: "${G}"`,pt:'Concordar.',o:['I agree!','I disagree.','Yes, but…'],a:0,
+  en:'"Cartoons are great." – "<b>I agree!</b>"',ept:'"Os desenhos animados são ótimos." – "Concordo!"'}},
+'u7|tech':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'Para que serve?',rows:[
+   ['My <b>battery</b> is low. Where is my <b>charger</b>?','A minha bateria está fraca. Onde está o meu carregador?'],['A <b>drone</b> flies and takes photos.','Um drone voa e tira fotografias.'],
+   ['I type on the <b>keyboard</b>.','Escrevo no teclado.'],['The music is loud on the <b>speakers</b>.','A música está alta nas colunas.']],
+  trick:'Muitas são quase iguais em português: robot → robô, tablet → tablet.',
+  warn:'<b>headphones</b> → só tu ouves. <b>speakers</b> → todos ouvem.'}],
+ check:{q:`You look at the ${G} of your phone.`,pt:'A parte que vês.',o:['screen','printer','battery'],a:0,
+  en:'You look at the <b>screen</b> of your phone.',ept:'Olhas para o ecrã do telemóvel.'}},
+'u7|phrases':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'No dia a dia',rows:[
+   ['Please <b>send a text</b> to Sam.','Por favor, manda uma mensagem ao Sam.'],['<b>Tap the screen</b> to start.','Toca no ecrã para começar.'],
+   ['I <b>watch videos</b> to learn to cook.','Vejo vídeos para aprender a cozinhar.'],['My parents <b>use an app</b> to do the shopping.','Os meus pais usam uma aplicação para fazer as compras.']],
+  trick:'Aprende os pares: <b>send</b> a text, <b>tap</b> the screen, <b>download</b> a game.'}],
+ check:{q:`I want a new game. I'm going to ${G} it.`,pt:'Pôr um jogo no telemóvel.',o:['download','tap','connect'],a:0,
+  en:"I want a new game. I'm going to <b>download</b> it.",ept:'Quero um jogo novo. Vou descarregá-lo.'}},
+'u7|passive':{steps:[
+ {t:'Como se faz',formula:[['Phones','s'],['are','aux'],['sold','p'],['every year.','r']],what:'<b>be</b> + particípio. Usamos quando não sabemos (ou não interessa) quem faz.',rows:[
+   ['Companies <b>sell</b> phones every year.','As empresas vendem telemóveis todos os anos.'],['Phones <b>are sold</b> every year.','Os telemóveis são vendidos todos os anos.']]},
+ {t:'Presente e passado',rows:[
+   ['It <b>is made</b> in China.','É feito na China.'],['Cars <b>are built</b> in that factory.','Os carros são construídos naquela fábrica.'],
+   ['Our sofa <b>was delivered</b> last Thursday.','O nosso sofá foi entregue na quinta-feira passada.'],["Plastic things <b>weren't recycled</b> until the 1980s.",'As coisas de plástico não eram recicladas até aos anos 80.']],
+  trick:'<b>is / are</b> → agora. <b>was / were</b> → no passado.',warn:'1 coisa → is / was. Várias → are / were.'},
+ {t:'Quem fez?',what:'Para dizer quem fez, usa <b>by</b>.',rows:[
+   ['Romeo and Juliet <b>was written by</b> Shakespeare.','Romeu e Julieta foi escrito por Shakespeare.']]}],
+ check:{q:`The batteries ${G} using lithium.`,pt:'Várias coisas, agora.',o:['are made','is made','make'],a:0,
+  en:'The batteries <b>are made</b> using lithium.',ept:'As baterias são feitas com lítio.'}},
+'u7|adverb':{steps:[
+ {t:'Dizem como se faz',what:'adjetivo + <b>-ly</b>',rows:[
+   ['quick → <b>quickly</b>','rápido → rapidamente'],['slow → <b>slowly</b>','lento → lentamente'],['quiet → <b>quietly</b>','silencioso → silenciosamente']],
+  trick:'Em português juntas <b>-mente</b>. Em inglês juntas <b>-ly</b>.'},
+ {t:'Cuidado com estes',rows:[
+   ['happy → <b>happily</b>','y passa a ily'],['comfortable → <b>comfortably</b>','le passa a ly'],['good → <b>well</b>','bom → bem'],['fast → <b>fast</b> · hard → <b>hard</b>','não mudam']],
+  warn:'good → <b>well</b>! Nunca <s>goodly</s>.'},
+ {t:'Adjetivo ou advérbio?',rows:[
+   ['The test was <b>easy</b>.','O teste foi fácil.'],['I did it <b>easily</b>.','Fi-lo facilmente.'],['My drone flies <b>perfectly</b>.','O meu drone voa perfeitamente.']],
+  trick:'Depois de <b>is / was / looks</b> → adjetivo. A seguir a uma ação → advérbio.'}],
+ check:{q:`She sings ${G}.`,pt:'Como canta ela?',o:['beautifully','beautiful','beautifuly'],a:0,
+  en:'She sings <b>beautifully</b>.',ept:'Ela canta lindamente.'}},
+'u8|body':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'Quantos temos?',rows:[
+   ['We have one <b>heart</b> and one <b>brain</b>.','Temos um coração e um cérebro.'],['We have two <b>knees</b> and two <b>elbows</b>.','Temos dois joelhos e dois cotovelos.'],
+   ['My <b>shoulders</b> are at the top of my arms.','Os meus ombros estão no cimo dos braços.']],
+  warn:'<b>finger</b> é o dedo da mão. <b>toe</b> é o dedo do pé.'}],
+ check:{q:`Your head is on your ${G}.`,pt:'Entre a cabeça e os ombros.',o:['neck','back','toe'],a:0,
+  en:'Your head is on your <b>neck</b>.',ept:'A tua cabeça está em cima do pescoço.'}},
+'u8|health':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'Onde dói?',rows:[
+   ["I've got a <b>headache</b>.",'Dói-me a cabeça.'],["I've got <b>toothache</b>.",'Dói-me um dente.'],["I've got a <b>stomach ache</b>.",'Dói-me a barriga.'],["I've got a <b>sore throat</b>.",'Dói-me a garganta.']],
+  trick:'Parte do corpo + <b>ache</b> = dor: head<b>ache</b>, tooth<b>ache</b>.'},
+ {t:'Quem ajuda?',rows:[
+   ['A <b>nurse</b> works in a hospital.','Um enfermeiro trabalha num hospital.'],['You buy <b>medicine</b> at the <b>chemist</b>.','Compras medicamentos na farmácia.'],['A sick person at the doctor is a <b>patient</b>.','Uma pessoa doente no médico é um paciente.']],
+  warn:'Aqui <b>cold</b> é uma constipação (atchim!), não é só "frio".'}],
+ check:{q:`My throat hurts. I've got a ${G}.`,pt:'Dói-me a garganta.',o:['sore throat','toothache','broken bone'],a:0,
+  en:"My throat hurts. I've got a <b>sore throat</b>.",ept:'Dói-me a garganta. Tenho dor de garganta.'}},
+'u8|degree':{steps:[
+ {t:'Mais forte',rows:[
+   ["I'm <b>so</b> tired!",'Estou tão cansada!'],['He has a <b>very</b> bad toothache.','Ele tem uma dor de dentes muito forte.'],['The bags were <b>too</b> heavy.','Os sacos eram demasiado pesados.']],
+  warn:'<b>too</b> = demasiado (é mau!): too cold, too heavy.'},
+ {t:'Mais fraco',what:'<b>quite</b>, <b>a bit</b> e <b>a little</b> tornam a palavra mais fraca.',rows:[
+   ['My cough is <b>quite</b> bad.','A minha tosse é bastante má.'],['I feel <b>a bit</b> cold.','Sinto um bocadinho de frio.']]},
+ {t:'Quase',what:'<b>nearly</b> e <b>almost</b> = quase (90%).',rows:[
+   ['Dinner is <b>nearly</b> ready!','O jantar está quase pronto!'],['The nurse is <b>almost</b> ready to see you.','A enfermeira está quase pronta para te ver.']]}],
+ check:{q:`We can't eat outside. It's ${G} cold.`,pt:'Frio demais.',o:['too','a bit','nearly'],a:0,
+  en:"We can't eat outside. It's <b>too</b> cold.",ept:'Não podemos comer lá fora. Está frio demais.'}},
+'u8|should':{steps:[
+ {t:'Dar um conselho',rows:[
+   ['You <b>should</b> eat lots of green vegetables.','Deves comer muitos legumes verdes.'],["You <b>shouldn't</b> eat too much junk food.",'Não deves comer demasiada comida de plástico.']]},
+ {t:'Muito importante',rows:[
+   ['You <b>must</b> listen to the doctor!','Tens de ouvir o médico!'],['You <b>have to</b> get enough sleep.','Tens de dormir o suficiente.']],
+  trick:'<b>should</b> = é boa ideia. <b>must / have to</b> = é mesmo importante.'},
+ {t:'Muito diferentes',rows:[
+   ["You <b>mustn't</b> swim in dirty water.",'Não podes nadar em água suja.'],["You <b>don't have to</b> play the whole match.",'Não tens de jogar o jogo todo.']],
+  trick:"<b>mustn't</b> = é proibido. <b>don't have to</b> = não é preciso.",
+  warn:'Depois de should / must vem o verbo sem <b>to</b>: You should <b>eat</b>, nunca <s>should to eat</s>.'}],
+ check:{q:`You look tired. You ${G} go to bed earlier.`,pt:'É um conselho.',o:['should',"mustn't","don't have to"],a:0,
+  en:'You look tired. You <b>should</b> go to bed earlier.',ept:'Estás com ar cansado. Devias ir para a cama mais cedo.'}},
+'u8|sb-open':{steps:[
+ {t:'Perguntas fechadas',what:'A resposta é Yes ou No.',rows:[
+   ['<b>Do</b> you like vegetables?','Gostas de legumes?'],['<b>Are</b> you OK?','Estás bem?']]},
+ {t:'Perguntas abertas',what:'Começam por What, How, Why, When… e há muitas respostas.',rows:[
+   ['<b>Why</b> are you sad?','Porque estás triste?'],['<b>How</b> do you feel today?','Como te sentes hoje?'],['<b>What</b> helps when you have a headache?','O que ajuda quando tens dor de cabeça?']],
+  trick:'As perguntas abertas fazem a conversa continuar.'}],
+ check:{q:'Which question is open?',pt:'Muitas respostas possíveis.',o:['What makes you happy?','Are you happy?','Do you like pizza?'],a:0,
+  en:'<b>What</b> makes you happy?',ept:'O que te faz feliz?'}},
+'u9|places':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'Como é cada sítio?',rows:[
+   ['The Sahara is a <b>desert</b>. It is dry and sandy.','O Sara é um deserto. É seco e tem muita areia.'],['A <b>rainforest</b> is hot, rainy and humid.','Uma floresta tropical é quente, chuvosa e húmida.'],
+   ['A <b>hill</b> is smaller than a <b>mountain</b>.','Uma colina é mais pequena do que uma montanha.'],['A <b>lake</b> is smaller than an <b>ocean</b>.','Um lago é mais pequeno do que um oceano.']],
+  warn:'<b>woods</b> = bosque. <b>wood</b> sem s é madeira.'}],
+ check:{q:`Water falls from a high place: a ${G}.`,pt:'A água cai.',o:['waterfall','lake','field'],a:0,
+  en:'Water falls from a high place: a <b>waterfall</b>.',ept:'A água cai de um sítio alto: uma cascata.'}},
+'u9|nature':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'A natureza',rows:[
+   ['<b>Farmers</b> grow <b>crops</b> for food.','Os agricultores cultivam plantas para comer.'],['Some farmers put <b>chemicals</b> on their crops.','Alguns agricultores põem químicos nas plantações.'],
+   ['Growing trees and flowers is good for <b>wildlife</b>.','Plantar árvores e flores é bom para a vida selvagem.'],['<b>Scientists</b> made robot bees.','Os cientistas fizeram abelhas-robô.']],
+  trick:'<b>grow</b> = crescer (a planta cresce) ou cultivar (o agricultor cultiva).'}],
+ check:{q:`Someone who works in science: a ${G}.`,pt:'Trabalha em ciência.',o:['scientist','farmer','crop'],a:0,
+  en:'Someone who works in science: a <b>scientist</b>.',ept:'Alguém que trabalha em ciência: um cientista.'}},
+'u9|perm':{steps:[
+ {t:'Pedir',rows:[
+   ['<b>Can</b> I go home now?','Posso ir para casa agora?'],['<b>Could</b> I leave five minutes early, please?','Posso sair cinco minutos mais cedo, por favor?'],
+   ['<b>May</b> I use your pen, please?','Posso usar a tua caneta, por favor?'],['<b>Am I allowed to</b> eat my lunch here?','Posso almoçar aqui?']],
+  trick:'<b>May I…?</b> é a forma mais educada.'},
+ {t:'Dizer sim ou não',rows:[
+   ["Yes, you <b>can</b>. / No, you <b>can't</b>.",'Sim, podes. / Não, não podes.'],['Yes, you <b>may</b>. / No, you <b>may not</b>.','Sim, pode. / Não, não pode.'],
+   ['You <b>are allowed to</b> take photos.','Podes tirar fotografias.']],
+  warn:'<b>could</b> só serve para pedir. Para responder usa <b>can</b>: Could I…? Yes, you <b>can</b>.'}],
+ check:{q:`${G} I open the window, please? — Yes, you can.`,pt:'Pedir com educação.',o:['Could','Am','Must'],a:0,
+  en:'<b>Could</b> I open the window, please? — Yes, you can.',ept:'Posso abrir a janela, por favor? — Sim, podes.'}},
+'u9|future':{steps:[
+ {t:'be going to',what:'Para planos já decididos, ou quando <b>vês</b> que vai acontecer.',rows:[
+   ["I<b>'m going to</b> visit my grandparents after school.",'Vou visitar os meus avós depois da escola.'],["Look at the clouds! It<b>'s going to</b> rain.",'Olha as nuvens! Vai chover.']]},
+ {t:"will · won't",what:'Quando decides <b>agora</b>, ou para dar a tua opinião (I think…).',rows:[
+   ["It's so hot! I think I<b>'ll</b> go to the beach.",'Está tanto calor! Acho que vou à praia.'],['I think everyone <b>will</b> have a robot in the future.','Acho que no futuro toda a gente vai ter um robô.'],
+   ["Mum <b>won't</b> get home until 6 o'clock.",'A mãe só chega a casa às 6.']],
+  trick:'Já estava combinado? → <b>going to</b>. Decidiste agora? → <b>will</b>.'}],
+ check:{q:`Look at those dark clouds! It is ${G} rain.`,pt:'Estás a ver as nuvens.',o:['going to','will',"won't"],a:0,
+  en:'Look at those dark clouds! It is <b>going to</b> rain.',ept:'Olha aquelas nuvens escuras! Vai chover.'}},
+'u10|jobs':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'Como acabam',what:'Muitas profissões acabam em <b>-er</b>, <b>-or</b> ou <b>-ist</b>.',rows:[
+   ['build → <b>builder</b>','construir → construtor'],['sing → <b>singer</b>','cantar → cantor'],['write → <b>writer</b>','escrever → escritor'],
+   ['act → <b>actor</b>','representar → ator'],['<b>dentist</b> · <b>receptionist</b>','dentista · rececionista']],
+  trick:'verbo + <b>-er</b> = a pessoa que faz: sing → sing<b>er</b>.'},
+ {t:'O que fazem?',rows:[
+   ['A <b>chef</b> cooks in a restaurant.','Um cozinheiro cozinha num restaurante.'],['A <b>tour guide</b> knows the history of the town.','Um guia turístico conhece a história da cidade.'],
+   ['A <b>mechanic</b> repairs cars.','Um mecânico arranja carros.']]}],
+ check:{q:`She writes books. She is a ${G}.`,pt:'Escreve livros.',o:['writer','actor','builder'],a:0,
+  en:'She writes books. She is a <b>writer</b>.',ept:'Ela escreve livros. É escritora.'}},
+'u10|people':{steps:[
+ {t:'Palavras',words:1,what:'Toca numa palavra para a ouvir.'},
+ {t:'Como são?',rows:[
+   ['Nurses and teachers need to be <b>helpful</b>.','Os enfermeiros e os professores têm de ser prestáveis.'],['A <b>reliable</b> friend is never late.','Um amigo de confiança nunca chega atrasado.'],
+   ['Artists are very <b>creative</b>.','Os artistas são muito criativos.'],['A <b>hard-working</b> person works a lot.','Uma pessoa trabalhadora trabalha muito.']],
+  trick:'<b>-ful</b> = cheio de: <b>care</b>ful = cheio de cuidado, <b>help</b>ful = cheio de ajuda.'}],
+ check:{q:`He always says please and thank you. He is ${G}.`,pt:'Bem-educado.',o:['polite','reliable','careful'],a:0,
+  en:'He always says please and thank you. He is <b>polite</b>.',ept:'Ele diz sempre por favor e obrigado. É bem-educado.'}},
+'u10|rel':{steps:[
+ {t:'who · which · where',what:'Servem para dizer mais sobre uma pessoa, uma coisa ou um sítio.',rows:[
+   ['a person <b>who</b> makes cakes','uma pessoa que faz bolos',pic('smile',26)],['something <b>which</b> you need for work','uma coisa de que precisas para trabalhar',pic('box',26)],
+   ['a place <b>where</b> you buy food','um sítio onde compras comida',pic('house',26)]],
+  trick:'Pessoa → <b>who</b>. Coisa → <b>which</b>. Sítio → <b>where</b>.',warn:'<b>that</b> também pode substituir who e which.'},
+ {t:'Exemplos',rows:[
+   ['The woman <b>who</b> called me was a nurse.','A senhora que me telefonou era enfermeira.'],['These are the jeans <b>which</b> I wore to the party.','Estas são as calças de ganga que levei à festa.'],
+   ['Is that the shop <b>where</b> your cousin works?','É aquela a loja onde o teu primo trabalha?']]}],
+ check:{q:`A dentist is someone ${G} looks after your teeth.`,pt:'É uma pessoa.',o:['who','which','where'],a:0,
+  en:'A dentist is someone <b>who</b> looks after your teeth.',ept:'Um dentista é alguém que trata dos teus dentes.'}},
+'u10|if':{steps:[
+ {t:'Como se faz',formula:[['If it rains,','ifp'],["we'll stay at home.",'wv']],what:"<b>If</b> + presente, <b>will / won't</b> + verbo. Fala de coisas que podem acontecer no futuro.",rows:[
+   ["If you study hard, you<b>'ll pass</b> the exam.",'Se estudares muito, vais passar no exame.'],["If he isn't careful, he<b>'ll hurt</b> himself.",'Se ele não tiver cuidado, vai magoar-se.']]},
+ {t:'No início ou no meio',what:'O <b>if</b> pode estar no início ou no meio. No início, leva vírgula.',rows:[
+   ["I<b>'ll study</b> with you if you <b>let</b> me finish my vlog.",'Estudo contigo se me deixares acabar o meu vlog.']],
+  warn:'Depois de <b>if</b> nunca uses will: If it <b>rains</b>, nunca <s>If it will rain</s>.'}],
+ check:{q:`If you ${G} now, you will catch the bus.`,pt:'Depois de if → presente.',o:['leave','will leave','left'],a:0,
+  en:'If you <b>leave</b> now, you will catch the bus.',ept:'Se saíres agora, vais apanhar o autocarro.'}}
+});
+
 const plain=h=>h.replace(/<s>.*?<\/s>/g,'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 function lessonWords(s){return [...(s.intro.html||'').matchAll(/<div class="w"><b>(.*?)<\/b><i>(.*?)<\/i><\/div>/g)].map(m=>[m[1],m[2]])}
 function lessonStep(st,s,L){
@@ -2422,9 +2898,9 @@ function lessonStep(st,s,L){
     ${L.howto?`<p class="sub lhow">${L.howto}</p>`:''}</div>`}
   const fig=st.fig?`<div class="lfig"><svg viewBox="0 0 120 70" aria-hidden="true">${LF[st.fig]}</svg></div>`:'';
   const form=st.formula?`<div class="lform"><div class="formula">${st.formula.map(([w,k])=>`<span class="f-${k}">${w}</span>`).join('')}</div>
-    <div class="flegend">${[...new Set(st.formula.map(x=>x[1]))].filter(k=>k!=='r').map(k=>`<span><i class="f-${k}"></i>${FKIND[k]}</span>`).join('')}</div></div>`:'';
+    <div class="flegend">${[...new Set(st.formula.map(x=>x[1]))].filter(k=>k!=='r').map(k=>`<span><i class="f-${k}"></i>${FKIND[k]||st.formula.filter(x=>x[1]===k).map(x=>x[0]).join(' / ')}</span>`).join('')}</div></div>`:'';
   const words=st.words?`<div class="wgrid lwords">${lessonWords(s).map(([e,p])=>`<button class="w" data-say="${e.replace(/"/g,'&quot;')}"><b>${e}</b><i>${p}</i></button>`).join('')}</div>`:'';
-  const rows=st.rows?`<div class="lrows">${st.rows.map(([e,p,sym,f])=>`<div class="lrow">${f?`<span class="lmini"><svg viewBox="0 0 120 70" aria-hidden="true">${LF[f]}</svg></span>`:sym?`<span class="lsym">${sym}</span>`:''}
+  const rows=st.rows?`<div class="lrows">${st.rows.map(([e,p,sym,f])=>`<div class="lrow">${f?`<span class="lmini"><svg viewBox="0 0 120 70" aria-hidden="true">${LF[f]}</svg></span>`:sym?`<span class="lsym${sym.length>2&&sym[0]!=='<'?' sm':''}">${sym}</span>`:''}
     <span class="tx"><span class="en">${e}</span><span class="pt">${p}</span></span><button class="lsay" data-say="${plain(e).replace(/"/g,'&quot;')}" aria-label="Ouvir">${SPK}</button></div>`).join('')}</div>`:'';
   return `<div class="lstep"><h3>${st.t}</h3>${fig}${st.what?`<p class="lwhat">${st.what}</p>`:''}${form}${words}${rows}
     ${st.trick?`<div class="lbox ltrick">${pip('happy',40)}<div><b class="bt">Truque ${PG.da} Pip</b><span>${st.trick}</span></div></div>`:''}
