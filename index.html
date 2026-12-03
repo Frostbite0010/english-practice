@@ -192,11 +192,22 @@ textarea.field{font-size:1.15rem;line-height:1.8;min-height:220px;resize:vertica
 .ic.big svg{width:46px;height:46px}
 .sec.unit{padding:18px}
 .sec.unit .en{font-size:1.5rem}
-.sec.unit.isnew{position:relative;overflow:visible;border:3px solid #f5b301;background:linear-gradient(135deg,#fff8dc,#fff);animation:newglow 1.8s ease-in-out infinite}
-.newtag{position:absolute;top:-12px;right:14px;background:#e63946;color:#fff;font-weight:800;font-size:.95rem;letter-spacing:.04em;padding:4px 12px;border-radius:999px;box-shadow:0 3px 8px rgba(230,57,70,.4);transform:rotate(4deg);animation:wiggle 2.4s ease-in-out infinite}
-.newnote{display:flex;align-items:center;gap:10px;font-weight:600;padding:2px 4px}
-@keyframes newglow{0%,100%{box-shadow:0 0 0 0 rgba(245,179,1,.55)}50%{box-shadow:0 0 0 9px rgba(245,179,1,0)}}
-@media (prefers-reduced-motion:reduce){.sec.unit.isnew,.newtag{animation:none}}
+.sec.unit.isnew{position:relative;border-color:var(--yellow);animation:newglow 2.4s ease-in-out infinite}
+.newtag{position:absolute;top:-11px;right:16px;background:var(--yellow);color:#1d2b24;font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.06em;padding:3px 10px;border-radius:999px;line-height:1.3}
+.spotdim{position:fixed;inset:0;background:rgba(8,14,11,.72);z-index:100;animation:fadein .3s ease-out}
+html.spoton{overflow:hidden}
+html.spoton .hero,html.spoton .list{animation:none;transform:none}
+.spotlit{position:relative;z-index:101}
+.sec.unit.spotlit{box-shadow:0 0 0 4px rgba(245,183,10,.45),0 10px 30px rgba(0,0,0,.35)}
+.spotbub{position:fixed;z-index:102;background:var(--card);color:var(--fg);border:2px solid var(--yellow);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:1rem;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bubin .35s cubic-bezier(.2,1.4,.4,1) both}
+.spotbub strong{font-family:var(--display);font-weight:800;font-size:1.15rem}
+.spotbub::after{content:'';position:absolute;right:-11px;top:50%;width:18px;height:18px;margin-top:-9px;background:var(--card);border:2px solid var(--yellow);border-left:0;border-bottom:0;transform:rotate(45deg);border-radius:0 4px 0 0}
+.spotlater{align-self:flex-end;margin-top:6px;background:transparent;color:var(--muted);border:2px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:700;font-size:.9rem}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes bubin{from{opacity:0;transform:translateX(12px) scale(.85)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.spotdim,.spotbub{animation:none}}
+@keyframes newglow{0%,100%{box-shadow:0 0 0 0 rgba(245,183,10,0)}50%{box-shadow:0 0 0 4px rgba(245,183,10,.25)}}
+@media (prefers-reduced-motion:reduce){.sec.unit.isnew{animation:none}}
 .bigpic{display:flex;justify-content:center;background:var(--blue-soft);border-radius:18px;padding:14px}
 .bigpic svg{width:150px;height:150px}
 .fb{flex-direction:row!important;align-items:flex-start;gap:14px!important}
@@ -2050,9 +2061,28 @@ Object.assign(SECICON,{travel:'van',past:'calendar',connect:'puzzle',hol:'tent',
 /* ---------- locked units (parents unlock them in the parents' area) ---------- */
 let UNLOCKED=store.get('unlocked',[]);
 const isOpen=u=>!u.locked||UNLOCKED.includes(u.id);
-/* units just opened: shown first on the home screen with a NEW! tag until she opens them */
+/* units just opened: NEW! tag on the home card until she opens them; a one-time spotlight with Pip's bubble (announceNew) */
 const NEWUNITS=['u4'];
 const isNew=u=>NEWUNITS.includes(u.id)&&!store.get('seennew',[]).includes(u.id);
+function announceNew(){
+  if(pipBoy===null||$('.spotdim'))return;
+  const done=store.get('announced',[]),u=UNITS.find(x=>isOpen(x)&&isNew(x)&&!done.includes(x.id));if(!u)return;
+  const card=app.querySelector(`.sec.unit[data-u="${u.id}"]`),owl=app.querySelector('.hero .pip');if(!card||!owl)return;
+  done.push(u.id);store.set('announced',done);
+  window.scrollTo(0,0);document.documentElement.classList.add('spoton');card.classList.add('spotlit');owl.classList.add('spotlit');
+  const dim=document.createElement('div');dim.className='spotdim';
+  const bub=document.createElement('div');bub.className='spotbub';bub.setAttribute('role','dialog');bub.setAttribute('aria-live','polite');
+  bub.innerHTML=`<strong>A ${u.title} já está aberta!</strong><span>Toca na ${u.title} para começar.</span><button class="spotlater">Agora não</button>`;
+  document.body.append(dim,bub);
+  const place=()=>{const o=owl.getBoundingClientRect(),w=Math.min(260,o.left-20);
+    bub.style.width=w+'px';bub.style.left=(o.left-w-10)+'px';bub.style.top=Math.max(8,o.top+o.height/2-bub.offsetHeight/2)+'px'};
+  place();addEventListener('resize',place);
+  const close=()=>{removeEventListener('resize',place);dim.remove();bub.remove();document.documentElement.classList.remove('spoton');
+    card.classList.remove('spotlit');owl.classList.remove('spotlit')};
+  dim.onclick=bub.onclick=close;
+  card.addEventListener('click',close,{once:true});
+  setTimeout(()=>fanfare(2),250);
+}
 function seeUnit(id){const s=store.get('seennew',[]);if(!s.includes(id)){s.push(id);store.set('seennew',s)}}
 function setUnlocked(id,on){UNLOCKED=UNLOCKED.filter(x=>x!==id);if(on)UNLOCKED.push(id);store.set('unlocked',UNLOCKED)}
 const TINTS=['var(--green-soft)','var(--yellow-soft)','var(--blue-soft)','var(--pink-soft)'];
@@ -2154,7 +2184,7 @@ function home(){
   </div>
   ${pipBoy===null?`<div class="reward gpickcard pop"><p class="label" style="margin:0">Escolhe a tua coruja</p>${genderPick()}</div>`:''}
   <div class="list">
-   ${[...UNITS.filter(u=>isOpen(u)&&isNew(u)),...UNITS.filter(u=>isOpen(u)&&!isNew(u))].map(u=>{const i=UNITS.indexOf(u),nw=isNew(u);return `${nw?`<div class="newnote">${pip('happy',44)}<span>A <b>${u.title}</b> já está aberta! Vamos começar?</span></div>`:''}<button class="sec unit${nw?' isnew':''}" data-u="${u.id}">
+   ${UNITS.filter(isOpen).reverse().map(u=>{const i=UNITS.indexOf(u),nw=isNew(u);return `<button class="sec unit${nw?' isnew':''}" data-u="${u.id}">
      ${nw?'<span class="newtag">NEW!</span>':''}
      <span class="ic big" style="background:${TINTS[i%4]}">${pic(UNITICON[u.id])}</span>
      <span class="tx"><span class="pt">${u.title}</span><span class="en">${u.name}</span>
@@ -2200,6 +2230,7 @@ function home(){
     toast(`${flameSvg(26,s.today||s.count>0)}<span><b>${s.count} ${s.count===1?'dia seguido':'dias seguidos'}</b><br>${msg}<br>Escudos: ${STK.shields}</span>`)};
   bindGenderPick(home);
   top0();
+  setTimeout(announceNew,500);
 }
 
 function unitMenu(uid){
