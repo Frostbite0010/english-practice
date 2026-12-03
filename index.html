@@ -291,6 +291,11 @@ html.spoton .hero,html.spoton .list{animation:none;transform:none}
 
 /* reward games + Pip's wardrobe */
 .coinchip{display:inline-flex;align-items:center;gap:6px;background:var(--yellow-soft);border-radius:999px;padding:3px 12px 3px 6px;font-family:var(--display);font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums;color:var(--fg);flex:0 0 auto}
+.rsum{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:30ch}
+.rsum p{margin:0}
+.rscore{font-size:1.15rem}
+.rtip{font-size:.98rem;color:var(--muted);line-height:1.4}
+.coinpill{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:4px 12px 4px 6px;border-radius:999px;background:var(--yellow-soft);color:var(--fg);font-family:var(--display);font-size:1rem}
 .coinline{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--display);font-size:1.3rem;margin:0}
 .wardcard{background:var(--yellow-soft);border-color:var(--yellow)}
 .sec.wardcard .ic{background:var(--card)}
@@ -2421,13 +2426,15 @@ function result(){
     <p class="sub">${S.unit.title} · ${S.sec.en}</p>
     ${stars(st)}
     <h2>${st===3?'Fantastic!':st===2?'Well done!':'Good job!'}</h2>
-    <p>Acertaste <b>${S.firsts} de ${n}</b> à primeira.</p>
-    ${missed.length?`<p>Treina as ${missed.length} que custaram mais.<br>Assim aprendes de vez.</p>`:'<p>Acertaste tudo à primeira!</p>'}
-    ${bonus?`<p class="coinline">${coinSvg(30)}<b>+${bonus}</b> moedas pelas 3 estrelas!</p>`:''}
+    <div class="rsum">
+      <p class="rscore">${missed.length?`Acertaste <b>${S.firsts} de ${n}</b> à primeira.`:'Acertaste <b>tudo</b> à primeira!'}</p>
+      ${missed.length?`<p class="rtip">${missed.length===1?'Treina a que custou mais.':'Treina as que custaram mais.'}<br>Assim aprendes de vez!</p>`:''}
+      ${bonus?`<span class="coinpill">${coinSvg(22)}<b>+${bonus}</b> moedas</span>`:''}
+    </div>
     ${rewardHtml(st,gkey)}
     ${spendHtml()}
     <div class="row" style="width:100%">
-      ${missed.length?`<button class="big" id="rt">Treinar as que falhei</button>`:''}
+      ${missed.length?`<button class="big" id="rt">${missed.length===1?'Treinar a que falhei':'Treinar as que falhei'}</button>`:''}
       <button class="big alt" id="ag">Repetir tudo</button>
     </div>
     <button class="back" id="hm">Voltar à ${S.unit.title}</button>
