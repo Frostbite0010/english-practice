@@ -636,8 +636,6 @@ html.spoton .hero,html.spoton .list{animation:none;transform:none}
 .fb.good .pip{animation:piphop .55s ease-out}
 .result .pip{animation:piphop .65s ease-out}
 @media (prefers-reduced-motion:reduce){.fb.good .pip,.result .pip{animation:none}}
-/* home speech nudge */
-.nudge{display:inline-block;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:.92rem;color:var(--fg);margin-top:6px}
 </style>
 
 </head>
@@ -2357,7 +2355,6 @@ function home(){
       <div class="graderow"><span class="grade">6º Ano</span>${XMAS?`<span class="xchip">${xmasTree(20)}Feliz Natal!</span>`:''}</div>
       <h1 class="apptitle"><span class="nw">English Practice</span> <span class="nw pipname">with Pip</span></h1>
       <p>Olá! Sou ${PG.a} <b>Pip</b>. Vamos estudar juntos!</p>
-      ${activeU&&pipBoy!==null?`<span class="nudge">👉 Próximo: <b>${activeU.title}</b></span>`:''}
     </div>
     ${pip('hi',72,XMAS&&!WR.wear.head?{...WR.wear,head:'santahat'}:WR.wear)}
   </header>
